@@ -2,7 +2,7 @@
 
 ## 部署
 - **Vercel（主）**: https://excel-learning-theta.vercel.app
-- **Netlify（301→Vercel）**: https://splendorous-alpaca-7e65de.netlify.app
+- **Netlify 舊跳板**：2026-12-11 已棄用（`splendorous-alpaca-7e65de`，回 404 屬預期，不修、不重建）
 - **GitHub**: Astor0504/excel-learning
 
 ## 環境變數（Vercel Production）
@@ -25,5 +25,4 @@ Excel 站建立了一套 lesson 結構，新增課程請沿用：
 
 ## 建站時的部署流程
 1. `git push` → Vercel 自動部署
-2. `npx netlify-cli deploy --dir=. --prod --site=<excel-site-id>`（reference_deployment_accounts）
-3. 驗證 5 個關鍵 URL 都 200：`/`、`/quiz-data.js`、`/lessons/<id>.html`、`/lessons/img/<svg>`、`/styles.css`
+2. 驗證 5 個關鍵 URL 都 200：`/`、`/quiz-data.js`、`/lessons/<id>.html`、`/lessons/img/<svg>`、`/styles.css`
