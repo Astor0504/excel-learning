@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faster, safer Excel macros with VBA</title>
+<meta name="description" content="Speed up Excel macros with arrays, count unique values, restore settings when something fails, and run code when a cell changes, on Windows and Mac.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/vba-arrays-and-error-handling.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/vba-arrays-and-error-handling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P5-02.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/vba-arrays-and-error-handling.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faster, safer Excel macros with VBA">
+<meta property="og:description" content="Speed up Excel macros with arrays, count unique values, restore settings when something fails, and run code when a cell changes, on Windows and Mac.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/vba-arrays-and-error-handling.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"VBA beyond the basics: speed, error handling and events","description":"Speed up Excel macros with arrays, count unique values, restore settings when something fails, and run code when a cell changes, on Windows and Mac.","url":"https://excel-learning-theta.vercel.app/en/lessons/vba-arrays-and-error-handling.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Read a range into an array and write it back","Add a clean-up section to a macro","Explain why EnableEvents matters","List what to test before sharing a macro"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P5-02.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">What to fix first</a></li><li><a href="#arrays">Use an array for speed</a></li><li><a href="#unique">List unique values on Windows and Mac</a></li><li><a href="#errors">Restore the settings when something fails</a></li><li><a href="#events">React when a cell changes</a></li><li><a href="#mistakes">Before you give it to someone else</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>VBA beyond the basics: speed, error handling and events</h1>
+<div class="tldr"><strong>In short</strong><p>Read data into memory once, write it back once, and always restore Excel’s settings, even when the macro fails.</p></div>
+<article class="md-body">
+<p class="en-intro">A macro that works on your computer with 50 rows isn’t finished. Other people have 50,000 rows, blank cells and missing sheets. This lesson is about getting a macro ready for them.</p>
+<h2 id="choose">What to fix first</h2>
+<div class="table-scroll"><table><thead><tr><th>The problem</th><th>The technique</th></tr></thead><tbody><tr><td>The macro takes minutes</td><td>Read and write whole ranges with an array</td></tr><tr><td>You need unique values or counts</td><td>A Collection, or a Dictionary on Windows</td></tr><tr><td>Excel stays frozen or silent after an error</td><td>Error handling with a clean-up section</td></tr><tr><td>Something should happen when a cell changes</td><td>A worksheet event</td></tr></tbody></table></div>
+<h2 id="arrays">Use an array for speed</h2>
+<pre tabindex="0"><code>Sub DoubleAmounts()
+    Dim data As Variant
+    Dim i As Long
+
+    data = Range(&quot;A2:A10000&quot;).Value      ' read everything once
+
+    For i = 1 To UBound(data, 1)
+        If IsNumeric(data(i, 1)) And Not IsEmpty(data(i, 1)) Then
+            data(i, 1) = data(i, 1) * 2
+        End If
+    Next i
+
+    Range(&quot;B2:B10000&quot;).Value = data      ' write everything once
+End Sub</code></pre><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range always has two dimensions and starts at 1, even if the range is one column wide.</p>
+<h2 id="unique">List unique values on Windows and Mac</h2>
+<pre tabindex="0"><code>Function UniqueValues(source As Range) As Collection
+    Dim result As New Collection
+    Dim cell As Range
+
+    On Error Resume Next                 ' a repeated key causes an error we can ignore
+    For Each cell In source.Cells
+        If Len(cell.Value) &gt; 0 Then result.Add cell.Value, CStr(cell.Value)
+    Next cell
+    On Error GoTo 0                      ' normal error handling from here on
+
+    Set UniqueValues = result
+End Function</code></pre><p>You will often see <code>CreateObject("Scripting.Dictionary")</code> for this job. That object is a Windows component, so the code fails on a Mac. A <code>Collection</code> is part of VBA and works on both. If you only need the list in a sheet, the <code>UNIQUE</code> function is simpler.</p>
+<h2 id="errors">Restore the settings when something fails</h2>
+<pre tabindex="0"><code>Sub SafeMacro()
+    Dim failed As Boolean
+
+    On Error GoTo Failed
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+
+    ' your main code goes here
+
+CleanUp:
+    On Error GoTo 0                      ' an error from here on must not jump back
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    If Not failed Then MsgBox &quot;Finished&quot;
+    Exit Sub
+
+Failed:
+    failed = True
+    MsgBox &quot;Something went wrong: &quot; &amp; Err.Description
+    Resume CleanUp
+End Sub</code></pre><p>The clean-up section runs after success and after failure. <code>On Error GoTo 0</code> at its start prevents an endless loop if the clean-up itself fails. The <code>failed</code> variable is there for a reason: <code>Resume</code> resets <code>Err</code>, so a test such as <code>If Err.Number = 0</code> in the clean-up section would report success after every error.</p>
+<h2 id="events">React when a cell changes</h2>
+<pre tabindex="0"><code>' Goes in the sheet's own module, not in a normal module
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Intersect(Target, Me.Range(&quot;A2:A500&quot;)) Is Nothing Then Exit Sub
+    If Target.CountLarge &gt; 1 Then Exit Sub
+
+    On Error GoTo Done
+    Application.EnableEvents = False
+    Target.Offset(0, 1).Value = Now
+Done:
+    Application.EnableEvents = True
+End Sub</code></pre><p>This adds the date and time next to a cell when someone edits column A. Turn events off before the macro changes a cell. Otherwise its own change starts the macro again.</p>
+<h2 id="mistakes">Before you give it to someone else</h2>
+<h3>Test the cases that fail</h3><p>Run it on an empty sheet, with a missing sheet and with text where a number should be. Then check that Excel still responds normally.</p>
+<h3>Events have stopped working</h3><p>A macro probably stopped while <code>EnableEvents</code> was False. Open the Immediate window in the editor, type <code>Application.EnableEvents = True</code> and press Enter.</p>
+<h3>It works on Windows but not on a Mac</h3><p>Excel for Mac runs in a sandbox, so macros may need permission to open or save files. Windows components such as Outlook automation and ActiveX controls aren’t available.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Arrays, collections, error handling and worksheet events work in Excel for Windows and Mac. The examples on this page avoid Windows-only components.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 6 correct</p>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">A macro changes 20,000 cells one at a time and is slow. What helps most?</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>A shorter macro name</span></label><label><input type="radio" name="q1" value="1"><span>Reading the range into an array and writing it back once</span></label><label><input type="radio" name="q1" value="2"><span>More MsgBox lines</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>What is the slow part?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Reading the range into an array and writing it back once</strong></p><p>You replace 40,000 separate reads and writes with two.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">data = Range(&quot;A2:A10&quot;).Value. How do you get the first value?</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>data(1, 1)</span></label><label><input type="radio" name="q2" value="1"><span>data(0)</span></label><label><input type="radio" name="q2" value="2"><span>data(1)</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>It has rows and columns.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>data(1, 1)</strong></p><p>An array from a range has two dimensions and starts at 1.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Why does the clean-up section turn EnableEvents back on?</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>It makes the macro run twice</span></label><label><input type="radio" name="q3" value="1"><span>Otherwise events stay off after the macro ends</span></label><label><input type="radio" name="q3" value="2"><span>It saves the file</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Does Excel reset it for you?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Otherwise events stay off after the macro ends</strong></p><p>The setting stays as it was until some code changes it or you restart Excel.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">After Resume CleanUp, what does Err.Number contain?</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>The number of the last error</span></label><label><input type="radio" name="q4" value="1"><span>0</span></label><label><input type="radio" name="q4" value="2"><span>The line number</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Resume ends the error handling.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>0</strong></p><p>That is why the example uses its own variable to remember the failure.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Where does Worksheet_Change have to go?</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>In a normal module</span></label><label><input type="radio" name="q5" value="1"><span>In the module of that worksheet</span></label><label><input type="radio" name="q5" value="2"><span>In a cell</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which object does the event belong to?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>In the module of that worksheet</strong></p><p>In a normal module, Excel never calls it.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Which part of a macro is likely to fail on a Mac?</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>A For loop</span></label><label><input type="radio" name="q6" value="1"><span>CreateObject(&quot;Scripting.Dictionary&quot;)</span></label><label><input type="radio" name="q6" value="2"><span>Range(&quot;A1&quot;).Value</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which one depends on Windows?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>CreateObject(&quot;Scripting.Dictionary&quot;)</strong></p><p>Use a Collection if the file has to work on both.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Read a range into an array and write it back</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Add a clean-up section to a macro</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Explain why EnableEvents matters</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">List what to test before sharing a macro</span></label></div>
+<div class="lesson-nav"><a class="btn" href="vba-for-beginners.html">← Excel VBA for beginners: write your first macro</a><a class="btn primary" href="automate-monthly-report.html">Automate a monthly report in Excel with VBA →</a></div>
+</main></div>
+</body></html>

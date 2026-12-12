@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automate a monthly report in Excel with VBA</title>
+<meta name="description" content="Build an Excel macro that refreshes data, checks the report, exports a PDF and records each run, with error handling and a button people can understand.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P5-03.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automate a monthly report in Excel with VBA">
+<meta property="og:description" content="Build an Excel macro that refreshes data, checks the report, exports a PDF and records each run, with error handling and a button people can understand.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Project: refresh, check and export a monthly report with one click","description":"Build an Excel macro that refreshes data, checks the report, exports a PDF and records each run, with error handling and a button people can understand.","url":"https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Assign each stage of a report to a tool","Add a check that stops a bad report","Write a log entry for success and failure","Create a button with a clear label"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P5-03.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Divide the work</a></li><li><a href="#setup">Set up the workbook</a></li><li><a href="#macro">The macro</a></li><li><a href="#button">Add a button</a></li><li><a href="#mistakes">Before you hand it over</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Project: refresh, check and export a monthly report with one click</h1>
+<div class="tldr"><strong>In short</strong><p>Let Power Query clean, let PivotTables summarize, and let VBA press the buttons: refresh, check, export and record.</p></div>
+<article class="md-body">
+<p class="en-intro">A good report macro is short. If the macro also cleans the data, every small change in the source means changing code. Give each tool the part it does best.</p>
+<h2 id="choose">Divide the work</h2>
+<div class="table-scroll"><table><thead><tr><th>Stage</th><th>Tool</th><th>Finished when</th></tr></thead><tbody><tr><td>Input</td><td>A fixed folder and file name</td><td>Anyone can find and replace the file</td></tr><tr><td>Clean</td><td>Power Query</td><td>A refresh needs no manual steps</td></tr><tr><td>Summarize</td><td>PivotTable or formulas</td><td>The Report sheet updates by itself</td></tr><tr><td>Check and deliver</td><td>VBA</td><td>There is a PDF and a line in the log</td></tr></tbody></table></div>
+<h2 id="setup">Set up the workbook</h2>
+<ol><li>Create a sheet called <code>Report</code> with the summary you want to export.</li><li>In the Report sheet, put the grand total in a cell and name that cell <code>ReportTotal</code>.</li><li>Create a sheet called <code>Log</code> with the headers Time, Result and File.</li><li>For each query, open its properties and turn off <strong>Enable background refresh</strong> if the option is there. The macro then waits for the data before it continues.</li><li>Save the workbook as .xlsm.</li></ol>
+<h2 id="macro">The macro</h2>
+<pre tabindex="0"><code>Option Explicit
+
+Sub ExportMonthlyReport()
+    Dim pdfPath As String
+    Dim failed As Boolean
+    Dim message As String
+
+    On Error GoTo Failed
+    Application.ScreenUpdating = False
+    If ThisWorkbook.Path = &quot;&quot; Then Err.Raise vbObjectError + 3, , &quot;Save the workbook first.&quot;
+
+    ' 1. Refresh queries and PivotTables
+    ThisWorkbook.RefreshAll
+    Application.CalculateUntilAsyncQueriesDone
+    Application.Calculate
+
+    ' 2. Check the result before anyone sees it
+    If Not IsNumeric(ThisWorkbook.Names(&quot;ReportTotal&quot;).RefersToRange.Value) Then
+        Err.Raise vbObjectError + 1, , &quot;The report total is not a number.&quot;
+    End If
+    If ThisWorkbook.Names(&quot;ReportTotal&quot;).RefersToRange.Value = 0 Then
+        Err.Raise vbObjectError + 2, , &quot;The report total is zero.&quot;
+    End If
+
+    ' 3. Export the PDF next to the workbook
+    pdfPath = ThisWorkbook.Path &amp; Application.PathSeparator &amp; _
+              &quot;Report_&quot; &amp; Format(Date, &quot;yyyy-mm&quot;) &amp; &quot;.pdf&quot;
+    ThisWorkbook.Worksheets(&quot;Report&quot;).ExportAsFixedFormat _
+        Type:=xlTypePDF, Filename:=pdfPath
+
+    message = &quot;Saved &quot; &amp; pdfPath
+
+CleanUp:
+    On Error GoTo 0                      ' an error from here on must not jump back
+    Application.ScreenUpdating = True
+    WriteLog IIf(failed, &quot;FAILED: &quot; &amp; message, &quot;OK&quot;), pdfPath
+    MsgBox message, IIf(failed, vbCritical, vbInformation)
+    Exit Sub
+
+Failed:
+    failed = True
+    message = Err.Description
+    Resume CleanUp
+End Sub
+
+Private Sub WriteLog(result As String, filePath As String)
+    Dim nextRow As Long
+    With ThisWorkbook.Worksheets(&quot;Log&quot;)
+        nextRow = .Cells(.Rows.Count, 1).End(xlUp).Row + 1
+        .Cells(nextRow, 1).Value = Now
+        .Cells(nextRow, 2).Value = result
+        .Cells(nextRow, 3).Value = filePath
+    End With
+End Sub</code></pre><p>The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>
+<h2 id="button">Add a button</h2>
+<p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>
+<h2 id="mistakes">Before you hand it over</h2>
+<h3>The PDF contains last month’s numbers</h3><p>The export ran before the refresh finished. Check the background refresh setting of every query. Then compare the date in the report with the date in the source file.</p>
+<h3>The export fails on a Mac</h3><p>Excel for Mac may ask for permission to save in a folder. Allow it, and keep the workbook in a normal folder, not in an email attachment.</p>
+<h3>The workbook has never been saved</h3><p><code>ThisWorkbook.Path</code> is empty until you save the file, so the macro stops and asks you to save first. If the file is in OneDrive, the path can be a web address and the export can fail. Try it with a local copy first.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>RefreshAll and PDF export are available in Excel for Windows and Mac. Test the whole process on the computer where the report will run, because saved locations and query sources differ.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 5 correct</p>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">The source file has a new column that should be ignored. Where should you handle that?</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>In the VBA macro</span></label><label><input type="radio" name="q1" value="1"><span>In Power Query</span></label><label><input type="radio" name="q1" value="2"><span>In the PDF</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which tool is responsible for cleaning?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>In Power Query</strong></p><p>If cleaning stays in Power Query, the macro doesn’t change.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Why does the macro check the total before it exports?</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>To make the PDF smaller</span></label><label><input type="radio" name="q2" value="1"><span>To avoid sending an empty or broken report</span></label><label><input type="radio" name="q2" value="2"><span>To speed up the refresh</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>What happens if the refresh brings in nothing?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>To avoid sending an empty or broken report</strong></p><p>An error message is better than a report full of zeros.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">What is the log for?</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>Seeing when the report ran and whether it worked</span></label><label><input type="radio" name="q3" value="1"><span>Storing the source data</span></label><label><input type="radio" name="q3" value="2"><span>Undoing the macro</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Think about a question you will get next month.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Seeing when the report ran and whether it worked</strong></p><p>It answers “When did this last work?” without guessing.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Which button label is best?</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>Run</span></label><label><input type="radio" name="q4" value="1"><span>Macro1</span></label><label><input type="radio" name="q4" value="2"><span>Update and export report</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Imagine you have never seen the file.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Update and export report</strong></p><p>It tells people what will happen.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">The PDF shows old data. What should you check first?</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>The page margins</span></label><label><input type="radio" name="q5" value="1"><span>Whether the refresh finishes before the export</span></label><label><input type="radio" name="q5" value="2"><span>The font</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Look at the order of the steps.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Whether the refresh finishes before the export</strong></p><p>A query that refreshes in the background lets the macro continue too early.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Assign each stage of a report to a tool</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Add a check that stops a bad report</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Write a log entry for success and failure</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Create a button with a clear label</span></label></div>
+<div class="lesson-nav"><a class="btn" href="vba-arrays-and-error-handling.html">← Faster, safer Excel macros with VBA</a><a class="btn primary" href="excel-practice-challenges.html">Excel practice problems: choose the right tool →</a></div>
+</main></div>
+</body></html>

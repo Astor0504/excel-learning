@@ -72,7 +72,7 @@ function lesson(l, i) {
   const choose = { id: 'choose', h: l.choose.h, table: l.choose }, syntax = l.code && { id: 'syntax', h: l.code.h, code: l.code.text };
   const more = l.sections || [];
   // PivotTable lesson explains the idea before the reference table; formula lessons show syntax before the details
-  const secs = (l.code && !['conditional-formatting', 'data-validation', 'tables-and-named-ranges'].includes(l.slug) ? [choose, syntax, ...more] : l.code ? [choose, ...more, syntax] : l.extra ? [...more, choose] : [choose, ...more]).concat(l.extra || []);
+  const secs = (l.code && !['conditional-formatting', 'data-validation', 'tables-and-named-ranges', 'power-query', 'power-pivot-data-model'].includes(l.slug) ? [choose, syntax, ...more] : l.code ? [choose, ...more, syntax] : l.extra ? [...more, choose] : [choose, ...more]).concat(l.extra || []);
   const toc = [...secs.map(x => [x.id, x.h]), ['mistakes', l.points.h], ...(l.shortcuts ? [['shortcuts', 'Keyboard shortcuts']] : []), ['versions', 'Which versions work?'], ['practice', 'Practice'], ['goals', 'Check yourself']];
   const body = `<div class="layout">
 <aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ul></nav></aside>

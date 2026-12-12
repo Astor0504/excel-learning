@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Query in Excel for beginners</title>
+<meta name="description" content="Learn how Power Query imports, cleans and combines files in Excel, what works on Windows and Mac, and how to avoid the errors that break a refresh.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/power-query.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/power-query.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P4-04.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/power-query.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power Query in Excel for beginners">
+<meta property="og:description" content="Learn how Power Query imports, cleans and combines files in Excel, what works on Windows and Mac, and how to avoid the errors that break a refresh.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/power-query.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Power Query: clean your data once and refresh it every month","description":"Learn how Power Query imports, cleans and combines files in Excel, what works on Windows and Mac, and how to avoid the errors that break a refresh.","url":"https://excel-learning-theta.vercel.app/en/lessons/power-query.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Import a CSV and open the editor","Remove, filter and change the type of a column","Explain the difference between Append and Merge","Refresh a query with a new file"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P4-04.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Common cleaning jobs</a></li><li><a href="#first">Your first query</a></li><li><a href="#folder">Combine a whole folder</a></li><li><a href="#syntax">What the steps look like as code</a></li><li><a href="#m">Do you need to learn that language?</a></li><li><a href="#mistakes">Why a refresh fails</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Power Query: clean your data once and refresh it every month</h1>
+<div class="tldr"><strong>In short</strong><p>Power Query records every cleaning step. Next month you replace the file, select Refresh, and the same steps run again.</p></div>
+<article class="md-body">
+<p class="en-intro">If you delete the same columns, fix the same dates and paste the same files together every month, you are doing a job Power Query can do for you.</p>
+<h2 id="choose">Common cleaning jobs</h2>
+<div class="table-scroll"><table><thead><tr><th>The job</th><th>In Power Query</th><th>Similar to</th></tr></thead><tbody><tr><td>Remove columns or rows you don’t need</td><td>Remove Columns, filters</td><td>Deleting by hand</td></tr><tr><td>Split “Emma Reed, Sales” into two columns</td><td>Split Column</td><td>LEFT, MID and FIND</td></tr><tr><td>Turn month columns into rows</td><td>Unpivot Columns</td><td>Copying and pasting each month</td></tr><tr><td>Stack files that have the same columns</td><td>Append Queries</td><td>Pasting below the last row</td></tr><tr><td>Add columns from another list</td><td>Merge Queries</td><td>XLOOKUP</td></tr></tbody></table></div>
+<h2 id="first">Your first query</h2>
+<ol><li>On the <strong>Data</strong> tab, choose <strong>Get Data</strong> and select a CSV file or workbook.</li><li>Check the preview and choose <strong>Transform Data</strong> to open the editor.</li><li>Remove a column, filter out the blank rows and set the type of each column. Each action appears in the list of applied steps.</li><li>Choose <strong>Close &amp; Load</strong>. The result lands in a new sheet as a table.</li><li>Replace the source file with next month’s version, then choose <strong>Data &gt; Refresh All</strong>.</li></ol><p>Your source file never changes. Power Query reads it and keeps the cleaned copy in your workbook.</p>
+<h2 id="folder">Combine a whole folder</h2>
+<p>In Excel for Windows, choose <strong>Get Data &gt; From File &gt; From Folder</strong>. Power Query applies the same steps to every file and stacks the results. When you add a file to the folder, the next refresh includes it.</p><p>Give the folder only the files you want to combine, with the same column names in each one.</p>
+<h2 id="syntax">What the steps look like as code</h2>
+<pre tabindex="0"><code>let
+    Source = Excel.CurrentWorkbook(){[Name=&quot;Orders&quot;]}[Content],
+    LargeOrders = Table.SelectRows(Source, each [Amount] &gt; 1000),
+    Sorted = Table.Sort(LargeOrders, {{&quot;Amount&quot;, Order.Descending}})
+in
+    Sorted</code></pre>
+<h2 id="m">Do you need to learn that language?</h2>
+<p>No. It is called M, and Excel writes it for you while you use the menus. It helps to recognize the pattern: each step has a name and starts from the previous one. You can see it under <strong>Advanced Editor</strong>.</p>
+<h2 id="mistakes">Why a refresh fails</h2>
+<h3>A column has a new name</h3><p>The steps look for the exact column name. If “Amount” becomes “Amount (USD)” in the new file, the query stops with an error. Rename it in the file, or edit the step.</p>
+<h3>The file moved</h3><p>The query remembers the full path. Keep source files in one fixed place, or change the path under <strong>Data Source Settings</strong>.</p>
+<h3>Dates are read the wrong way around</h3><p>03/04 can be March or April. When you change a column to a date, choose <strong>Using Locale</strong> and pick the country the file comes from.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Power Query is built into Excel 2016 and later for Windows. On a Mac you need Microsoft 365. Microsoft lists text, CSV and workbook files among the sources you can import there, while a local folder can be refreshed but not set up on the Mac. Google Sheets doesn’t have Power Query.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer for each situation.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 6 correct</p>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">You receive one CSV a month and clean it the same way each time. What does Power Query save you?</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>Opening Excel</span></label><label><input type="radio" name="q1" value="1"><span>Repeating the cleaning steps</span></label><label><input type="radio" name="q1" value="2"><span>Checking the result</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>What does it record?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Repeating the cleaning steps</strong></p><p>The steps are stored, so a refresh repeats them. You should still check the result.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">You have 12 monthly files with the same columns and want one long list.</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>Append</span></label><label><input type="radio" name="q2" value="1"><span>Merge</span></label><label><input type="radio" name="q2" value="2"><span>Unpivot</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>You are stacking rows.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Append</strong></p><p>Append adds rows below each other. In Excel for Windows, a folder query can do this for all the files at once.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">You want to add each customer’s country from a second list.</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>Append</span></label><label><input type="radio" name="q3" value="1"><span>Merge</span></label><label><input type="radio" name="q3" value="2"><span>Split Column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>You are adding columns by matching an ID.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Merge</strong></p><p>Merge matches rows on a shared column, much like XLOOKUP.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">A sheet has one column per month and you want to build a PivotTable from it.</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>Unpivot the month columns</span></label><label><input type="radio" name="q4" value="1"><span>Merge the month columns</span></label><label><input type="radio" name="q4" value="2"><span>Sort the month columns</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>A PivotTable wants one column for the month and one for the value.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Unpivot the month columns</strong></p><p>Unpivot turns twelve columns into two: the month and its amount.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">You delete a column in the Power Query editor. What happens to the source file?</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>The column is deleted there too</span></label><label><input type="radio" name="q5" value="1"><span>Excel makes a backup first</span></label><label><input type="radio" name="q5" value="2"><span>Nothing</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Power Query reads the source.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Nothing</strong></p><p>You can remove the step later and the column comes back.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">A refresh stops because the column “Amount” wasn’t found. What is the likely cause?</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>The file has too many rows</span></label><label><input type="radio" name="q6" value="1"><span>The column was renamed in the new file</span></label><label><input type="radio" name="q6" value="2"><span>The workbook is protected</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Compare the headers.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>The column was renamed in the new file</strong></p><p>Steps refer to columns by their exact names.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Import a CSV and open the editor</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Remove, filter and change the type of a column</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Explain the difference between Append and Merge</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Refresh a query with a new file</span></label></div>
+<div class="lesson-nav"><a class="btn" href="goal-seek-and-what-if.html">← Excel Goal Seek, data tables and Solver</a><a class="btn primary" href="power-pivot-data-model.html">Excel Data Model, Power Pivot and DAX basics →</a></div>
+</main></div>
+</body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel practice problems: choose the right tool</title>
+<meta name="description" content="Test your Excel skills on one employee table: dates, IFS, SUMIFS, lookups and FILTER, plus questions on when to use a PivotTable, Power Query or VBA.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/excel-practice-challenges.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/excel-practice-challenges.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P5-04.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/excel-practice-challenges.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel practice problems: choose the right tool">
+<meta property="og:description" content="Test your Excel skills on one employee table: dates, IFS, SUMIFS, lookups and FILTER, plus questions on when to use a PivotTable, Power Query or VBA.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/excel-practice-challenges.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Final challenge: choose the right Excel tool, then solve it","description":"Test your Excel skills on one employee table: dates, IFS, SUMIFS, lookups and FILTER, plus questions on when to use a PivotTable, Power Query or VBA.","url":"https://excel-learning-theta.vercel.app/en/lessons/excel-practice-challenges.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Say which tool you would use before you start","Solve the formula questions without looking at the hints","Build at least one of the three projects","Check a result in a second way"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P5-04.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">What kind of question is it?</a></li><li><a href="#projects">Three projects to build</a></li><li><a href="#mistakes">How to check your own work</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Final challenge: choose the right Excel tool, then solve it</h1>
+<div class="tldr"><strong>In short</strong><p>Before you type, spend 30 seconds deciding which tool fits. That decision saves more time than any shortcut.</p></div>
+<article class="md-body">
+<p class="en-intro">This lesson brings the course together. The formulas are not new. The harder part, and the part you need at work, is knowing which tool to use.</p>
+<h2 id="choose">What kind of question is it?</h2>
+<div class="table-scroll"><table><thead><tr><th>The question is about</th><th>Start with</th></tr></thead><tbody><tr><td>A value for each row</td><td>A formula</td></tr><tr><td>Finding one matching value</td><td>XLOOKUP, or INDEX + MATCH</td></tr><tr><td>Totals for many groups</td><td>A PivotTable</td></tr><tr><td>The same cleaning every month</td><td>Power Query</td></tr><tr><td>A list that updates itself</td><td>FILTER, SORT, UNIQUE</td></tr><tr><td>Steps you repeat by clicking</td><td>VBA</td></tr><tr><td>Several related tables with shared measures</td><td>The Data Model or Power BI</td></tr></tbody></table></div>
+<h2 id="projects">Three projects to build</h2>
+<h3>1. Order list with prices</h3><p>Create an Orders table with a product code and a quantity, and a Products table with the code, name and price. Use <code>XLOOKUP</code> to bring in the name and price, then calculate the total per order. <strong>Done when:</strong> a new product in the Products table is found without changing a formula.</p>
+<h3>2. Live sales overview</h3><p>From a Sales table, list each rep once with <code>UNIQUE</code>, add their total with <code>SUMIFS</code> and rank them with <code>RANK</code>. Highlight the top rep with conditional formatting. <strong>Done when:</strong> a new sale changes the totals, the ranking and the highlight.</p>
+<h3>3. Monthly report</h3><p>Import a CSV with Power Query, summarize it in a PivotTable and export the result with the macro from the previous lesson. <strong>Done when:</strong> you can replace the file, press one button and get a correct PDF.</p>
+<h2 id="mistakes">How to check your own work</h2>
+<h3>Recalculate one row by hand</h3><p>Pick a row with an unusual value and work it out on paper. If it matches, the rest of the column is probably right too.</p>
+<h3>Compare two totals</h3><p>The total of a PivotTable should equal the <code>SUM</code> of its source column. If it doesn’t, rows are missing or stored as text.</p>
+<h3>Change something</h3><p>Add a row, delete a row and change a date. A good workbook adapts without any repair.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employees</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>ID</strong></td><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Start date</strong></td><td><strong>Salary</strong></td><td><strong>Score</strong></td></tr><tr><th scope="row">2</th><td>E001</td><td>Emma</td><td>Sales</td><td>2019-03-15</td><td>55000</td><td>88</td></tr><tr><th scope="row">3</th><td>E002</td><td>Liam</td><td>Finance</td><td>2021-07-01</td><td>48000</td><td>72</td></tr><tr><th scope="row">4</th><td>E003</td><td>Sofia</td><td>Sales</td><td>2016-11-20</td><td>68000</td><td>95</td></tr><tr><th scope="row">5</th><td>E004</td><td>Noah</td><td>HR</td><td>2023-01-10</td><td>42000</td><td>65</td></tr><tr><th scope="row">6</th><td>E005</td><td>Maya</td><td>IT</td><td>2018-05-28</td><td>75000</td><td>91</td></tr><tr><th scope="row">7</th><td>E006</td><td>Owen</td><td>Finance</td><td>2020-09-01</td><td>52000</td><td>79</td></tr><tr><th scope="row">8</th><td>E007</td><td>Zoe</td><td>Sales</td><td>2015-04-12</td><td>82000</td><td>98</td></tr><tr><th scope="row">9</th><td>E008</td><td>Ivan</td><td>IT</td><td>2022-08-15</td><td>63000</td><td>84</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
+<section class="xc-task" data-answers="[&quot;=DATEDIF(D2,DATE(2026,3,31),\&quot;Y\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">How many complete years had Emma (row 2) worked here on March 31, 2026?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>DATEDIF with DATE for the end date.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=DATEDIF(D2,DATE(2026,3,31),&quot;Y&quot;)</code> returns <strong>7</strong></p><p>She started on March 15, 2019, so the seventh year was complete two weeks earlier.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IFS(E2&gt;=70000,\&quot;Senior\&quot;,E2&gt;=50000,\&quot;Mid\&quot;,TRUE,\&quot;Junior\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Show Emma’s salary band: “Senior” for 70000 or more, “Mid” for 50000 or more, otherwise “Junior”. Use IFS.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Highest cut-off first, TRUE last.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IFS(E2&gt;=70000,&quot;Senior&quot;,E2&gt;=50000,&quot;Mid&quot;,TRUE,&quot;Junior&quot;)</code> returns <strong>Mid</strong></p><p>55,000 fails the first test and passes the second.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIF(C2:C9,\&quot;Sales\&quot;,E2:E9)&quot;,&quot;=SUMIFS(E2:E9,C2:C9,\&quot;Sales\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">What is the total salary for Sales?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One condition.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIF(C2:C9,&quot;Sales&quot;,E2:E9)</code> returns <strong>205,000</strong></p><p>If you needed every department, a PivotTable would be faster.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=AVERAGEIF(C2:C9,\&quot;IT\&quot;,F2:F9)&quot;,&quot;=AVERAGEIFS(F2:F9,C2:C9,\&quot;IT\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">What is the average score in IT?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Same pattern, different calculation.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=AVERAGEIF(C2:C9,&quot;IT&quot;,F2:F9)</code> returns <strong>87.5</strong></p><p>Maya scored 91 and Ivan 84.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTIF(D2:D9,\&quot;&lt;\&quot;&amp;DATE(2020,1,1))&quot;,&quot;=COUNTIFS(D2:D9,\&quot;&lt;\&quot;&amp;DATE(2020,1,1))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">How many people started before January 1, 2020?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Join &quot;&lt;&quot; to a DATE with &amp;.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIF(D2:D9,&quot;&lt;&quot;&amp;DATE(2020,1,1))</code> returns <strong>4</strong></p><p>Emma, Sofia, Maya and Zoe.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=INDEX(B2:B9,MATCH(\&quot;E005\&quot;,A2:A9,0))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Find the name for ID E005 with INDEX and MATCH.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>MATCH finds the position in column A.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=INDEX(B2:B9,MATCH(&quot;E005&quot;,A2:A9,0))</code> returns <strong>Maya</strong></p><p>This version works for people with older versions of Excel too.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=FILTER(B2:B9,F2:F9&gt;=90,\&quot;None\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">List the names of everyone with a score of 90 or more. Show “None” if there is nobody.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Return column B, test column F.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=FILTER(B2:B9,F2:F9&gt;=90,&quot;None&quot;)</code> lists Sofia, Maya and Zoe.</p><p>The list updates when a score changes.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Your manager wants total salary by department and by start year, and may change the layout.</p>
+<form class="en-choices"><fieldset aria-labelledby="q8"><label><input type="radio" name="q8" value="0"><span>SUMIFS formulas</span></label><label><input type="radio" name="q8" value="1"><span>A PivotTable</span></label><label><input type="radio" name="q8" value="2"><span>VBA</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Two groupings, and the question may change.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>A PivotTable</strong></p><p>You can drag fields around instead of rewriting formulas.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">9</span></div>
+<p class="xc-task-desc" id="q9">Ten branches send a CSV with the same columns every month.</p>
+<form class="en-choices"><fieldset aria-labelledby="q9"><label><input type="radio" name="q9" value="0"><span>Copy and paste</span></label><label><input type="radio" name="q9" value="1"><span>Power Query</span></label><label><input type="radio" name="q9" value="2"><span>XLOOKUP</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>It repeats.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Power Query</strong></p><p>Build the steps once and refresh them every month.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">10</span></div>
+<p class="xc-task-desc" id="q10">After everything is updated, you export the same three sheets to PDF each Friday.</p>
+<form class="en-choices"><fieldset aria-labelledby="q10"><label><input type="radio" name="q10" value="0"><span>VBA</span></label><label><input type="radio" name="q10" value="1"><span>Data validation</span></label><label><input type="radio" name="q10" value="2"><span>Goal Seek</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>You are repeating clicks, not calculations.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>VBA</strong></p><p>This is a fixed sequence of actions, which is what macros do well.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Say which tool you would use before you start</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Solve the formula questions without looking at the hints</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Build at least one of the three projects</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Check a result in a second way</span></label></div>
+<div class="lesson-nav"><a class="btn" href="automate-monthly-report.html">← Automate a monthly report in Excel with VBA</a><a class="btn primary" href="../index.html">All lessons →</a></div>
+</main></div>
+</body></html>

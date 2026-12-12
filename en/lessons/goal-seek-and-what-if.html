@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel Goal Seek, data tables and Solver</title>
+<meta name="description" content="Find the price you need to reach a profit target with Excel Goal Seek, compare outcomes with a data table, and know when to use Scenario Manager or Solver.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/goal-seek-and-what-if.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/goal-seek-and-what-if.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P4-03.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/goal-seek-and-what-if.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel Goal Seek, data tables and Solver">
+<meta property="og:description" content="Find the price you need to reach a profit target with Excel Goal Seek, compare outcomes with a data table, and know when to use Scenario Manager or Solver.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/goal-seek-and-what-if.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What-if analysis: Goal Seek, data tables, scenarios and Solver","description":"Find the price you need to reach a profit target with Excel Goal Seek, compare outcomes with a data table, and know when to use Scenario Manager or Solver.","url":"https://excel-learning-theta.vercel.app/en/lessons/goal-seek-and-what-if.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Build a model with separate input cells","Use Goal Seek to reach a target","Choose between a data table and scenarios","Turn on Solver"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P4-03.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Choose the tool by the question</a></li><li><a href="#model">Build a small model first</a></li><li><a href="#goalseek">Goal Seek: work backward</a></li><li><a href="#datatable">Data table: compare many values at once</a></li><li><a href="#solver">Turn on Solver</a></li><li><a href="#mistakes">Before you trust the answer</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>What-if analysis: Goal Seek, data tables, scenarios and Solver</h1>
+<div class="tldr"><strong>In short</strong><p>Use Goal Seek to work backward from a result, a data table to compare many values, scenarios for a few named plans, and Solver when there are limits.</p></div>
+<article class="md-body">
+<p class="en-intro">A normal formula goes from inputs to a result. What-if analysis answers the opposite kind of question, such as “What price do we need to make 20,000?”</p>
+<h2 id="choose">Choose the tool by the question</h2>
+<div class="table-scroll"><table><thead><tr><th>The question</th><th>Tool</th><th>Inputs it can change</th></tr></thead><tbody><tr><td>What input gives me this result?</td><td>Goal Seek</td><td>One</td></tr><tr><td>How does the result change across a range of values?</td><td>Data table</td><td>One or two</td></tr><tr><td>How do our best, normal and worst cases compare?</td><td>Scenario Manager</td><td>Up to 32</td></tr><tr><td>What is the best mix within our limits?</td><td>Solver</td><td>Several, with constraints</td></tr></tbody></table></div>
+<h2 id="model">Build a small model first</h2>
+<p>Put each assumption in its own cell and let one formula use them all. In the practice table below, the profit is <code>=(B2-B3)*B4-B5</code>: price minus unit cost, times units, minus fixed costs. If you type numbers directly into the formula, these tools have nothing to change.</p>
+<h2 id="goalseek">Goal Seek: work backward</h2>
+<ol><li>Choose <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</li><li>In <strong>Set cell</strong>, select the cell with the profit formula.</li><li>In <strong>To value</strong>, type the target, such as 20000.</li><li>In <strong>By changing cell</strong>, select the price and choose <strong>OK</strong>.</li></ol><p>Goal Seek replaces the price in your sheet. Choose Cancel if you only wanted to look. It stops when it is close enough, so you may see 139.9999 instead of 140.</p>
+<h2 id="datatable">Data table: compare many values at once</h2>
+<ol><li>List the prices you want to test in a column, starting one row below an empty cell.</li><li>List the unit numbers in the row above, starting one cell to the right of the prices.</li><li>In the corner cell, type a formula that points to your profit cell.</li><li>Select the whole block and choose <strong>Data &gt; What-If Analysis &gt; Data Table</strong>.</li><li>Set the row input cell to units and the column input cell to price.</li></ol><p>Don’t confuse this with Insert &gt; Table. The names are similar, but they have nothing to do with each other.</p>
+<h2 id="solver">Turn on Solver</h2>
+<p>Solver is an add-in that comes with Excel. On Windows, go to <strong>File &gt; Options &gt; Add-ins</strong>, choose Excel Add-ins next to Manage, select Go and tick Solver Add-in. On a Mac, choose <strong>Tools &gt; Excel Add-ins</strong>. It then appears on the Data tab.</p>
+<h2 id="mistakes">Before you trust the answer</h2>
+<h3>The answer is only as good as the model</h3><p>If the cost is wrong, Goal Seek will calculate a precise price from the wrong cost. Check the formula with numbers you can work out by hand.</p>
+<h3>The answer may make no sense</h3><p>Excel doesn’t know that a price can’t be negative or that you can’t sell half a chair. Look at the result before you use it, or add limits in Solver.</p>
+<h3>Nobody can see what you assumed</h3><p>Keep the inputs, the limits and the result together on one sheet, with a short note about where each number comes from.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Goal Seek and Solver work in Excel for Windows and Mac. Microsoft’s instructions for data tables and scenarios describe Excel for Windows; Excel for Mac has them in the same What-If Analysis menu. Google Sheets has no built-in version, but there are Goal Seek and Solver add-ons.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and put the profit formula in B6. Use Goal Seek where the question asks for an input, and type the number you get.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Profit model</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Item</strong></td><td><strong>Value</strong></td></tr><tr><th scope="row">2</th><td>Price</td><td>120</td></tr><tr><th scope="row">3</th><td>Unit cost</td><td>70</td></tr><tr><th scope="row">4</th><td>Units</td><td>500</td></tr><tr><th scope="row">5</th><td>Fixed costs</td><td>15000</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
+<section class="xc-task" data-answers="[&quot;10000&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">What profit does the model give right now?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>=(B2-B3)*B4-B5</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>10,000</strong></p><p>Each unit earns 50. 500 units earn 25,000, and 15,000 goes to fixed costs.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;140&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">What price do you need for a profit of 20000?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Set cell: the profit. By changing: the price.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>140</strong></p><p>You need 35,000 from 500 units. That is 70 per unit on top of the cost of 70.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;300&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Set the price back to 120. How many units do you need to break even?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Break even means a profit of 0.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>300</strong></p><p>15,000 divided by 50 per unit.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;800&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">With the price at 120, how many units do you need for a profit of 25000?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Change the units this time.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>800</strong></p><p>40,000 divided by 50 per unit.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;9000&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">What is the profit if you raise the price to 130 and sell only 400 units?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Type both values into the model.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>9,000</strong></p><p>In this example, the higher price earns less because of the lost sales.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">You want a grid with five prices across six sales volumes.</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>Goal Seek</span></label><label><input type="radio" name="q6" value="1"><span>Data table</span></label><label><input type="radio" name="q6" value="2"><span>Scenario Manager</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Two inputs, many results.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Data table</strong></p><p>A data table calculates all 30 combinations at once.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">You make three products with limited machine hours and want the most profitable mix.</p>
+<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Solver</span></label><label><input type="radio" name="q7" value="1"><span>Goal Seek</span></label><label><input type="radio" name="q7" value="2"><span>Data table</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>There are several inputs and a limit.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Solver</strong></p><p>Solver can change several cells and respect constraints.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Goal Seek returns a price below your unit cost. What should you do first?</p>
+<form class="en-choices"><fieldset aria-labelledby="q8"><label><input type="radio" name="q8" value="0"><span>Use it anyway</span></label><label><input type="radio" name="q8" value="1"><span>Run Goal Seek again</span></label><label><input type="radio" name="q8" value="2"><span>Check the formula and the assumptions</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Excel only knows what the model tells it.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Check the formula and the assumptions</strong></p><p>An unrealistic answer usually points to a problem in the model.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Build a model with separate input cells</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Use Goal Seek to reach a target</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between a data table and scenarios</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Turn on Solver</span></label></div>
+<div class="lesson-nav"><a class="btn" href="let-and-lambda.html">← LET and LAMBDA in Excel, explained simply</a><a class="btn primary" href="power-query.html">Power Query in Excel for beginners →</a></div>
+</main></div>
+</body></html>

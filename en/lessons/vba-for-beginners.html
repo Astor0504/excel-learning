@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel VBA for beginners: write your first macro</title>
+<meta name="description" content="Open the VBA editor on Windows or Mac, write your first macro, use variables and a For loop, and save the workbook so the macro is still there tomorrow.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/vba-for-beginners.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/vba-for-beginners.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P5-01.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/vba-for-beginners.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel VBA for beginners: write your first macro">
+<meta property="og:description" content="Open the VBA editor on Windows or Mac, write your first macro, use variables and a For loop, and save the workbook so the macro is still there tomorrow.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/vba-for-beginners.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Excel VBA basics: your first macro","description":"Open the VBA editor on Windows or Mac, write your first macro, use variables and a For loop, and save the workbook so the macro is still there tomorrow.","url":"https://excel-learning-theta.vercel.app/en/lessons/vba-for-beginners.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Open the VBA editor","Write a value and a formula to a cell","Write a For loop","Save a workbook as .xlsm"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P5-01.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Should this be a macro?</a></li><li><a href="#open">Open the editor and run a macro</a></li><li><a href="#first">Write to cells</a></li><li><a href="#loop">Repeat something with a loop</a></li><li><a href="#save">Save the file as .xlsm</a></li><li><a href="#mistakes">When nothing happens</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Excel VBA basics: your first macro</h1>
+<div class="tldr"><strong>In short</strong><p>VBA tells Excel to carry out steps for you. Start with a small job you already do by hand, and keep a copy of the file before you run anything.</p></div>
+<article class="md-body">
+<p class="en-intro">VBA is the programming language built into desktop Excel. It is useful for repeating actions, such as formatting a sheet or exporting a PDF. For cleaning data, try Power Query first.</p>
+<h2 id="choose">Should this be a macro?</h2>
+<div class="table-scroll"><table><thead><tr><th>The job</th><th>Better tool</th></tr></thead><tbody><tr><td>Calculate a value in each row</td><td>A formula</td></tr><tr><td>Clean and combine files every month</td><td>Power Query</td></tr><tr><td>Summarize a long list</td><td>A PivotTable</td></tr><tr><td>Click through the same menus every week</td><td>VBA</td></tr><tr><td>Export, rename or create sheets</td><td>VBA</td></tr></tbody></table></div>
+<h2 id="open">Open the editor and run a macro</h2>
+<ol><li>Make a copy of your workbook. Undo doesn’t work after most macros.</li><li>Open the editor with Alt + F11 on Windows. On a Mac, choose <strong>Tools &gt; Macro &gt; Visual Basic Editor</strong>.</li><li>Choose <strong>Insert &gt; Module</strong>. An empty page appears.</li><li>Type or paste the code below.</li><li>Click inside the macro and press F5, or choose <strong>Run</strong>.</li></ol>
+<h2 id="first">Write to cells</h2>
+<pre tabindex="0"><code>Sub FirstMacro()
+    Range(&quot;A1&quot;).Value = &quot;Price&quot;
+    Range(&quot;A2&quot;).Value = 100
+    Range(&quot;A3&quot;).Formula = &quot;=A2*1.08&quot;
+    MsgBox &quot;Done&quot;
+End Sub</code></pre><p>A macro starts with <code>Sub</code> and a name and finishes with <code>End Sub</code>. <code>Range("A1")</code> is a cell, <code>.Value</code> is its content, and <code>MsgBox</code> shows a message. The macro writes to the sheet that is open, so start with an empty one.</p>
+<h2 id="loop">Repeat something with a loop</h2>
+<pre tabindex="0"><code>Option Explicit
+
+Sub AddPositiveAmounts()
+    Dim i As Long
+    Dim total As Double
+
+    For i = 2 To 100
+        If IsNumeric(Cells(i, 2).Value) Then
+            If Cells(i, 2).Value &gt; 0 Then
+                total = total + Cells(i, 2).Value
+            End If
+        End If
+    Next i
+
+    MsgBox &quot;Total: &quot; &amp; total
+End Sub</code></pre><p><code>Dim</code> creates a variable. <code>For i = 2 To 100</code> runs the lines in between 99 times, with <code>i</code> going from 2 to 100. <code>Cells(i, 2)</code> means row i, column 2. <code>IsNumeric</code> skips cells that contain text. <code>Option Explicit</code> goes at the top of the module and makes Excel warn you about misspelled variable names.</p>
+<h2 id="save">Save the file as .xlsm</h2>
+<p>A normal .xlsx file can’t hold macros. Choose <strong>Save As</strong> and the type <strong>Excel Macro-Enabled Workbook (.xlsm)</strong>.</p>
+<h2 id="mistakes">When nothing happens</h2>
+<h3>Excel has blocked the macro</h3><p>Files from the internet or an email are blocked by default. If you know and trust the sender, you can unblock the file in its properties on Windows. If you aren’t sure, don’t run it. A macro can change or delete files.</p>
+<h3>The macro runs on the wrong sheet</h3><p><code>Range("A1")</code> means the active sheet. Use <code>Worksheets("Report").Range("A1")</code> to name the sheet you mean.</p>
+<h3>A yellow line appears in the code</h3><p>Excel has stopped at that line because of an error. Choose <strong>Run &gt; Reset</strong>, fix the line and run the macro again. Press F8 to go through a macro one line at a time. On some laptops you need Fn + F8.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>VBA works in desktop Excel for Windows and Mac. It doesn’t run in Excel for the web or on phones. Google Sheets uses Apps Script, which is a different language.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 6 correct</p>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">You saved a workbook with a macro as .xlsx. What happens to the macro?</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>It is removed</span></label><label><input type="radio" name="q1" value="1"><span>It is kept but turned off</span></label><label><input type="radio" name="q1" value="2"><span>It moves to another file</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which file type can hold code?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>It is removed</strong></p><p>Excel warns you first. Save as .xlsm to keep the macro.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">What does Cells(3, 2) refer to?</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>C2</span></label><label><input type="radio" name="q2" value="1"><span>B3</span></label><label><input type="radio" name="q2" value="2"><span>Both C2 and B3</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The row comes first.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>B3</strong></p><p>Row 3, column 2 is B3.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">How many times does the code inside For i = 2 To 10 run?</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>8</span></label><label><input type="radio" name="q3" value="1"><span>9</span></label><label><input type="radio" name="q3" value="2"><span>10</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Count 2 and 10 as well.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>9</strong></p><p>10 − 2 + 1 = 9.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">What should you do before you run a macro for the first time?</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>Close the VBA editor</span></label><label><input type="radio" name="q4" value="1"><span>Turn off your internet connection</span></label><label><input type="radio" name="q4" value="2"><span>Save a copy of the workbook</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Can you press Undo?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Save a copy of the workbook</strong></p><p>Most macro changes can’t be undone.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">What does Option Explicit do?</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Makes Excel report variables you haven’t declared</span></label><label><input type="radio" name="q5" value="1"><span>Makes the macro faster</span></label><label><input type="radio" name="q5" value="2"><span>Hides the code</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Think about typing errors.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Makes Excel report variables you haven’t declared</strong></p><p>Without it, a misspelled name becomes a new, empty variable.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">You need to remove the same three columns from a new CSV every month. What should you try first?</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>A VBA loop</span></label><label><input type="radio" name="q6" value="1"><span>Power Query</span></label><label><input type="radio" name="q6" value="2"><span>Conditional formatting</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which tool records cleaning steps?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Power Query</strong></p><p>It takes no code, and the next person can see each step.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Open the VBA editor</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Write a value and a formula to a cell</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Write a For loop</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Save a workbook as .xlsm</span></label></div>
+<div class="lesson-nav"><a class="btn" href="power-pivot-data-model.html">← Excel Data Model, Power Pivot and DAX basics</a><a class="btn primary" href="vba-arrays-and-error-handling.html">Faster, safer Excel macros with VBA →</a></div>
+</main></div>
+</body></html>

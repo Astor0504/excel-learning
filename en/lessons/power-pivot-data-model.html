@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel Data Model, Power Pivot and DAX basics</title>
+<meta name="description" content="Understand relationships, measures and DAX in the Excel Data Model, see when you really need Power Pivot, and what your options are on a Mac.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/power-pivot-data-model.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/power-pivot-data-model.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P4-05.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/power-pivot-data-model.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel Data Model, Power Pivot and DAX basics">
+<meta property="og:description" content="Understand relationships, measures and DAX in the Excel Data Model, see when you really need Power Pivot, and what your options are on a Mac.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/power-pivot-data-model.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Power Pivot and the Data Model: when one table isn’t enough","description":"Understand relationships, measures and DAX in the Excel Data Model, see when you really need Power Pivot, and what your options are on a Mac.","url":"https://excel-learning-theta.vercel.app/en/lessons/power-pivot-data-model.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Explain a relationship between two tables","Tell a fact table from a dimension table","Choose between a measure and a calculated column","Decide whether a report needs a Data Model at all"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P4-05.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Do you need a Data Model?</a></li><li><a href="#terms">Four terms to know</a></li><li><a href="#steps">Connect two tables in Excel for Windows</a></li><li><a href="#syntax">What DAX looks like</a></li><li><a href="#measure">Measure or calculated column?</a></li><li><a href="#mistakes">Common problems</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Power Pivot and the Data Model: when one table isn’t enough</h1>
+<div class="tldr"><strong>In short</strong><p>The Data Model connects several tables so that one PivotTable can use them all. Most small reports don’t need it.</p></div>
+<article class="md-body">
+<p class="en-intro">A normal PivotTable reads one table. Once orders, customers and products live in separate tables, you can either copy everything into one large table with lookups, or connect the tables with a Data Model.</p>
+<h2 id="choose">Do you need a Data Model?</h2>
+<div class="table-scroll"><table><thead><tr><th>Your situation</th><th>Start with</th></tr></thead><tbody><tr><td>One list, up to a few tens of thousands of rows</td><td>A normal PivotTable</td></tr><tr><td>Two lists, and you need one or two extra columns</td><td>XLOOKUP, then a PivotTable</td></tr><tr><td>Files that need cleaning first</td><td>Power Query, then a PivotTable</td></tr><tr><td>Several tables that share IDs</td><td>The Data Model</td></tr><tr><td>The same definition of margin in many reports</td><td>The Data Model, with measures</td></tr><tr><td>Dashboards for many people</td><td>Power BI</td></tr></tbody></table></div>
+<h2 id="terms">Four terms to know</h2>
+<div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Fact table</td><td>The long list of events</td><td>Orders</td></tr><tr><td>Dimension table</td><td>One row per thing, with descriptions</td><td>Customers, Products, Dates</td></tr><tr><td>Relationship</td><td>The link between two tables</td><td>Orders[CustomerID] to Customers[CustomerID]</td></tr><tr><td>Measure</td><td>A calculation that adapts to the PivotTable</td><td>Total sales, margin %</td></tr></tbody></table></div>
+<h2 id="steps">Connect two tables in Excel for Windows</h2>
+<ol><li>Turn both lists into tables and give them clear names.</li><li>Choose <strong>Data &gt; Relationships &gt; New</strong> and select the shared ID in each table. The ID must be unique in the dimension table.</li><li>Choose <strong>Insert &gt; PivotTable</strong> and select the option to use the workbook’s Data Model.</li><li>Drag fields from both tables into the same PivotTable.</li></ol>
+<h2 id="syntax">What DAX looks like</h2>
+<pre tabindex="0"><code>Total Sales := SUM(Orders[Amount])
+
+Electronics Sales := CALCULATE([Total Sales], Products[Category] = &quot;Electronics&quot;)
+
+Sales Last Year := CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dates[Date]))
+
+Margin % := DIVIDE([Total Sales] - SUM(Orders[Cost]), [Total Sales])</code></pre>
+<h2 id="measure">Measure or calculated column?</h2>
+<p>A <strong>calculated column</strong> works out one value for each row and stores it, like a formula you fill down. Use it for labels, such as “Large” or “Small” order.</p><p>A <strong>measure</strong> is calculated when the PivotTable needs it, for whatever region, month or product is on that row. Use it for totals and ratios. A margin percentage has to be a measure, because you can’t add or average the percentages of single orders and get the right total.</p><p><code>CALCULATE</code> is the function to learn first. It takes a measure and changes the filter it runs under.</p>
+<h2 id="mistakes">Common problems</h2>
+<h3>Every row shows the same total</h3><p>The two tables aren’t connected, or the relationship uses the wrong column. Check it under <strong>Data &gt; Relationships</strong>.</p>
+<h3>Excel refuses to create the relationship</h3><p>The ID appears more than once on the side where it should be unique. Remove the duplicates from the customer or product table first.</p>
+<h3>Time comparisons return blanks</h3><p>Functions such as <code>SAMEPERIODLASTYEAR</code> need a separate date table with every day in the period, without gaps.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Creating a Data Model and measures requires Excel for Windows. At the time of writing, Excel for Mac can’t create relationships or DAX measures. On a Mac, use Power Query or XLOOKUP with a normal PivotTable, or open shared Power BI reports in a browser. Power BI Desktop, the app for building reports, is for Windows only.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer for each situation.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 6 correct</p>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">You have one list with 8,000 orders and need sales by month.</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>A normal PivotTable</span></label><label><input type="radio" name="q1" value="1"><span>A Data Model with measures</span></label><label><input type="radio" name="q1" value="2"><span>Power BI</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>How many tables are there?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>A normal PivotTable</strong></p><p>One table is exactly what a normal PivotTable is for.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Orders, customers and products are separate tables, and you need margin by customer type and category.</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>Conditional formatting</span></label><label><input type="radio" name="q2" value="1"><span>The Data Model</span></label><label><input type="radio" name="q2" value="2"><span>Goal Seek</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The answer uses all three tables.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>The Data Model</strong></p><p>Relationships let one PivotTable use fields from all of them.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Which table is the fact table?</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>Products</span></label><label><input type="radio" name="q3" value="1"><span>Customers</span></label><label><input type="radio" name="q3" value="2"><span>Orders</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Which one gets a new row for every event?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Orders</strong></p><p>The other two describe things. Orders records what happened.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">You need margin percent by region, product and month.</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>A measure</span></label><label><input type="radio" name="q4" value="1"><span>A calculated column</span></label><label><input type="radio" name="q4" value="2"><span>A text column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>It has to be right at every level.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>A measure</strong></p><p>A measure recalculates the ratio from the totals for each group.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">A customer ID appears twice in the Customers table. What happens when you link it to Orders?</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Excel picks the first one</span></label><label><input type="radio" name="q5" value="1"><span>The relationship can’t be created as intended</span></label><label><input type="radio" name="q5" value="2"><span>The order amounts double without a warning</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One side has to be unique.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>The relationship can’t be created as intended</strong></p><p>Each order must point to exactly one customer.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">You work on a Mac and need shared measures for a team.</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>Use Excel for Windows or Power BI</span></label><label><input type="radio" name="q6" value="1"><span>Turn on Power Pivot in the Mac settings</span></label><label><input type="radio" name="q6" value="2"><span>Protect the sheet</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Check the version notes above.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Use Excel for Windows or Power BI</strong></p><p>Power Pivot isn’t part of Excel for Mac.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Explain a relationship between two tables</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Tell a fact table from a dimension table</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between a measure and a calculated column</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Decide whether a report needs a Data Model at all</span></label></div>
+<div class="lesson-nav"><a class="btn" href="power-query.html">← Power Query in Excel for beginners</a><a class="btn primary" href="vba-for-beginners.html">Excel VBA for beginners: write your first macro →</a></div>
+</main></div>
+</body></html>
