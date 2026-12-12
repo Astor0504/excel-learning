@@ -36,7 +36,7 @@
 <h2 id="choose">Match the mistake to a rule</h2>
 <div class="table-scroll"><table><thead><tr><th>The mistake</th><th>Validation type</th><th>Example</th></tr></thead><tbody><tr><td>Typos and different names for the same thing</td><td>List</td><td>Department is Sales, Finance or IT</td></tr><tr><td>Numbers outside a sensible range</td><td>Whole number or Decimal</td><td>Discount between 0% and 30%</td></tr><tr><td>Dates outside a period</td><td>Date</td><td>Only dates in this quarter</td></tr><tr><td>Codes that are too long or too short</td><td>Text length</td><td>Exactly 4 characters</td></tr><tr><td>Anything that depends on another cell</td><td>Custom</td><td>End date can’t be before the start date</td></tr></tbody></table></div>
 <h2 id="list">Create a drop-down list</h2>
-<ol><li>Type the options in a column on a separate sheet and turn them into a table.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select the options.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>
+<ol><li>Type the options in a column on a separate sheet and turn them into a table, so the list can grow later.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select the options. After you add an option to the table, check that the drop-down shows it.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>
 <h2 id="messages">Tell people what went wrong</h2>
 <p>The Data Validation window has two more tabs. <strong>Input Message</strong> shows a note when someone selects the cell. <strong>Error Alert</strong> controls what happens after an invalid entry.</p><ul><li><strong>Stop</strong> rejects the value.</li><li><strong>Warning</strong> asks whether to keep it.</li><li><strong>Information</strong> shows a message and lets it through.</li></ul><p>Write a message that says what to do, such as “Enter a discount between 0% and 30%.”</p>
 <h2 id="syntax">Custom formulas</h2>
@@ -45,7 +45,7 @@
 =COUNTIF($A$2:$A$100,A2)=1       # no repeated IDs
 =LEN(A2)=4                       # exactly 4 characters
 =WEEKDAY(C2,2)&lt;=5                # Monday to Friday
-=ISNUMBER(E2)                    # numbers only</code></pre>
+=ISNUMBER(E2)                    # numbers only</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="dependent">A drop-down that depends on another</h2>
 <p>Say column A holds a department and column B should offer only that department’s teams.</p><ol><li>List the teams for each department in its own range.</li><li>Name each range after its department, for example <code>Sales</code>.</li><li>Set the validation in column B to List with the source <code>=INDIRECT(A2)</code>.</li></ol><p>The range name has to match the text in A2 exactly. Names can’t contain spaces, so a department called “Human Resources” needs a different label. If someone changes the department later, the old team stays until it is replaced.</p>
 <h2 id="mistakes">What data validation can’t do</h2>

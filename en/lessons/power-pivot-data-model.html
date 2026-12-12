@@ -40,7 +40,8 @@
 <h2 id="steps">Connect two tables in Excel for Windows</h2>
 <ol><li>Turn both lists into tables and give them clear names.</li><li>Choose <strong>Data &gt; Relationships &gt; New</strong> and select the shared ID in each table. The ID must be unique in the dimension table.</li><li>Choose <strong>Insert &gt; PivotTable</strong> and select the option to use the workbook’s Data Model.</li><li>Drag fields from both tables into the same PivotTable.</li></ol>
 <h2 id="syntax">What DAX looks like</h2>
-<pre tabindex="0"><code>Total Sales := SUM(Orders[Amount])
+<pre tabindex="0"><code># As typed in the Power Pivot window: name := formula
+Total Sales := SUM(Orders[Amount])
 
 Electronics Sales := CALCULATE([Total Sales], Products[Category] = &quot;Electronics&quot;)
 
@@ -48,14 +49,14 @@ Sales Last Year := CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dates[Date]))
 
 Margin % := DIVIDE([Total Sales] - SUM(Orders[Cost]), [Total Sales])</code></pre>
 <h2 id="measure">Measure or calculated column?</h2>
-<p>A <strong>calculated column</strong> works out one value for each row and stores it, like a formula you fill down. Use it for labels, such as “Large” or “Small” order.</p><p>A <strong>measure</strong> is calculated when the PivotTable needs it, for whatever region, month or product is on that row. Use it for totals and ratios. A margin percentage has to be a measure, because you can’t add or average the percentages of single orders and get the right total.</p><p><code>CALCULATE</code> is the function to learn first. It takes a measure and changes the filter it runs under.</p>
+<p>A <strong>calculated column</strong> works out one value for each row and stores it, like a formula you fill down. Use it for labels, such as “Large” or “Small” order.</p><p>A <strong>measure</strong> is calculated when the PivotTable needs it, for whatever region, month or product is on that row. Use it for totals and ratios. A margin percentage has to be a measure, because you can’t add or average the percentages of single orders and get the right total.</p><p><code>CALCULATE</code> is the function to learn first. It runs a calculation, such as a measure, under a different filter.</p>
 <h2 id="mistakes">Common problems</h2>
 <h3>Every row shows the same total</h3><p>The two tables aren’t connected, or the relationship uses the wrong column. Check it under <strong>Data &gt; Relationships</strong>.</p>
 <h3>Excel refuses to create the relationship</h3><p>The ID appears more than once on the side where it should be unique. Remove the duplicates from the customer or product table first.</p>
-<h3>Time comparisons return blanks</h3><p>Functions such as <code>SAMEPERIODLASTYEAR</code> need a separate date table with every day in the period, without gaps.</p>
+<h3>Time comparisons return blanks</h3><p>Functions such as <code>SAMEPERIODLASTYEAR</code> need a separate date table with every day in the period, without gaps, that is marked as a date table.</p>
 
 <h2 id="versions">Which versions work?</h2>
-<p>Creating a Data Model and measures requires Excel for Windows. At the time of writing, Excel for Mac can’t create relationships or DAX measures. On a Mac, use Power Query or XLOOKUP with a normal PivotTable, or open shared Power BI reports in a browser. Power BI Desktop, the app for building reports, is for Windows only.</p>
+<p>Microsoft’s instructions for the Data Model and Power Pivot cover Excel for Windows, and Power Pivot isn’t included in every Office edition. It isn’t part of Excel for Mac. On a Mac, use Power Query or XLOOKUP with a normal PivotTable, or open shared Power BI reports in a browser. Power BI Desktop, the app for building reports, is for Windows only.</p>
 <h2 id="practice">Practice</h2>
 <p>Choose the best answer for each situation.</p>
 
@@ -95,18 +96,18 @@ Margin % := DIVIDE([Total Sales] - SUM(Orders[Cost]), [Total Sales])</code></pre
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">A customer ID appears twice in the Customers table. What happens when you link it to Orders?</p>
-<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Excel picks the first one</span></label><label><input type="radio" name="q5" value="1"><span>The relationship can’t be created as intended</span></label><label><input type="radio" name="q5" value="2"><span>The order amounts double without a warning</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Excel uses the first one</span></label><label><input type="radio" name="q5" value="1"><span>Excel won’t create the relationship</span></label><label><input type="radio" name="q5" value="2"><span>The order amounts double without a warning</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>One side has to be unique.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>The relationship can’t be created as intended</strong></p><p>Each order must point to exactly one customer.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Excel won’t create the relationship</strong></p><p>Each order must point to exactly one customer.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">You work on a Mac and need shared measures for a team.</p>
-<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>Use Excel for Windows or Power BI</span></label><label><input type="radio" name="q6" value="1"><span>Turn on Power Pivot in the Mac settings</span></label><label><input type="radio" name="q6" value="2"><span>Protect the sheet</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>Build it on a Windows computer with Excel or Power BI Desktop</span></label><label><input type="radio" name="q6" value="1"><span>Turn on Power Pivot in the Mac settings</span></label><label><input type="radio" name="q6" value="2"><span>Protect the sheet</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Check the version notes above.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>Use Excel for Windows or Power BI</strong></p><p>Power Pivot isn’t part of Excel for Mac.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Build it on a Windows computer with Excel or Power BI Desktop</strong></p><p>Power Pivot isn’t part of Excel for Mac.</p></details>
 </section>
 </article>
 <div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Explain a relationship between two tables</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Tell a fact table from a dimension table</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between a measure and a calculated column</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Decide whether a report needs a Data Model at all</span></label></div>

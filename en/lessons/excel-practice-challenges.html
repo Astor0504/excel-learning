@@ -45,7 +45,7 @@
 <h3>Change something</h3><p>Add a row, delete a row and change a date. A good workbook adapts without any repair.</p>
 
 <h2 id="versions">Which versions work?</h2>
-<p>The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later.</p>
+<p>The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later. Projects 1 and 2 use XLOOKUP and UNIQUE, which also need Excel 2021 or later, or Microsoft 365.</p>
 <h2 id="practice">Practice</h2>
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employees</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>ID</strong></td><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Start date</strong></td><td><strong>Salary</strong></td><td><strong>Score</strong></td></tr><tr><th scope="row">2</th><td>E001</td><td>Emma</td><td>Sales</td><td>2019-03-15</td><td>55000</td><td>88</td></tr><tr><th scope="row">3</th><td>E002</td><td>Liam</td><td>Finance</td><td>2021-07-01</td><td>48000</td><td>72</td></tr><tr><th scope="row">4</th><td>E003</td><td>Sofia</td><td>Sales</td><td>2016-11-20</td><td>68000</td><td>95</td></tr><tr><th scope="row">5</th><td>E004</td><td>Noah</td><td>HR</td><td>2023-01-10</td><td>42000</td><td>65</td></tr><tr><th scope="row">6</th><td>E005</td><td>Maya</td><td>IT</td><td>2018-05-28</td><td>75000</td><td>91</td></tr><tr><th scope="row">7</th><td>E006</td><td>Owen</td><td>Finance</td><td>2020-09-01</td><td>52000</td><td>79</td></tr><tr><th scope="row">8</th><td>E007</td><td>Zoe</td><td>Sales</td><td>2015-04-12</td><td>82000</td><td>98</td></tr><tr><th scope="row">9</th><td>E008</td><td>Ivan</td><td>IT</td><td>2022-08-15</td><td>63000</td><td>84</td></tr></tbody></table></div></div>
@@ -56,7 +56,7 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>DATEDIF with DATE for the end date.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=DATEDIF(D2,DATE(2026,3,31),&quot;Y&quot;)</code> returns <strong>7</strong></p><p>She started on March 15, 2019, so the seventh year was complete two weeks earlier.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=DATEDIF(D2,DATE(2026,3,31),&quot;Y&quot;)</code> returns <strong>7</strong></p><p>She started on March 15, 2019, so her seventh anniversary was two weeks earlier.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;=IFS(E2&gt;=70000,\&quot;Senior\&quot;,E2&gt;=50000,\&quot;Mid\&quot;,TRUE,\&quot;Junior\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
@@ -96,7 +96,7 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>MATCH finds the position in column A.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=INDEX(B2:B9,MATCH(&quot;E005&quot;,A2:A9,0))</code> returns <strong>Maya</strong></p><p>This version works for people with older versions of Excel too.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=INDEX(B2:B9,MATCH(&quot;E005&quot;,A2:A9,0))</code> returns <strong>Maya</strong></p><p>This version also works in older versions of Excel.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;=FILTER(B2:B9,F2:F9&gt;=90,\&quot;None\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>

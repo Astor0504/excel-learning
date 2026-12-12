@@ -29,6 +29,7 @@ def shift(formula, row):
     return '"'.join(parts)
 
 def expand(formula, d):
+    if d: formula = re.sub(r'\b([A-Z]):([A-Z])\b', lambda m: f"{m[1]}1:{m[2]}{len(d['rows']) + 1}", formula)
     # Structured references and named values, as seen from row 2
     if d and 'table' in d:
         col = lambda n: chr(65 + d['head'].index(n))

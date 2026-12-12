@@ -37,7 +37,7 @@ export const LETLAMBDA = {
     { q:'Write a LAMBDA with the inputs “amount” and “rate” that returns amount*(1+rate), and test it with 120000 and 5%.', hint:'Put the test values in a second pair of parentheses.', a:['=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)','=LAMBDA(amount,rate,amount*(1+rate))(120000,0.05)'], result:126000, check:'=120000*(1+5%)', why:'Without the test values, the cell shows #CALC! because the function has no input.' },
     { q:'What does =AGGREGATE(1,6,B2:B100) return?', choices:['The average, ignoring errors','The sum, ignoring hidden rows','The sixth value'], correct:0, hint:'The first number picks the calculation and the second picks what to ignore.', why:'1 means AVERAGE and 6 means ignore error values.' },
     { q:'A large workbook with thousands of OFFSET formulas is slow. Why?', choices:['OFFSET opens other files','OFFSET recalculates every time Excel recalculates','OFFSET makes a copy of the data'], correct:1, hint:'Think of the word “volatile”.', why:'Replace OFFSET with INDEX or a table reference where you can.' },
-    { q:'A colleague with Excel 2021 gets #NAME? from your LAMBDA. What is the cause?', choices:['A typing error in the sheet name','The file is protected','Their version doesn’t have LAMBDA'], correct:2, hint:'Check the version list above.', why:'LET is available in Excel 2021, but LAMBDA isn’t.' },
+    { q:'A colleague with Excel 2021 gets #NAME? from your LAMBDA. What is the cause?', choices:['The numbers are stored as text','The file is protected','Their version doesn’t have LAMBDA'], correct:2, hint:'Check the version list above.', why:'LET is available in Excel 2021, but LAMBDA isn’t.' },
   ],
   goals: ['Rewrite a formula with LET','Test a LAMBDA in a cell','Save a LAMBDA under a name','Explain what “volatile” means'],
 };
@@ -48,14 +48,14 @@ export const WHATIF = {
   h1: 'What-if analysis: Goal Seek, data tables, scenarios and Solver',
   desc: 'Find the price you need to reach a profit target with Excel Goal Seek, compare outcomes with a data table, and know when to use Scenario Manager or Solver.',
   tldr: 'Use Goal Seek to work backward from a result, a data table to compare many values, scenarios for a few named plans, and Solver when there are limits.',
-  intro: 'A normal formula goes from inputs to a result. What-if analysis answers the opposite kind of question, such as “What price do we need to make 20,000?”',
+  intro: 'A normal formula goes from inputs to a result. What-if analysis answers the opposite kind of question, such as “What price do we need for a profit of $20,000?”',
   choose: { h: 'Choose the tool by the question', head: ['The question','Tool','Inputs it can change'], rows: [
     ['What input gives me this result?','Goal Seek','One'],['How does the result change across a range of values?','Data table','One or two'],
     ['How do our best, normal and worst cases compare?','Scenario Manager','Up to 32'],['What is the best mix within our limits?','Solver','Several, with constraints']]},
   sections: [
     { id: 'model', h: 'Build a small model first', html: '<p>Put each assumption in its own cell and let one formula use them all. In the practice table below, the profit is <code>=(B2-B3)*B4-B5</code>: price minus unit cost, times units, minus fixed costs. If you type numbers directly into the formula, these tools have nothing to change.</p>' },
-    { id: 'goalseek', h: 'Goal Seek: work backward', html: '<ol><li>Choose <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</li><li>In <strong>Set cell</strong>, select the cell with the profit formula.</li><li>In <strong>To value</strong>, type the target, such as 20000.</li><li>In <strong>By changing cell</strong>, select the price and choose <strong>OK</strong>.</li></ol><p>Goal Seek replaces the price in your sheet. Choose Cancel if you only wanted to look. It stops when it is close enough, so you may see 139.9999 instead of 140.</p>' },
-    { id: 'datatable', h: 'Data table: compare many values at once', html: '<ol><li>List the prices you want to test in a column, starting one row below an empty cell.</li><li>List the unit numbers in the row above, starting one cell to the right of the prices.</li><li>In the corner cell, type a formula that points to your profit cell.</li><li>Select the whole block and choose <strong>Data &gt; What-If Analysis &gt; Data Table</strong>.</li><li>Set the row input cell to units and the column input cell to price.</li></ol><p>Don’t confuse this with Insert &gt; Table. The names are similar, but they have nothing to do with each other.</p>' },
+    { id: 'goalseek', h: 'Goal Seek: work backward', html: '<ol><li>Choose <strong>Data &gt; What-If Analysis &gt; Goal Seek</strong>.</li><li>In <strong>Set cell</strong>, select the cell with the profit formula.</li><li>In <strong>To value</strong>, type the target, such as 20000.</li><li>In <strong>By changing cell</strong>, select the price and choose <strong>OK</strong>.</li></ol><p>Goal Seek replaces the price in your sheet, so note the old value first. Choose Cancel if you only wanted to look. It stops when it is close enough, so you may see 139.9999 instead of 140.</p>' },
+    { id: 'datatable', h: 'Data table: compare many values at once', html: '<ol><li>Pick an empty corner cell on the same sheet, for example D1, and enter a formula that points to your profit cell: <code>=B6</code></li><li>Type the prices you want to test below it, in D2:D6.</li><li>Type the unit numbers to the right of it, in E1:I1.</li><li>Select the whole block, D1:I6, and choose <strong>Data &gt; What-If Analysis &gt; Data Table</strong>.</li><li>Set the row input cell to units and the column input cell to price.</li></ol><p>Don’t confuse this with Insert &gt; Table. The names are similar, but they have nothing to do with each other.</p>' },
     { id: 'solver', h: 'Turn on Solver', html: '<p>Solver is an add-in that comes with Excel. On Windows, go to <strong>File &gt; Options &gt; Add-ins</strong>, choose Excel Add-ins next to Manage, select Go and tick Solver Add-in. On a Mac, choose <strong>Tools &gt; Excel Add-ins</strong>. It then appears on the Data tab.</p>' },
   ],
   points: { h: 'Before you trust the answer', items: [
@@ -64,7 +64,7 @@ export const WHATIF = {
     ['Nobody can see what you assumed','<p>Keep the inputs, the limits and the result together on one sheet, with a short note about where each number comes from.</p>'],
   ]},
   compat: 'Goal Seek and Solver work in Excel for Windows and Mac. Microsoft’s instructions for data tables and scenarios describe Excel for Windows; Excel for Mac has them in the same What-If Analysis menu. Google Sheets has no built-in version, but there are Goal Seek and Solver add-ons.',
-  practiceIntro: 'Copy the table into cell A1 of a blank sheet and put the profit formula in B6. Use Goal Seek where the question asks for an input, and type the number you get.',
+  practiceIntro: 'Copy the table into cell A1 of a blank sheet and put the profit formula in B6. Use Goal Seek where the question asks for an input, and type the number you get, rounded to a whole number.',
   data: { caption: 'Profit model', head: ['Item','Value'], rows: [['Price',120],['Unit cost',70],['Units',500],['Fixed costs',15000]]},
   tasks: [
     { q:'What profit does the model give right now?', hint:'=(B2-B3)*B4-B5', a:['10000'], result:10000, check:'=(B2-B3)*B4-B5', why:'Each unit earns 50. 500 units earn 25,000, and 15,000 goes to fixed costs.' },
@@ -90,7 +90,7 @@ export const POWERQUERY = {
     ['Remove columns or rows you don’t need','Remove Columns, filters','Deleting by hand'],['Split “Emma Reed, Sales” into two columns','Split Column','LEFT, MID and FIND'],
     ['Turn month columns into rows','Unpivot Columns','Copying and pasting each month'],['Stack files that have the same columns','Append Queries','Pasting below the last row'],['Add columns from another list','Merge Queries','XLOOKUP']]},
   sections: [
-    { id: 'first', h: 'Your first query', html: '<ol><li>On the <strong>Data</strong> tab, choose <strong>Get Data</strong> and select a CSV file or workbook.</li><li>Check the preview and choose <strong>Transform Data</strong> to open the editor.</li><li>Remove a column, filter out the blank rows and set the type of each column. Each action appears in the list of applied steps.</li><li>Choose <strong>Close &amp; Load</strong>. The result lands in a new sheet as a table.</li><li>Replace the source file with next month’s version, then choose <strong>Data &gt; Refresh All</strong>.</li></ol><p>Your source file never changes. Power Query reads it and keeps the cleaned copy in your workbook.</p>' },
+    { id: 'first', h: 'Your first query', html: '<ol><li>On the <strong>Data</strong> tab, choose <strong>Get Data</strong> and select a CSV file or workbook.</li><li>Check the preview and choose <strong>Transform Data</strong> to open the editor.</li><li>Remove a column, filter out the blank rows and set the type of each column. Each action appears in the list of applied steps.</li><li>Choose <strong>Close &amp; Load</strong>. The result lands in a new sheet as a table.</li><li>Next month, save the new file under the same name in the same folder, then choose <strong>Data &gt; Refresh All</strong>.</li></ol><p>Don’t type inside the loaded table, because a refresh replaces its contents. Put your own notes and formulas next to it.</p><p>Your source file never changes. Power Query reads it and keeps the cleaned copy in your workbook.</p>' },
     { id: 'folder', h: 'Combine a whole folder', html: '<p>In Excel for Windows, choose <strong>Get Data &gt; From File &gt; From Folder</strong>. Power Query applies the same steps to every file and stacks the results. When you add a file to the folder, the next refresh includes it.</p><p>Give the folder only the files you want to combine, with the same column names in each one.</p>' },
   ],
   code: { h: 'What the steps look like as code', text: `let
@@ -105,7 +105,7 @@ in
     ['The file moved','<p>The query remembers the full path. Keep source files in one fixed place, or change the path under <strong>Data Source Settings</strong>.</p>'],
     ['Dates are read the wrong way around','<p>03/04 can be March or April. When you change a column to a date, choose <strong>Using Locale</strong> and pick the country the file comes from.</p>'],
   ]},
-  compat: 'Power Query is built into Excel 2016 and later for Windows. On a Mac you need Microsoft 365. Microsoft lists text, CSV and workbook files among the sources you can import there, while a local folder can be refreshed but not set up on the Mac. Google Sheets doesn’t have Power Query.',
+  compat: 'Power Query is built into Excel 2016 and later for Windows. On a Mac you need Microsoft 365, and fewer sources are available. According to Microsoft’s list, text, CSV and workbook files work on both, but a query on a local folder has to be created in Excel for Windows. Google Sheets doesn’t have Power Query.',
   practiceIntro: 'Choose the best answer for each situation.',
   tasks: [
     { q:'You receive one CSV a month and clean it the same way each time. What does Power Query save you?', choices:['Opening Excel','Repeating the cleaning steps','Checking the result'], correct:1, hint:'What does it record?', why:'The steps are stored, so a refresh repeats them. You should still check the result.' },
@@ -132,28 +132,29 @@ export const DATAMODEL = {
     { id: 'terms', h: 'Four terms to know', html: `<div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Fact table</td><td>The long list of events</td><td>Orders</td></tr><tr><td>Dimension table</td><td>One row per thing, with descriptions</td><td>Customers, Products, Dates</td></tr><tr><td>Relationship</td><td>The link between two tables</td><td>Orders[CustomerID] to Customers[CustomerID]</td></tr><tr><td>Measure</td><td>A calculation that adapts to the PivotTable</td><td>Total sales, margin %</td></tr></tbody></table></div>` },
     { id: 'steps', h: 'Connect two tables in Excel for Windows', html: '<ol><li>Turn both lists into tables and give them clear names.</li><li>Choose <strong>Data &gt; Relationships &gt; New</strong> and select the shared ID in each table. The ID must be unique in the dimension table.</li><li>Choose <strong>Insert &gt; PivotTable</strong> and select the option to use the workbook’s Data Model.</li><li>Drag fields from both tables into the same PivotTable.</li></ol>' },
   ],
-  code: { h: 'What DAX looks like', text: `Total Sales := SUM(Orders[Amount])
+  code: { h: 'What DAX looks like', text: `# As typed in the Power Pivot window: name := formula
+Total Sales := SUM(Orders[Amount])
 
 Electronics Sales := CALCULATE([Total Sales], Products[Category] = "Electronics")
 
 Sales Last Year := CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dates[Date]))
 
 Margin % := DIVIDE([Total Sales] - SUM(Orders[Cost]), [Total Sales])` },
-  extra: { id: 'measure', h: 'Measure or calculated column?', html: '<p>A <strong>calculated column</strong> works out one value for each row and stores it, like a formula you fill down. Use it for labels, such as “Large” or “Small” order.</p><p>A <strong>measure</strong> is calculated when the PivotTable needs it, for whatever region, month or product is on that row. Use it for totals and ratios. A margin percentage has to be a measure, because you can’t add or average the percentages of single orders and get the right total.</p><p><code>CALCULATE</code> is the function to learn first. It takes a measure and changes the filter it runs under.</p>' },
+  extra: { id: 'measure', h: 'Measure or calculated column?', html: '<p>A <strong>calculated column</strong> works out one value for each row and stores it, like a formula you fill down. Use it for labels, such as “Large” or “Small” order.</p><p>A <strong>measure</strong> is calculated when the PivotTable needs it, for whatever region, month or product is on that row. Use it for totals and ratios. A margin percentage has to be a measure, because you can’t add or average the percentages of single orders and get the right total.</p><p><code>CALCULATE</code> is the function to learn first. It runs a calculation, such as a measure, under a different filter.</p>' },
   points: { h: 'Common problems', items: [
     ['Every row shows the same total','<p>The two tables aren’t connected, or the relationship uses the wrong column. Check it under <strong>Data &gt; Relationships</strong>.</p>'],
     ['Excel refuses to create the relationship','<p>The ID appears more than once on the side where it should be unique. Remove the duplicates from the customer or product table first.</p>'],
-    ['Time comparisons return blanks','<p>Functions such as <code>SAMEPERIODLASTYEAR</code> need a separate date table with every day in the period, without gaps.</p>'],
+    ['Time comparisons return blanks','<p>Functions such as <code>SAMEPERIODLASTYEAR</code> need a separate date table with every day in the period, without gaps, that is marked as a date table.</p>'],
   ]},
-  compat: 'Creating a Data Model and measures requires Excel for Windows. At the time of writing, Excel for Mac can’t create relationships or DAX measures. On a Mac, use Power Query or XLOOKUP with a normal PivotTable, or open shared Power BI reports in a browser. Power BI Desktop, the app for building reports, is for Windows only.',
+  compat: 'Microsoft’s instructions for the Data Model and Power Pivot cover Excel for Windows, and Power Pivot isn’t included in every Office edition. It isn’t part of Excel for Mac. On a Mac, use Power Query or XLOOKUP with a normal PivotTable, or open shared Power BI reports in a browser. Power BI Desktop, the app for building reports, is for Windows only.',
   practiceIntro: 'Choose the best answer for each situation.',
   tasks: [
     { q:'You have one list with 8,000 orders and need sales by month.', choices:['A normal PivotTable','A Data Model with measures','Power BI'], correct:0, hint:'How many tables are there?', why:'One table is exactly what a normal PivotTable is for.' },
     { q:'Orders, customers and products are separate tables, and you need margin by customer type and category.', choices:['Conditional formatting','The Data Model','Goal Seek'], correct:1, hint:'The answer uses all three tables.', why:'Relationships let one PivotTable use fields from all of them.' },
     { q:'Which table is the fact table?', choices:['Products','Customers','Orders'], correct:2, hint:'Which one gets a new row for every event?', why:'The other two describe things. Orders records what happened.' },
     { q:'You need margin percent by region, product and month.', choices:['A measure','A calculated column','A text column'], correct:0, hint:'It has to be right at every level.', why:'A measure recalculates the ratio from the totals for each group.' },
-    { q:'A customer ID appears twice in the Customers table. What happens when you link it to Orders?', choices:['Excel picks the first one','The relationship can’t be created as intended','The order amounts double without a warning'], correct:1, hint:'One side has to be unique.', why:'Each order must point to exactly one customer.' },
-    { q:'You work on a Mac and need shared measures for a team.', choices:['Use Excel for Windows or Power BI','Turn on Power Pivot in the Mac settings','Protect the sheet'], correct:0, hint:'Check the version notes above.', why:'Power Pivot isn’t part of Excel for Mac.' },
+    { q:'A customer ID appears twice in the Customers table. What happens when you link it to Orders?', choices:['Excel uses the first one','Excel won’t create the relationship','The order amounts double without a warning'], correct:1, hint:'One side has to be unique.', why:'Each order must point to exactly one customer.' },
+    { q:'You work on a Mac and need shared measures for a team.', choices:['Build it on a Windows computer with Excel or Power BI Desktop','Turn on Power Pivot in the Mac settings','Protect the sheet'], correct:0, hint:'Check the version notes above.', why:'Power Pivot isn’t part of Excel for Mac.' },
   ],
   goals: ['Explain a relationship between two tables','Tell a fact table from a dimension table','Choose between a measure and a calculated column','Decide whether a report needs a Data Model at all'],
 };
@@ -168,7 +169,7 @@ export const VBABASICS = {
   choose: { h: 'Should this be a macro?', head: ['The job','Better tool'], rows: [
     ['Calculate a value in each row','A formula'],['Clean and combine files every month','Power Query'],['Summarize a long list','A PivotTable'],['Click through the same menus every week','VBA'],['Export, rename or create sheets','VBA']]},
   sections: [
-    { id: 'open', h: 'Open the editor and run a macro', html: '<ol><li>Make a copy of your workbook. Undo doesn’t work after most macros.</li><li>Open the editor with Alt + F11 on Windows. On a Mac, choose <strong>Tools &gt; Macro &gt; Visual Basic Editor</strong>.</li><li>Choose <strong>Insert &gt; Module</strong>. An empty page appears.</li><li>Type or paste the code below.</li><li>Click inside the macro and press F5, or choose <strong>Run</strong>.</li></ol>' },
+    { id: 'open', h: 'Open the editor and run a macro', html: '<ol><li>Make a copy of your workbook. Undo doesn’t work after most macros.</li><li>Open the editor with Alt + F11 on Windows. On a Mac, choose <strong>Tools &gt; Macro &gt; Visual Basic Editor</strong>.</li><li>Choose <strong>Insert &gt; Module</strong>. An empty page appears.</li><li>Type or paste the code below.</li><li>Click inside the macro and press F5, or choose <strong>Run</strong>. On some laptops you need Fn + F5.</li></ol>' },
     { id: 'first', h: 'Write to cells', code: `Sub FirstMacro()
     Range("A1").Value = "Price"
     Range("A2").Value = 100
@@ -190,7 +191,7 @@ Sub AddPositiveAmounts()
     Next i
 
     MsgBox "Total: " & total
-End Sub`, html: '<p><code>Dim</code> creates a variable. <code>For i = 2 To 100</code> runs the lines in between 99 times, with <code>i</code> going from 2 to 100. <code>Cells(i, 2)</code> means row i, column 2. <code>IsNumeric</code> skips cells that contain text. <code>Option Explicit</code> goes at the top of the module and makes Excel warn you about misspelled variable names.</p>' },
+End Sub`, html: '<p>Insert a second module for this one, because <code>Option Explicit</code> has to be at the very top. Type a few numbers in B2:B100 first, or the total will be 0.</p><p><code>Dim</code> creates a variable. <code>For i = 2 To 100</code> runs the lines in between 99 times, with <code>i</code> going from 2 to 100. <code>Cells(i, 2)</code> means row i, column 2. <code>IsNumeric</code> skips cells that contain text. <code>Option Explicit</code> makes Excel warn you about misspelled variable names.</p>' },
     { id: 'save', h: 'Save the file as .xlsm', html: '<p>A normal .xlsx file can’t hold macros. Choose <strong>Save As</strong> and the type <strong>Excel Macro-Enabled Workbook (.xlsm)</strong>.</p>' },
   ],
   points: { h: 'When nothing happens', items: [
@@ -219,7 +220,7 @@ export const VBANEXT = {
   tldr: 'Read data into memory once, write it back once, and always restore Excel’s settings, even when the macro fails.',
   intro: 'A macro that works on your computer with 50 rows isn’t finished. Other people have 50,000 rows, blank cells and missing sheets. This lesson is about getting a macro ready for them.',
   choose: { h: 'What to fix first', head: ['The problem','The technique'], rows: [
-    ['The macro takes minutes','Read and write whole ranges with an array'],['You need unique values or counts','A Collection, or a Dictionary on Windows'],
+    ['The macro takes minutes','Read and write whole ranges with an array'],['You need each value once','A Collection, or a Dictionary on Windows'],
     ['Excel stays frozen or silent after an error','Error handling with a clean-up section'],['Something should happen when a cell changes','A worksheet event']]},
   sections: [
     { id: 'arrays', h: 'Use an array for speed', code: `Sub DoubleAmounts()
@@ -235,7 +236,7 @@ export const VBANEXT = {
     Next i
 
     Range("B2:B10000").Value = data      ' write everything once
-End Sub`, html: '<p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range always has two dimensions and starts at 1, even if the range is one column wide.</p>' },
+End Sub`, html: '<p>Try it on a copy. The macro overwrites B2:B10000 on the active sheet, and Undo won’t bring the old values back.</p><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range of two or more cells has two dimensions and starts at 1, even if the range is one column wide. A single cell gives you a plain value instead.</p>' },
     { id: 'unique', h: 'List unique values on Windows and Mac', code: `Function UniqueValues(source As Range) As Collection
     Dim result As New Collection
     Dim cell As Range
@@ -247,11 +248,15 @@ End Sub`, html: '<p>Reading or writing a cell is slow compared with a calculatio
     On Error GoTo 0                      ' normal error handling from here on
 
     Set UniqueValues = result
-End Function`, html: '<p>You will often see <code>CreateObject("Scripting.Dictionary")</code> for this job. That object is a Windows component, so the code fails on a Mac. A <code>Collection</code> is part of VBA and works on both. If you only need the list in a sheet, the <code>UNIQUE</code> function is simpler.</p>' },
+End Function
+
+Sub CountUniqueNames()
+    MsgBox UniqueValues(Range("A2:A100")).Count & " different values"
+End Sub`, html: '<p>You will often see <code>CreateObject("Scripting.Dictionary")</code> for this job. That object is a Windows component, so the code fails on a Mac. A <code>Collection</code> is part of VBA and works on both. It ignores the difference between “Apple” and “apple”. If you only need the list in a sheet, the <code>UNIQUE</code> function is simpler.</p>' },
     { id: 'errors', h: 'Restore the settings when something fails', code: `Sub SafeMacro()
     Dim failed As Boolean
 
-    On Error GoTo Failed
+    On Error GoTo HandleError
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
@@ -264,7 +269,7 @@ CleanUp:
     If Not failed Then MsgBox "Finished"
     Exit Sub
 
-Failed:
+HandleError:
     failed = True
     MsgBox "Something went wrong: " & Err.Description
     Resume CleanUp
@@ -279,7 +284,7 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     Target.Offset(0, 1).Value = Now
 Done:
     Application.EnableEvents = True
-End Sub`, html: '<p>This adds the date and time next to a cell when someone edits column A. Turn events off before the macro changes a cell. Otherwise its own change starts the macro again.</p>' },
+End Sub`, html: '<p>This adds the date and time next to a cell when someone edits column A. Save the workbook as .xlsm, and turn events off before a macro changes a cell. Otherwise its own change starts the event again.</p>' },
   ],
   points: { h: 'Before you give it to someone else', items: [
     ['Test the cases that fail','<p>Run it on an empty sheet, with a missing sheet and with text where a number should be. Then check that Excel still responds normally.</p>'],
@@ -318,12 +323,14 @@ Sub ExportMonthlyReport()
     Dim failed As Boolean
     Dim message As String
 
-    On Error GoTo Failed
+    On Error GoTo HandleError
     Application.ScreenUpdating = False
     If ThisWorkbook.Path = "" Then Err.Raise vbObjectError + 3, , "Save the workbook first."
 
     ' 1. Refresh queries and PivotTables
     ThisWorkbook.RefreshAll
+    Application.CalculateUntilAsyncQueriesDone
+    ThisWorkbook.RefreshAll              ' again, for PivotTables that use the new query results
     Application.CalculateUntilAsyncQueriesDone
     Application.Calculate
 
@@ -350,7 +357,7 @@ CleanUp:
     MsgBox message, IIf(failed, vbCritical, vbInformation)
     Exit Sub
 
-Failed:
+HandleError:
     failed = True
     message = Err.Description
     Resume CleanUp
@@ -364,11 +371,11 @@ Private Sub WriteLog(result As String, filePath As String)
         .Cells(nextRow, 2).Value = result
         .Cells(nextRow, 3).Value = filePath
     End With
-End Sub`, html: '<p>The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>' },
+End Sub`, html: '<p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>' },
     { id: 'button', h: 'Add a button', html: '<p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>' },
   ],
   points: { h: 'Before you hand it over', items: [
-    ['The PDF contains last month’s numbers','<p>The export ran before the refresh finished. Check the background refresh setting of every query. Then compare the date in the report with the date in the source file.</p>'],
+    ['The PDF contains last month’s numbers','<p>The export ran before the refresh finished, or a PivotTable was refreshed before its query. Check the background refresh setting of every query and keep the second <code>RefreshAll</code>. Then compare the date in the report with the date in the source file.</p>'],
     ['The export fails on a Mac','<p>Excel for Mac may ask for permission to save in a folder. Allow it, and keep the workbook in a normal folder, not in an email attachment.</p>'],
     ['The workbook has never been saved','<p><code>ThisWorkbook.Path</code> is empty until you save the file, so the macro stops and asks you to save first. If the file is in OneDrive, the path can be a web address and the export can fail. Try it with a local copy first.</p>'],
   ]},
@@ -401,17 +408,17 @@ export const CHALLENGE = {
     ['Compare two totals','<p>The total of a PivotTable should equal the <code>SUM</code> of its source column. If it doesn’t, rows are missing or stored as text.</p>'],
     ['Change something','<p>Add a row, delete a row and change a date. A good workbook adapts without any repair.</p>'],
   ]},
-  compat: 'The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later.',
+  compat: 'The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later. Projects 1 and 2 use XLOOKUP and UNIQUE, which also need Excel 2021 or later, or Microsoft 365.',
   data: { caption: 'Employees', head: ['ID','Name','Department','Start date','Salary','Score'], rows: [
     ['E001','Emma','Sales','2019-03-15',55000,88],['E002','Liam','Finance','2021-07-01',48000,72],['E003','Sofia','Sales','2016-11-20',68000,95],['E004','Noah','HR','2023-01-10',42000,65],
     ['E005','Maya','IT','2018-05-28',75000,91],['E006','Owen','Finance','2020-09-01',52000,79],['E007','Zoe','Sales','2015-04-12',82000,98],['E008','Ivan','IT','2022-08-15',63000,84]]},
   tasks: [
-    { q:'How many complete years had Emma (row 2) worked here on March 31, 2026?', hint:'DATEDIF with DATE for the end date.', a:['=DATEDIF(D2,DATE(2026,3,31),"Y")'], result:7, why:'She started on March 15, 2019, so the seventh year was complete two weeks earlier.' },
+    { q:'How many complete years had Emma (row 2) worked here on March 31, 2026?', hint:'DATEDIF with DATE for the end date.', a:['=DATEDIF(D2,DATE(2026,3,31),"Y")'], result:7, why:'She started on March 15, 2019, so her seventh anniversary was two weeks earlier.' },
     { q:'Show Emma’s salary band: “Senior” for 70000 or more, “Mid” for 50000 or more, otherwise “Junior”. Use IFS.', hint:'Highest cut-off first, TRUE last.', a:['=IFS(E2>=70000,"Senior",E2>=50000,"Mid",TRUE,"Junior")'], result:'Mid', why:'55,000 fails the first test and passes the second.' },
     { q:'What is the total salary for Sales?', hint:'One condition.', a:['=SUMIF(C2:C9,"Sales",E2:E9)','=SUMIFS(E2:E9,C2:C9,"Sales")'], result:205000, why:'If you needed every department, a PivotTable would be faster.' },
     { q:'What is the average score in IT?', hint:'Same pattern, different calculation.', a:['=AVERAGEIF(C2:C9,"IT",F2:F9)','=AVERAGEIFS(F2:F9,C2:C9,"IT")'], result:87.5, why:'Maya scored 91 and Ivan 84.' },
     { q:'How many people started before January 1, 2020?', hint:'Join "<" to a DATE with &.', a:['=COUNTIF(D2:D9,"<"&DATE(2020,1,1))','=COUNTIFS(D2:D9,"<"&DATE(2020,1,1))'], result:4, why:'Emma, Sofia, Maya and Zoe.' },
-    { q:'Find the name for ID E005 with INDEX and MATCH.', hint:'MATCH finds the position in column A.', a:['=INDEX(B2:B9,MATCH("E005",A2:A9,0))'], result:'Maya', why:'This version works for people with older versions of Excel too.' },
+    { q:'Find the name for ID E005 with INDEX and MATCH.', hint:'MATCH finds the position in column A.', a:['=INDEX(B2:B9,MATCH("E005",A2:A9,0))'], result:'Maya', why:'This version also works in older versions of Excel.' },
     { q:'List the names of everyone with a score of 90 or more. Show “None” if there is nobody.', hint:'Return column B, test column F.', a:['=FILTER(B2:B9,F2:F9>=90,"None")'], names:['Sofia','Maya','Zoe'], why:'The list updates when a score changes.' },
     { q:'Your manager wants total salary by department and by start year, and may change the layout.', choices:['SUMIFS formulas','A PivotTable','VBA'], correct:1, hint:'Two groupings, and the question may change.', why:'You can drag fields around instead of rewriting formulas.' },
     { q:'Ten branches send a CSV with the same columns every month.', choices:['Copy and paste','Power Query','XLOOKUP'], correct:1, hint:'It repeats.', why:'Build the steps once and refresh them every month.' },

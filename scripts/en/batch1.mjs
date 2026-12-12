@@ -30,11 +30,11 @@ export const SHORTCUTS = {
 <li>Select the whole first column of data with Shift and the jump shortcut.</li>
 <li>Select a row with Shift + Space, then insert a new row above it.</li>
 <li>Type a value in the new row, press F2 and change part of it.</li>
-<li>Select a formula and the empty cells below it, then fill down.</li>
+<li>Type a simple formula such as <code>=A2</code> in the first empty column, select it with the cells below, then fill down.</li>
 <li>Search for a name with Find to confirm that your new row is there.</li></ol>` }],
   points: { h: 'When a shortcut doesn’t work', items: [
     ['F2 changes the brightness instead of editing the cell','<p>Many laptops use the top row for brightness and volume. Hold <kbd>Fn</kbd> while you press <kbd>F2</kbd>, or change the function-key setting in your system settings.</p>'],
-    ['The arrow keys scroll the sheet','<p>Scroll Lock is probably on. Press <kbd>Scroll Lock</kbd> on a Windows keyboard. On a Mac, Microsoft lists <kbd>Shift</kbd> + <kbd>F14</kbd> as the toggle.</p>'],
+    ['The arrow keys scroll the sheet','<p>Scroll Lock is probably on. Press <kbd>Scroll Lock</kbd> on a Windows keyboard, or turn it off in the On-Screen Keyboard if your laptop doesn’t have the key. On a Mac, Microsoft lists <kbd>Shift</kbd> + <kbd>F14</kbd> as the toggle.</p>'],
     ['The shortcut opens something else','<p>On a Mac, the system or another app may already use the same keys. <kbd>Control</kbd> + <kbd>Space</kbd>, for example, can switch the keyboard language. Change the conflicting shortcut in System Settings, under Keyboard.</p>'],
   ]},
   compat: 'These are the shortcuts Microsoft lists for a US keyboard layout. Other layouts and Excel for the web can differ.',
@@ -82,7 +82,7 @@ export const COUNTIF = {
   points: { h: 'Three things that go wrong', items: [
     ['Mixing up the argument order','<p><code>SUMIF</code> puts the range to add at the end. <code>SUMIFS</code> puts it at the start. The same goes for <code>AVERAGEIF</code> and <code>AVERAGEIFS</code>. If you always use the IFS versions, even for one condition, you only have one order to remember.</p>'],
     ['Ranges of different sizes','<p>In the IFS versions, every range needs the same number of rows. <code>E2:E100</code> with <code>C2:C99</code> returns <code>#VALUE!</code>.</p>'],
-    ['Text that only looks the same','<p>“Paid” with a space at the end doesn’t match “Paid”. If a total looks too low, filter the column and look for near-duplicates in the list of values.</p>'],
+    ['Text that only looks the same','<p>“Paid” with a space at the end doesn’t match “Paid”, although “PAID” does, because these functions ignore upper and lower case. If a total looks too low, filter the column and look for near-duplicates in the list of values.</p>'],
   ]},
   compat: 'All six functions work in every current version of Excel and in Google Sheets.',
   data: ORDERS,
@@ -119,7 +119,7 @@ export const PIVOT = {
     ['You see a count instead of a total','<p>The column probably contains text or blanks, so Excel chose Count. Clean the column, then right-click a value and choose <strong>Summarize Values By &gt; Sum</strong>.</p>'],
     ['New rows are missing','<p>If the source is a fixed range, rows added below it are left out. Turn the list into a table, or update the range with <strong>Change Data Source</strong>.</p>'],
   ]},
-  compat: 'PivotTables work in Excel for Windows, Mac and the web, and slicers work in Excel 2021 and later on both Windows and Mac. Google Sheets has pivot tables too, but the menus are different.',
+  compat: 'PivotTables and slicers work in all current versions of Excel for Windows and Mac. Excel for the web supports them too, with fewer options. Google Sheets has pivot tables too, but the menus are different.',
   practiceIntro: 'Copy the table into cell A1 of a blank sheet and create a PivotTable from it. Change the layout for each question and type the number you see.',
   data: ORDERS,
   tasks: [
@@ -128,8 +128,8 @@ export const PIVOT = {
     { q:'How much did the South sell in Electronics?', hint:'Add Category to Columns.', a:['3100'], result:3100, check:'=SUMIFS(E2:E11,C2:C11,"South",D2:D11,"Electronics")', why:'You read it where the South row meets the Electronics column.' },
     { q:'How much is Unpaid in the East?', hint:'Replace Category with Status.', a:['980'], result:980, check:'=SUMIFS(E2:E11,C2:C11,"East",F2:F11,"Unpaid")', why:'Swapping one field answers a new question without rebuilding anything.' },
     { q:'How many orders are Paid?', hint:'Status in Rows, then summarize the values by Count.', a:['7'], result:7, check:'=COUNTIF(F2:F11,"Paid")', why:'Count tells you how many rows are in a group, not how much they add up to.' },
-    { q:'What is the average amount of a Clothing order?', hint:'Category in Rows, then summarize by Average.', a:['1042.5'], result:1042.5, check:'=AVERAGEIF(D2:D11,"Clothing",E2:E11)', why:'Four Clothing orders add up to 4,170. If you see 1,043, Excel is rounding the display.' },
-    { q:'What is the total for February?', hint:'Date in Rows, then group by month.', a:['5280'], result:5280, check:'=SUMIFS(E2:E11,A2:A11,">="&DATE(2026,2,1),A2:A11,"<"&DATE(2026,3,1))', why:'Three orders fall in February: 1,200, 980 and 3,100.' },
+    { q:'What is the average amount of a Clothing order?', hint:'Category in Rows, then summarize by Average.', a:['1042.5','1043','1042.50'], result:1042.5, check:'=AVERAGEIF(D2:D11,"Clothing",E2:E11)', why:'Four Clothing orders add up to 4,170. If you see 1,043, Excel is rounding the display.' },
+    { q:'What is the total for February?', hint:'Date in Rows, then group by month. If Group is grayed out, the dates are text.', a:['5280'], result:5280, check:'=SUMIFS(E2:E11,A2:A11,">="&DATE(2026,2,1),A2:A11,"<"&DATE(2026,3,1))', why:'Three orders fall in February: 1,200, 980 and 3,100.' },
     { q:'What percentage of the total comes from the North? Round to a whole number.', hint:'Show the values as % of Column Total.', a:['57'], result:57, check:'=ROUND(SUMIF(C2:C11,"North",E2:E11)/SUM(E2:E11)*100,0)', why:'9,350 ÷ 16,400 is about 57%.' },
   ],
   goals: ['Create a PivotTable from a clean list','Explain what each of the four areas does','Group dates by month','Refresh a PivotTable after the source changes'],
@@ -141,11 +141,11 @@ export const CONDFMT = {
   h1: 'Conditional formatting: highlight the rows that need attention',
   desc: 'Use Excel conditional formatting to highlight whole rows, duplicates, missing values and due dates. Learn where the $ goes, with 8 practice rules.',
   tldr: 'Select the whole area you want to color, write the formula for its first row, and put a $ before the column letter only.',
-  intro: 'Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule.',
+  intro: 'Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule. Don’t rely on color alone, because some readers can’t tell red from green and many reports are printed in black and white.',
   choose: { h: 'Choose a rule for the job', head: ['You want to','Use','Example'], rows: [
     ['Compare sizes','Data bars','Sales, stock levels'],['See highs and lows at a glance','Color scale','Risk scores, margins by month'],
     ['Show a status','Icon set','Up or down, on track or late'],['Color a row based on one of its cells','A formula','Overdue orders, missing data']]},
-  sections: [{ id: 'row', h: 'Highlight a whole row', html: `<ol><li>Select all the data without the header, for example <code>A2:E9</code>, starting from A2.</li><li>Choose <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>, then the option to use a formula. On a Mac, choose the Classic style first.</li><li>Type the formula for the first row of the selection: <code>=$E2="Overdue"</code></li><li>Choose a fill color and select <strong>OK</strong>.</li></ol><p>Excel adjusts the formula for every cell in the selection. <code>$E</code> keeps each cell looking at column E, and the plain <code>2</code> lets the row change.</p>` }],
+  sections: [{ id: 'row', h: 'Highlight a whole row', html: `<ol><li>Click A2 and drag to E9, so that A2 is the active cell and the header is left out.</li><li>Choose <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>, then <strong>Use a formula to determine which cells to format</strong>. On a Mac, choose the Classic style first.</li><li>Type the formula for the first row of the selection: <code>=$E2="Overdue"</code></li><li>Choose a fill color and select <strong>OK</strong>.</li></ol><p>Excel adjusts the formula for every cell in the selection. <code>$E</code> keeps each cell looking at column E, and the plain <code>2</code> lets the row change.</p>` }],
   code: { h: 'Rules you can reuse', text: `# Data in A2:E9, formula written for row 2
 =$E2="Overdue"                        # status is Overdue
 =$D2>AVERAGE($D$2:$D$9)               # above average
@@ -155,8 +155,8 @@ export const CONDFMT = {
 =MOD(ROW(),2)=0                       # every other row` },
   points: { h: 'Why a rule colors the wrong cells', items: [
     ['The $ is in the wrong place','<p><code>$E2</code> checks column E of each row. <code>$E$2</code> checks one cell for the entire selection, so either everything is colored or nothing is. <code>E2</code> moves sideways, so column B checks column F.</p>'],
-    ['The formula starts on a different row than the selection','<p>If the selection starts in row 2, write the formula for row 2. A formula written for row 1 colors the row below the one you meant.</p>'],
-    ['Two rules apply to the same cell','<p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or select <strong>Stop If True</strong>.</p>'],
+    ['The formula starts on a different row than the selection','<p>Excel reads the formula from the active cell, the one that stays white in the selection. Start dragging at the top-left cell and write the formula for that row. A formula written for row 1 colors the row below the one you meant.</p>'],
+    ['Two rules apply to the same cell','<p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or tick <strong>Stop If True</strong> on the rule above.</p>'],
   ]},
   compat: 'Data bars, color scales, icon sets and formula rules all work in Excel for Windows and Mac. Google Sheets supports formula rules and color scales, but not data bars or icon sets as conditional formats.',
   practiceIntro: 'Copy the table into cell A1 of a blank sheet. Each rule applies to A2:E9, so write the formula for row 2. Dollar signs count here.',
@@ -168,7 +168,7 @@ export const CONDFMT = {
     { q:'Color the whole row when the amount is more than 2000.', hint:'Same idea, with column D.', abs:true, a:['=$D2>2000'], rule:[4,6,9], why:'A rule formula only has to return TRUE or FALSE. You don’t need IF.' },
     { q:'Color the row when the status is Overdue and the amount is more than 1000.', hint:'Put both tests inside AND.', abs:true, a:['=AND($E2="Overdue",$D2>1000)','=AND($D2>1000,$E2="Overdue")'], rule:[4], why:'The order for 850 is overdue, but it is too small to match.' },
     { q:'Color the row when the status is missing.', hint:'Compare with empty quotation marks, or use ISBLANK.', abs:true, a:['=$E2=""','=ISBLANK($E2)'], rule:[7], why:'Both work here. If column E contained a formula that returns "", only the first one would match.' },
-    { q:'Shade every even row.', hint:'Use MOD with ROW().', abs:true, a:['=MOD(ROW(),2)=0','=ISEVEN(ROW())'], rule:[2,4,6,8], why:'ROW() returns the row number, and MOD returns the remainder after dividing by 2.' },
+    { q:'Shade every row that has an even row number.', hint:'Use MOD with ROW().', abs:true, a:['=MOD(ROW(),2)=0','=ISEVEN(ROW())'], rule:[2,4,6,8], why:'ROW() returns the row number, and MOD returns the remainder after dividing by 2.' },
     { q:'Color the rows whose order number appears more than once.', hint:'Count the current order number in A2:A9, with the range fully locked.', abs:true, a:['=COUNTIF($A$2:$A$9,$A2)>1'], rule:[3,8], why:'The range stays fixed while $A2 moves down. Order 1002 appears twice.' },
     { q:'Color the rows with an amount above the average of D2:D9.', hint:'The range inside AVERAGE needs dollar signs on both parts.', abs:true, a:['=$D2>AVERAGE($D$2:$D$9)'], rule:[4,6,7,9], why:'The average is 1,727.50. Without the dollar signs, the range would slide down with each row.' },
     { q:'Color the rows that are Open and due before March 10, 2026. Use DATE for the date.', hint:'DATE(year, month, day)', abs:true, a:['=AND($E2="Open",$C2<DATE(2026,3,10))','=AND($C2<DATE(2026,3,10),$E2="Open")'], rule:[5], why:'DATE avoids confusion between day-first and month-first formats.' },
@@ -187,7 +187,7 @@ export const VALIDATION = {
     ['Typos and different names for the same thing','List','Department is Sales, Finance or IT'],['Numbers outside a sensible range','Whole number or Decimal','Discount between 0% and 30%'],
     ['Dates outside a period','Date','Only dates in this quarter'],['Codes that are too long or too short','Text length','Exactly 4 characters'],['Anything that depends on another cell','Custom','End date can’t be before the start date']]},
   sections: [
-    { id: 'list', h: 'Create a drop-down list', html: `<ol><li>Type the options in a column on a separate sheet and turn them into a table.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select the options.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>` },
+    { id: 'list', h: 'Create a drop-down list', html: `<ol><li>Type the options in a column on a separate sheet and turn them into a table, so the list can grow later.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select the options. After you add an option to the table, check that the drop-down shows it.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>` },
     { id: 'messages', h: 'Tell people what went wrong', html: `<p>The Data Validation window has two more tabs. <strong>Input Message</strong> shows a note when someone selects the cell. <strong>Error Alert</strong> controls what happens after an invalid entry.</p><ul><li><strong>Stop</strong> rejects the value.</li><li><strong>Warning</strong> asks whether to keep it.</li><li><strong>Information</strong> shows a message and lets it through.</li></ul><p>Write a message that says what to do, such as “Enter a discount between 0% and 30%.”</p>` },
   ],
   code: { h: 'Custom formulas', text: `# Select the cells first, then write the formula for the first one

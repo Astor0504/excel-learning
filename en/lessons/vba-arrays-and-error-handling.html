@@ -34,7 +34,7 @@
 <article class="md-body">
 <p class="en-intro">A macro that works on your computer with 50 rows isn’t finished. Other people have 50,000 rows, blank cells and missing sheets. This lesson is about getting a macro ready for them.</p>
 <h2 id="choose">What to fix first</h2>
-<div class="table-scroll"><table><thead><tr><th>The problem</th><th>The technique</th></tr></thead><tbody><tr><td>The macro takes minutes</td><td>Read and write whole ranges with an array</td></tr><tr><td>You need unique values or counts</td><td>A Collection, or a Dictionary on Windows</td></tr><tr><td>Excel stays frozen or silent after an error</td><td>Error handling with a clean-up section</td></tr><tr><td>Something should happen when a cell changes</td><td>A worksheet event</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>The problem</th><th>The technique</th></tr></thead><tbody><tr><td>The macro takes minutes</td><td>Read and write whole ranges with an array</td></tr><tr><td>You need each value once</td><td>A Collection, or a Dictionary on Windows</td></tr><tr><td>Excel stays frozen or silent after an error</td><td>Error handling with a clean-up section</td></tr><tr><td>Something should happen when a cell changes</td><td>A worksheet event</td></tr></tbody></table></div>
 <h2 id="arrays">Use an array for speed</h2>
 <pre tabindex="0"><code>Sub DoubleAmounts()
     Dim data As Variant
@@ -49,7 +49,7 @@
     Next i
 
     Range(&quot;B2:B10000&quot;).Value = data      ' write everything once
-End Sub</code></pre><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range always has two dimensions and starts at 1, even if the range is one column wide.</p>
+End Sub</code></pre><p>Try it on a copy. The macro overwrites B2:B10000 on the active sheet, and Undo won’t bring the old values back.</p><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range of two or more cells has two dimensions and starts at 1, even if the range is one column wide. A single cell gives you a plain value instead.</p>
 <h2 id="unique">List unique values on Windows and Mac</h2>
 <pre tabindex="0"><code>Function UniqueValues(source As Range) As Collection
     Dim result As New Collection
@@ -62,12 +62,16 @@ End Sub</code></pre><p>Reading or writing a cell is slow compared with a calcula
     On Error GoTo 0                      ' normal error handling from here on
 
     Set UniqueValues = result
-End Function</code></pre><p>You will often see <code>CreateObject("Scripting.Dictionary")</code> for this job. That object is a Windows component, so the code fails on a Mac. A <code>Collection</code> is part of VBA and works on both. If you only need the list in a sheet, the <code>UNIQUE</code> function is simpler.</p>
+End Function
+
+Sub CountUniqueNames()
+    MsgBox UniqueValues(Range(&quot;A2:A100&quot;)).Count &amp; &quot; different values&quot;
+End Sub</code></pre><p>You will often see <code>CreateObject("Scripting.Dictionary")</code> for this job. That object is a Windows component, so the code fails on a Mac. A <code>Collection</code> is part of VBA and works on both. It ignores the difference between “Apple” and “apple”. If you only need the list in a sheet, the <code>UNIQUE</code> function is simpler.</p>
 <h2 id="errors">Restore the settings when something fails</h2>
 <pre tabindex="0"><code>Sub SafeMacro()
     Dim failed As Boolean
 
-    On Error GoTo Failed
+    On Error GoTo HandleError
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
@@ -80,7 +84,7 @@ CleanUp:
     If Not failed Then MsgBox &quot;Finished&quot;
     Exit Sub
 
-Failed:
+HandleError:
     failed = True
     MsgBox &quot;Something went wrong: &quot; &amp; Err.Description
     Resume CleanUp
@@ -96,7 +100,7 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     Target.Offset(0, 1).Value = Now
 Done:
     Application.EnableEvents = True
-End Sub</code></pre><p>This adds the date and time next to a cell when someone edits column A. Turn events off before the macro changes a cell. Otherwise its own change starts the macro again.</p>
+End Sub</code></pre><p>This adds the date and time next to a cell when someone edits column A. Save the workbook as .xlsm, and turn events off before a macro changes a cell. Otherwise its own change starts the event again.</p>
 <h2 id="mistakes">Before you give it to someone else</h2>
 <h3>Test the cases that fail</h3><p>Run it on an empty sheet, with a missing sheet and with text where a number should be. Then check that Excel still responds normally.</p>
 <h3>Events have stopped working</h3><p>A macro probably stopped while <code>EnableEvents</code> was False. Open the Immediate window in the editor, type <code>Application.EnableEvents = True</code> and press Enter.</p>

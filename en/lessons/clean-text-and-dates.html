@@ -50,7 +50,7 @@
 =B2-A2                         # days between two dates
 =DATEDIF(A2,B2,&quot;M&quot;)            # complete months
 =WORKDAY(A2,10)                # 10 working days later
-=EOMONTH(A2,0)                 # last day of the month</code></pre>
+=EOMONTH(A2,0)                 # last day of the month</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="real">Is it a real date?</h2>
 <p>Excel stores a real date as a number, so <code>=ISNUMBER(A2)</code> returns TRUE for a date and FALSE for text that only looks like one. There is also a quick visual check: in a cell with no alignment set, dates sit on the right and text sits on the left.</p><p><code>DATEVALUE</code> converts text to a date, but it reads the text with your computer’s regional settings. “03/04/2026” is March 4 on one computer and April 3 on another. If you know where the year, month and day are, <code>DATE</code> is safer.</p>
 <h2 id="mistakes">Three things that catch people out</h2>
@@ -59,7 +59,7 @@
 <h3>DATEDIF doesn’t appear in the suggestions</h3><p>Excel keeps <code>DATEDIF</code> for compatibility with old workbooks, so you have to type the name in full. <code>"Y"</code>, <code>"M"</code> and <code>"D"</code> are the units to use. Microsoft warns that <code>"MD"</code> can return a wrong number.</p>
 
 <h2 id="versions">Which versions work?</h2>
-<p>Every function here works in Excel 2016 and later and in Google Sheets. TEXTSPLIT can replace some of the LEFT and MID formulas, but it needs Excel 2024 or Microsoft 365.</p>
+<p>Every function used on this page works in Excel 2016 and later and in Google Sheets. In Excel 2024 and Microsoft 365, TEXTSPLIT can replace some of the LEFT and MID formulas.</p>
 <h2 id="practice">Practice</h2>
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Exported orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Order ID</strong></td><td><strong>Email</strong></td><td><strong>Amount</strong></td><td><strong>Start</strong></td><td><strong>End</strong></td></tr><tr><th scope="row">2</th><td>  Emma   Reed </td><td>A2026031101</td><td>emma@example.com</td><td>1234.5</td><td>2026-01-15</td><td>2026-03-31</td></tr><tr><th scope="row">3</th><td>Liam Stone</td><td>A2026040207</td><td>liam.stone@example.org</td><td>980</td><td>2025-11-03</td><td>2026-02-14</td></tr><tr><th scope="row">4</th><td> Maya  Ortiz</td><td>A2026052213</td><td>maya@example.net</td><td>15250</td><td>2026-02-09</td><td>2026-05-30</td></tr></tbody></table></div></div>

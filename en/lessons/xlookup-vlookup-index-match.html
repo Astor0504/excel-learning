@@ -46,7 +46,7 @@
 =VLOOKUP(A2,Products!A:E,2,FALSE)
 
 # A friendly message in older versions
-=IFERROR(VLOOKUP(A2,Products!A:E,2,FALSE),&quot;Not found&quot;)</code></pre>
+=IFERROR(VLOOKUP(A2,Products!A:E,2,FALSE),&quot;Not found&quot;)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="mistakes">Three mistakes that return the wrong answer</h2>
 <h3>Leaving out VLOOKUP’s last argument</h3><p>If you leave it out, <code>VLOOKUP</code> uses approximate match and expects sorted data. On an unsorted list it can return the wrong row without any error. For product codes, employee IDs and customer numbers, always end with <code>FALSE</code> or <code>0</code>.</p>
 <h3>Counting columns by hand</h3><p>In <code>=VLOOKUP(A2,A:E,4,FALSE)</code>, the 4 is typed in. If someone inserts a column inside the table, the formula may still work but return the wrong field. <code>XLOOKUP</code> and <code>INDEX</code> + <code>MATCH</code> refer to the column itself, so they adjust.</p>

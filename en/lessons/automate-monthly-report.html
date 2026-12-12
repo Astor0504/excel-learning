@@ -45,12 +45,14 @@ Sub ExportMonthlyReport()
     Dim failed As Boolean
     Dim message As String
 
-    On Error GoTo Failed
+    On Error GoTo HandleError
     Application.ScreenUpdating = False
     If ThisWorkbook.Path = &quot;&quot; Then Err.Raise vbObjectError + 3, , &quot;Save the workbook first.&quot;
 
     ' 1. Refresh queries and PivotTables
     ThisWorkbook.RefreshAll
+    Application.CalculateUntilAsyncQueriesDone
+    ThisWorkbook.RefreshAll              ' again, for PivotTables that use the new query results
     Application.CalculateUntilAsyncQueriesDone
     Application.Calculate
 
@@ -77,7 +79,7 @@ CleanUp:
     MsgBox message, IIf(failed, vbCritical, vbInformation)
     Exit Sub
 
-Failed:
+HandleError:
     failed = True
     message = Err.Description
     Resume CleanUp
@@ -91,11 +93,11 @@ Private Sub WriteLog(result As String, filePath As String)
         .Cells(nextRow, 2).Value = result
         .Cells(nextRow, 3).Value = filePath
     End With
-End Sub</code></pre><p>The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>
+End Sub</code></pre><p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>
 <h2 id="button">Add a button</h2>
 <p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>
 <h2 id="mistakes">Before you hand it over</h2>
-<h3>The PDF contains last month’s numbers</h3><p>The export ran before the refresh finished. Check the background refresh setting of every query. Then compare the date in the report with the date in the source file.</p>
+<h3>The PDF contains last month’s numbers</h3><p>The export ran before the refresh finished, or a PivotTable was refreshed before its query. Check the background refresh setting of every query and keep the second <code>RefreshAll</code>. Then compare the date in the report with the date in the source file.</p>
 <h3>The export fails on a Mac</h3><p>Excel for Mac may ask for permission to save in a folder. Allow it, and keep the workbook in a normal folder, not in an email attachment.</p>
 <h3>The workbook has never been saved</h3><p><code>ThisWorkbook.Path</code> is empty until you save the file, so the macro stops and asks you to save first. If the file is in OneDrive, the path can be a web address and the export can fail. Try it with a local copy first.</p>
 

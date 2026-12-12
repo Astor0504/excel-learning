@@ -68,7 +68,7 @@ ${form}
 
 function lesson(l, i) {
   const prev = LESSONS[i - 1], next = LESSONS[i + 1];
-  const section = x => `<h2 id="${x.id}">${esc(x.h)}</h2>\n${x.table ? table(x.table) : ''}${x.code ? `<pre tabindex="0"><code>${esc(x.code)}</code></pre>` : ''}${x.html || ''}`;
+  const section = x => `<h2 id="${x.id}">${esc(x.h)}</h2>\n${x.table ? table(x.table) : ''}${x.code ? `<pre tabindex="0"><code>${esc(x.code)}</code></pre>${/^=.* # /m.test(x.code) || /^# .*\n=/m.test(x.code) ? '<p class="en-note">Text after # is a note. Don’t type it into Excel.</p>' : ''}` : ''}${x.html || ''}`;
   const choose = { id: 'choose', h: l.choose.h, table: l.choose }, syntax = l.code && { id: 'syntax', h: l.code.h, code: l.code.text };
   const more = l.sections || [];
   // PivotTable lesson explains the idea before the reference table; formula lessons show syntax before the details

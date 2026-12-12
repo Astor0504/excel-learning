@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/sum-average-count.html">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Basic Excel functions: totals, averages, counts and rankings","description":"Learn when to use SUM, AVERAGE, COUNT, COUNTA, MAX, LARGE and MEDIAN in Excel, with a small sales table and 8 practice problems you can check on the page.","url":"https://excel-learning-theta.vercel.app/en/lessons/sum-average-count.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Explain the difference between COUNT and COUNTA","Predict how AVERAGE treats zeros, blanks and text","Choose between MAX and LARGE","Say when MEDIAN is a better choice than AVERAGE"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Basic Excel functions: totals, averages, counts and top values","description":"Learn when to use SUM, AVERAGE, COUNT, COUNTA, MAX, LARGE and MEDIAN in Excel, with a small sales table and 8 practice problems you can check on the page.","url":"https://excel-learning-theta.vercel.app/en/lessons/sum-average-count.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Explain the difference between COUNT and COUNTA","Predict how AVERAGE treats zeros, blanks and text","Choose between MAX and LARGE","Say when MEDIAN is a better choice than AVERAGE"]}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../en.css">
@@ -29,7 +29,7 @@
 <aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Match the question to the function</a></li><li><a href="#syntax">The formulas side by side</a></li><li><a href="#mistakes">Three things people mix up</a></li><li><a href="#shortcuts">Keyboard shortcuts</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
 <main class="lesson" id="main">
 <div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
-<h1>Basic Excel functions: totals, averages, counts and rankings</h1>
+<h1>Basic Excel functions: totals, averages, counts and top values</h1>
 <div class="tldr"><strong>In short</strong><p>Decide whether you need a total, an average, a count or a ranking. Once that is clear, the function picks itself.</p></div>
 <article class="md-body">
 <p class="en-intro">You don’t need to memorize a list of functions. Start with the question your report has to answer, then choose the function that answers it.</p>
@@ -42,7 +42,7 @@
 =COUNT(B:B)            # number of sales amounts
 =COUNTA(A:A)-1         # number of names, minus the header
 =MAX(B:B)              # largest sale
-=LARGE(B:B,3)          # third-largest sale</code></pre>
+=LARGE(B:B,3)          # third-largest sale</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="mistakes">Three things people mix up</h2>
 <h3>COUNT or COUNTA?</h3><p><code>COUNT</code> only counts numbers (dates are numbers too). <code>COUNTA</code> counts any cell that isn’t empty, including text and formulas that return an empty string. Use <code>COUNT</code> for “how many amounts were entered?” and <code>COUNTA</code> for “how many people are on the list?”</p>
 <h3>How AVERAGE treats zeros, blanks and text</h3><div class="table-scroll"><table><thead><tr><th>Cell contains</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>0</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>(blank)</td><td>Skipped</td><td>Skipped</td><td>Skipped</td></tr><tr><td>TBD</td><td>Skipped</td><td>Counted</td><td>Skipped</td></tr></tbody></table></div><p>For the values 120000, 0, blank, TBD and 95000, <code>AVERAGE</code> calculates (120000 + 0 + 95000) ÷ 3 = 71,667. A zero is a real value, so it pulls the average down. A blank doesn’t.</p>
@@ -87,7 +87,7 @@
 <details class="en-more"><summary>Hint</summary><p>The opposite of the last one.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=MIN(B2:B6)</code> returns <strong>29,000</strong></p><p>MIN returns the smallest value in the range.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNTA(A2:A6)&quot;]">
+<section class="xc-task" data-answers="[&quot;=COUNTA(A2:A6)&quot;,&quot;=COUNTA(A:A)-1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">Count the reps by using the names in column A.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -117,7 +117,7 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Sort the values and take the middle one.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=MEDIAN(B2:B6)</code> returns <strong>42,000</strong></p><p>MEDIAN returns the middle value, so one exceptional month has little effect on it.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MEDIAN(B2:B6)</code> returns <strong>42,000</strong></p><p>MEDIAN returns the middle value, so one exceptional result has little effect on it.</p></details>
 </section>
 </article>
 <div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Explain the difference between COUNT and COUNTA</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Predict how AVERAGE treats zeros, blanks and text</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between MAX and LARGE</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Say when MEDIAN is a better choice than AVERAGE</span></label></div>

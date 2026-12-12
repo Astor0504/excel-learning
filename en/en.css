@@ -34,3 +34,4 @@
 .en-figure rect{fill:var(--line-strong)}
 .en-figure rect.hi{fill:var(--accent)}
 .en-figure figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.en-site .en-note{color:var(--muted);font-size:14px;margin-top:-4px}

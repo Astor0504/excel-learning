@@ -46,20 +46,20 @@
 # Several conditions: the range you calculate comes first
 =COUNTIFS(C:C,&quot;North&quot;,E:E,&quot;&gt;=1500&quot;)
 =SUMIFS(E:E,D:D,&quot;Electronics&quot;,F:F,&quot;Paid&quot;)
-=AVERAGEIFS(E:E,C:C,&quot;North&quot;,D:D,&quot;Electronics&quot;)</code></pre>
+=AVERAGEIFS(E:E,C:C,&quot;North&quot;,D:D,&quot;Electronics&quot;)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="conditions">Conditions beyond “equals”</h2>
 <pre tabindex="0"><code>=COUNTIF(B:B,&quot;S*&quot;)             # starts with S
 =COUNTIF(D:D,&quot;*phone*&quot;)        # contains phone
 =COUNTIF(F:F,&quot;&lt;&gt;Paid&quot;)         # anything except Paid
 =COUNTIF(E:E,&quot;&gt;=&quot;&amp;H2)          # the cut-off is in cell H2
-=SUMIFS(E:E,A:A,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A:A,&quot;&lt;&quot;&amp;DATE(2026,3,1))   # February only</code></pre><p>An asterisk stands for any number of characters and a question mark stands for one. Put comparison signs in quotation marks. If the cut-off lives in a cell, join the two with <code>&amp;</code>.</p>
+=SUMIFS(E:E,A:A,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A:A,&quot;&lt;&quot;&amp;DATE(2026,3,1))   # February only</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p><p>An asterisk stands for any number of characters and a question mark stands for one. Put comparison signs in quotation marks. If the cut-off lives in a cell, join the two with <code>&amp;</code>.</p>
 <h2 id="or">What about “or”?</h2>
 <pre tabindex="0"><code># North or South
-=SUMIF(C:C,&quot;North&quot;,E:E)+SUMIF(C:C,&quot;South&quot;,E:E)</code></pre><p>In the IFS versions, every condition must be true. For “or”, add separate results together. This only works if no row can match both conditions; otherwise you count that row twice.</p>
+=SUMIF(C:C,&quot;North&quot;,E:E)+SUMIF(C:C,&quot;South&quot;,E:E)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p><p>In the IFS versions, every condition must be true. For “or”, add separate results together. This only works if no row can match both conditions; otherwise you count that row twice.</p>
 <h2 id="mistakes">Three things that go wrong</h2>
 <h3>Mixing up the argument order</h3><p><code>SUMIF</code> puts the range to add at the end. <code>SUMIFS</code> puts it at the start. The same goes for <code>AVERAGEIF</code> and <code>AVERAGEIFS</code>. If you always use the IFS versions, even for one condition, you only have one order to remember.</p>
 <h3>Ranges of different sizes</h3><p>In the IFS versions, every range needs the same number of rows. <code>E2:E100</code> with <code>C2:C99</code> returns <code>#VALUE!</code>.</p>
-<h3>Text that only looks the same</h3><p>“Paid” with a space at the end doesn’t match “Paid”. If a total looks too low, filter the column and look for near-duplicates in the list of values.</p>
+<h3>Text that only looks the same</h3><p>“Paid” with a space at the end doesn’t match “Paid”, although “PAID” does, because these functions ignore upper and lower case. If a total looks too low, filter the column and look for near-duplicates in the list of values.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>All six functions work in every current version of Excel and in Google Sheets.</p>

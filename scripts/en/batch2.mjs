@@ -31,7 +31,7 @@ export const TEXTDATE = {
     ['TEXT returns text','<p><code>=TEXT(A2,"yyyy-mm")</code> looks like a date, but you can’t add days to it or put it on a date axis. Keep the real date in its own column, or change the number format and leave the value alone.</p>'],
     ['DATEDIF doesn’t appear in the suggestions','<p>Excel keeps <code>DATEDIF</code> for compatibility with old workbooks, so you have to type the name in full. <code>"Y"</code>, <code>"M"</code> and <code>"D"</code> are the units to use. Microsoft warns that <code>"MD"</code> can return a wrong number.</p>'],
   ]},
-  compat: 'Every function here works in Excel 2016 and later and in Google Sheets. TEXTSPLIT can replace some of the LEFT and MID formulas, but it needs Excel 2024 or Microsoft 365.',
+  compat: 'Every function used on this page works in Excel 2016 and later and in Google Sheets. In Excel 2024 and Microsoft 365, TEXTSPLIT can replace some of the LEFT and MID formulas.',
   data: { caption: 'Exported orders', head: ['Name','Order ID','Email','Amount','Start','End'], rows: [
     ['  Emma   Reed ','A2026031101','emma@example.com',1234.5,'2026-01-15','2026-03-31'],['Liam Stone','A2026040207','liam.stone@example.org',980,'2025-11-03','2026-02-14'],[' Maya  Ortiz','A2026052213','maya@example.net',15250,'2026-02-09','2026-05-30']]},
   tasks: [
@@ -50,7 +50,7 @@ export const TEXTDATE = {
 };
 
 const CHART = `<figure class="en-figure"><svg viewBox="0 0 560 190" role="img" aria-labelledby="chart-t chart-d"><title id="chart-t">More than half of sales came from the North</title><desc id="chart-d">Bar chart. North 9,350, South 5,350, East 1,700.</desc><text x="0" y="22" class="t">More than half of sales came from the North</text>
-<g><text x="0" y="70">North</text><rect x="70" y="50" width="400" height="30" class="hi"/><text x="480" y="71">9,350</text></g><g><text x="0" y="115">South</text><rect x="70" y="95" width="229" height="30"/><text x="309" y="116">5,350</text></g><g><text x="0" y="160">East</text><rect x="70" y="140" width="73" height="30"/><text x="153" y="161">1,700</text></g></svg><figcaption>One message, one highlighted bar, and values on the bars in place of an axis.</figcaption></figure>`;
+<g><text x="0" y="70">North</text><rect x="70" y="50" width="400" height="30" class="hi"/><text x="480" y="71">9,350</text></g><g><text x="0" y="115">South</text><rect x="70" y="95" width="229" height="30"/><text x="309" y="116">5,350</text></g><g><text x="0" y="160">East</text><rect x="70" y="140" width="73" height="30"/><text x="153" y="161">1,700</text></g></svg><figcaption>The title states the point, one bar is highlighted, and labels on the bars replace the axis.</figcaption></figure>`;
 
 export const CHARTS = {
   slug: 'choose-a-chart', zh: 'P3-03',
@@ -99,7 +99,7 @@ export const TABLES = {
     ['The options for a drop-down list','Table','The list can grow'],['A formula full of sheet names and cell addresses','Both','Names explain what each part is']]},
   sections: [
     { id: 'table', h: 'Create and name a table', html: '<ol><li>Click any cell in the list and choose <strong>Insert &gt; Table</strong>. On Windows you can press Ctrl + T.</li><li>Confirm that the table has headers and select <strong>OK</strong>.</li><li>Open the table tab that appears in the ribbon and replace the name Table1 with something useful, such as <code>Sales</code>.</li></ol><p>From now on, new rows below the table become part of it, and a formula you enter in one row fills the whole column.</p>' },
-    { id: 'name', h: 'Name a cell or range', html: '<ol><li>Select the cell that holds the value.</li><li>Click the Name Box to the left of the formula bar.</li><li>Type a name such as <code>TaxRate</code> and press Enter.</li></ol><p>A name must start with a letter, an underscore or a backslash, and it can’t contain spaces. To change or delete names later, open the <strong>Formulas</strong> tab and choose <strong>Name Manager</strong> (Define Name on a Mac).</p>' },
+    { id: 'name', h: 'Name a cell or range', html: '<ol><li>Select the cell that holds the value.</li><li>Click the Name Box to the left of the formula bar.</li><li>Type a name such as <code>TaxRate</code> and press Enter.</li></ol><p>A name must start with a letter, an underscore or a backslash, and it can’t contain spaces or look like a cell address, such as TAX1. To change or delete names later, open the <strong>Formulas</strong> tab and choose <strong>Name Manager</strong> (Define Name on a Mac).</p>' },
   ],
   code: { h: 'How structured references work', text: `=SUM(Sales[Amount])                                    # the whole column
 =SUMIFS(Sales[Amount],Sales[Department],"Electronics")  # works like a range
@@ -108,16 +108,16 @@ export const TABLES = {
   points: { h: 'Things to know before you rely on tables', items: [
     ['The @ means “this row”','<p>Inside the table, <code>[@Amount]</code> is the amount on the same row. <code>Sales[Amount]</code> is the entire column. If you get the same total in every row, you probably left out the @.</p>'],
     ['Renaming is safe, deleting isn’t','<p>If you rename a column, Excel updates the formulas that use it. If you delete the column, those formulas show <code>#REF!</code>.</p>'],
-    ['Formulas that spill don’t work inside a table','<p>Functions such as <code>FILTER</code> and <code>UNIQUE</code> return several cells. Put them next to the table, not inside it.</p>'],
+    ['Formulas that spill don’t work inside a table','<p>Functions such as <code>FILTER</code> and <code>UNIQUE</code> return several cells. Put them outside the table and leave an empty column in between.</p>'],
   ]},
-  compat: 'Tables and named ranges work in every current version of Excel. Google Sheets has both features too, but it creates and names them from different menus.',
+  compat: 'Tables and named ranges work in every current version of Excel. XLOOKUP, used in one practice question, needs Excel 2021 or later, or Microsoft 365. Google Sheets has both features too, but it creates and names them from different menus.',
   practiceIntro: 'Copy the table into cell A1 of a blank sheet, turn it into a table and name it Sales. Then put 8% in cell G1 and name that cell TaxRate.',
   data: { caption: 'Sales', table: 'Sales', names: { TaxRate: 0.08 }, head: ['Rep','Department','Amount','Cost'], rows: [
     ['Emma','Electronics',1200,800],['Liam','Appliances',950,600],['Sofia','Electronics',2100,1500],['Noah','Furniture',640,400],['Maya','Appliances',1780,1100],['Owen','Electronics',860,520]]},
   tasks: [
     { q:'Add up the Amount column with a structured reference.', hint:'The table name goes first, then the column in square brackets.', a:['=SUM(Sales[Amount])'], result:7530, why:'The total keeps working when you add rows.' },
     { q:'Find the total amount for Electronics with SUMIFS.', hint:'Use Sales[...] wherever you would select a range.', a:['=SUMIFS(Sales[Amount],Sales[Department],"Electronics")'], result:4160, why:'The formula says what it adds and what it tests.' },
-    { q:'In a new column, calculate the margin (Amount minus Cost) for the current row. Show the formula for Emma’s row.', hint:'Use @ for “this row”.', a:['=[@Amount]-[@Cost]','=Sales[@Amount]-Sales[@Cost]'], result:400, why:'Enter it once and Excel fills the column.' },
+    { q:'In a new column, calculate the margin (Amount minus Cost) for the current row. Show the formula for Emma’s row.', hint:'Use @ for “this row”.', a:['=[@Amount]-[@Cost]','=Sales[@Amount]-Sales[@Cost]','=C2-D2'], result:400, why:'Enter it once and Excel fills the column.' },
     { q:'Calculate the tax for the current row, using the named value. Show the formula for Emma’s row.', hint:'Multiply this row’s amount by the name.', a:['=[@Amount]*TaxRate','=TaxRate*[@Amount]','=Sales[@Amount]*TaxRate'], result:96, why:'When the rate changes, you edit one cell.' },
     { q:'Count the orders from Appliances.', hint:'COUNTIF with a table column.', a:['=COUNTIF(Sales[Department],"Appliances")','=COUNTIFS(Sales[Department],"Appliances")'], result:2, why:'Any function that accepts a range accepts a table column.' },
     { q:'Use XLOOKUP to find Noah’s amount.', hint:'Search the Rep column and return the Amount column.', a:['=XLOOKUP("Noah",Sales[Rep],Sales[Amount])'], result:640, why:'You can read the formula without looking at the sheet.' },
@@ -142,7 +142,7 @@ export const PROTECT = {
     { id: 'test', h: 'Test it like a user', html: '<p>Before you send the file, try to do the job yourself. Fill in every input, paste a value, use a filter and print the page. Then try to change a formula. Keep an unprotected copy for your own edits.</p>' },
   ],
   points: { h: 'What protection doesn’t do', items: [
-    ['Sheet protection isn’t security','<p>Microsoft says worksheet protection isn’t intended as a security feature. Someone who is determined can get around it. Don’t rely on it, or on hidden sheets, for salaries or customer data.</p>'],
+    ['Sheet protection isn’t security','<p>Microsoft says worksheet protection isn’t intended as a security feature. Someone who is determined can get around it. The same goes for Protect Workbook, which covers only the structure. Don’t rely on these, or on hidden sheets, for salaries or customer data.</p>'],
     ['A file password can’t be recovered','<p>A password to open the file encrypts it. If you forget the password, Microsoft can’t get it back for you. Save it in a password manager before you set it.</p>'],
     ['Sharing settings matter more','<p>If a file is in OneDrive, SharePoint or Google Drive, limit who has access. Someone who can download a copy can keep it.</p>'],
   ]},
@@ -155,7 +155,7 @@ export const PROTECT = {
     { q:'A file contains salaries, and only two people should open it.', choices:['Hide the sheet','Protect the sheet with a password','Use a password to open and limit who has access'], correct:2, hint:'This is about reading, not editing.', why:'Hiding and sheet protection don’t encrypt anything.' },
     { q:'You want to show a result but not the formula behind it.', choices:['Tick Hidden in Format Cells, then protect the sheet','Make the text white','Hide the column'], correct:0, hint:'The setting is next to Locked.', why:'The formula bar stays empty for that cell while the sheet is protected.' },
     { q:'People need to filter a protected list.', choices:['It is never possible','Allow AutoFilter when you protect the sheet','Remove the password'], correct:1, hint:'Look at the list of allowed actions.', why:'Turn the filter on first, then tick Use AutoFilter in the Protect Sheet window.' },
-    { q:'You forgot the password needed to open a workbook.', choices:['Microsoft can recover it','Excel emails it to you','Microsoft can’t recover it'], correct:2, hint:'This one is encryption.', why:'Use a password manager and keep an unprotected copy in a safe place.' },
+    { q:'You forgot the password needed to open a workbook. What can you do?', choices:['Remove it with Unprotect Sheet','Open the file in Google Sheets','Restore a copy you kept, because the password can’t be recovered'], correct:2, hint:'This one is encryption.', why:'Use a password manager and keep an unprotected copy in a safe place.' },
   ],
   goals: ['Unlock input cells and protect a sheet','Explain why protecting a new sheet locks everything','Choose between Protect Sheet, Protect Workbook and a password to open','Test a protected file before sending it'],
 };

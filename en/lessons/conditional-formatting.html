@@ -32,11 +32,11 @@
 <h1>Conditional formatting: highlight the rows that need attention</h1>
 <div class="tldr"><strong>In short</strong><p>Select the whole area you want to color, write the formula for its first row, and put a $ before the column letter only.</p></div>
 <article class="md-body">
-<p class="en-intro">Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule.</p>
+<p class="en-intro">Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule. Don’t rely on color alone, because some readers can’t tell red from green and many reports are printed in black and white.</p>
 <h2 id="choose">Choose a rule for the job</h2>
 <div class="table-scroll"><table><thead><tr><th>You want to</th><th>Use</th><th>Example</th></tr></thead><tbody><tr><td>Compare sizes</td><td>Data bars</td><td>Sales, stock levels</td></tr><tr><td>See highs and lows at a glance</td><td>Color scale</td><td>Risk scores, margins by month</td></tr><tr><td>Show a status</td><td>Icon set</td><td>Up or down, on track or late</td></tr><tr><td>Color a row based on one of its cells</td><td>A formula</td><td>Overdue orders, missing data</td></tr></tbody></table></div>
 <h2 id="row">Highlight a whole row</h2>
-<ol><li>Select all the data without the header, for example <code>A2:E9</code>, starting from A2.</li><li>Choose <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>, then the option to use a formula. On a Mac, choose the Classic style first.</li><li>Type the formula for the first row of the selection: <code>=$E2="Overdue"</code></li><li>Choose a fill color and select <strong>OK</strong>.</li></ol><p>Excel adjusts the formula for every cell in the selection. <code>$E</code> keeps each cell looking at column E, and the plain <code>2</code> lets the row change.</p>
+<ol><li>Click A2 and drag to E9, so that A2 is the active cell and the header is left out.</li><li>Choose <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>, then <strong>Use a formula to determine which cells to format</strong>. On a Mac, choose the Classic style first.</li><li>Type the formula for the first row of the selection: <code>=$E2="Overdue"</code></li><li>Choose a fill color and select <strong>OK</strong>.</li></ol><p>Excel adjusts the formula for every cell in the selection. <code>$E</code> keeps each cell looking at column E, and the plain <code>2</code> lets the row change.</p>
 <h2 id="syntax">Rules you can reuse</h2>
 <pre tabindex="0"><code># Data in A2:E9, formula written for row 2
 =$E2=&quot;Overdue&quot;                        # status is Overdue
@@ -44,11 +44,11 @@
 =COUNTIF($A$2:$A$9,$A2)&gt;1             # repeated order number
 =AND($C2&lt;&gt;&quot;&quot;,$C2-TODAY()&lt;7)           # due within 7 days, or already past
 =WEEKDAY($C2,2)&gt;=6                    # falls on a weekend
-=MOD(ROW(),2)=0                       # every other row</code></pre>
+=MOD(ROW(),2)=0                       # every other row</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="mistakes">Why a rule colors the wrong cells</h2>
 <h3>The $ is in the wrong place</h3><p><code>$E2</code> checks column E of each row. <code>$E$2</code> checks one cell for the entire selection, so either everything is colored or nothing is. <code>E2</code> moves sideways, so column B checks column F.</p>
-<h3>The formula starts on a different row than the selection</h3><p>If the selection starts in row 2, write the formula for row 2. A formula written for row 1 colors the row below the one you meant.</p>
-<h3>Two rules apply to the same cell</h3><p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or select <strong>Stop If True</strong>.</p>
+<h3>The formula starts on a different row than the selection</h3><p>Excel reads the formula from the active cell, the one that stays white in the selection. Start dragging at the top-left cell and write the formula for that row. A formula written for row 1 colors the row below the one you meant.</p>
+<h3>Two rules apply to the same cell</h3><p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or tick <strong>Stop If True</strong> on the rule above.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>Data bars, color scales, icon sets and formula rules all work in Excel for Windows and Mac. Google Sheets supports formula rules and color scales, but not data bars or icon sets as conditional formats.</p>
@@ -90,7 +90,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;=MOD(ROW(),2)=0&quot;,&quot;=ISEVEN(ROW())&quot;]" data-abs="1">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
-<p class="xc-task-desc" id="q5">Shade every even row.</p>
+<p class="xc-task-desc" id="q5">Shade every row that has an even row number.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Use MOD with ROW().</p></details>

@@ -47,7 +47,7 @@
 <h3>New rows are missing</h3><p>If the source is a fixed range, rows added below it are left out. Turn the list into a table, or update the range with <strong>Change Data Source</strong>.</p>
 
 <h2 id="versions">Which versions work?</h2>
-<p>PivotTables work in Excel for Windows, Mac and the web, and slicers work in Excel 2021 and later on both Windows and Mac. Google Sheets has pivot tables too, but the menus are different.</p>
+<p>PivotTables and slicers work in all current versions of Excel for Windows and Mac. Excel for the web supports them too, with fewer options. Google Sheets has pivot tables too, but the menus are different.</p>
 <h2 id="practice">Practice</h2>
 <p>Copy the table into cell A1 of a blank sheet and create a PivotTable from it. Change the layout for each question and type the number you see.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Date</strong></td><td><strong>Rep</strong></td><td><strong>Region</strong></td><td><strong>Category</strong></td><td><strong>Amount</strong></td><td><strong>Status</strong></td></tr><tr><th scope="row">2</th><td>2026-01-05</td><td>Emma</td><td>North</td><td>Electronics</td><td>1500</td><td>Paid</td></tr><tr><th scope="row">3</th><td>2026-01-12</td><td>Liam</td><td>South</td><td>Clothing</td><td>850</td><td>Unpaid</td></tr><tr><th scope="row">4</th><td>2026-01-18</td><td>Sofia</td><td>North</td><td>Electronics</td><td>2200</td><td>Paid</td></tr><tr><th scope="row">5</th><td>2026-02-03</td><td>Emma</td><td>North</td><td>Clothing</td><td>1200</td><td>Paid</td></tr><tr><th scope="row">6</th><td>2026-02-10</td><td>Noah</td><td>East</td><td>Electronics</td><td>980</td><td>Unpaid</td></tr><tr><th scope="row">7</th><td>2026-02-15</td><td>Liam</td><td>South</td><td>Electronics</td><td>3100</td><td>Paid</td></tr><tr><th scope="row">8</th><td>2026-03-01</td><td>Sofia</td><td>North</td><td>Electronics</td><td>1850</td><td>Paid</td></tr><tr><th scope="row">9</th><td>2026-03-08</td><td>Noah</td><td>East</td><td>Clothing</td><td>720</td><td>Paid</td></tr><tr><th scope="row">10</th><td>2026-03-20</td><td>Emma</td><td>North</td><td>Electronics</td><td>2600</td><td>Unpaid</td></tr><tr><th scope="row">11</th><td>2026-03-25</td><td>Liam</td><td>South</td><td>Clothing</td><td>1400</td><td>Paid</td></tr></tbody></table></div></div>
@@ -92,7 +92,7 @@
 <details class="en-more"><summary>Hint</summary><p>Status in Rows, then summarize the values by Count.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>7</strong></p><p>Count tells you how many rows are in a group, not how much they add up to.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;1042.5&quot;]">
+<section class="xc-task" data-answers="[&quot;1042.5&quot;,&quot;1043&quot;,&quot;1042.50&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">What is the average amount of a Clothing order?</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -105,7 +105,7 @@
 <p class="xc-task-desc" id="q7">What is the total for February?</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
-<details class="en-more"><summary>Hint</summary><p>Date in Rows, then group by month.</p></details>
+<details class="en-more"><summary>Hint</summary><p>Date in Rows, then group by month. If Group is grayed out, the dates are text.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>5,280</strong></p><p>Three orders fall in February: 1,200, 980 and 3,100.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;57&quot;]">

@@ -45,7 +45,7 @@
      total+bonus)
 
 # A LAMBDA, tested in a cell with sample values at the end
-=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code></pre>
+=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="let">How to read LET</h2>
 <p>The arguments come in pairs: a name, then its value. The last argument has no name. It is the result. Later steps can use earlier names, so <code>bonus</code> can refer to <code>total</code>.</p>
 <h2 id="lambda">Turn a formula into a function</h2>
@@ -112,7 +112,7 @@
 <section class="xc-task" data-answers="[&quot;2&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>
 <p class="xc-task-desc" id="q7">A colleague with Excel 2021 gets #NAME? from your LAMBDA. What is the cause?</p>
-<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>A typing error in the sheet name</span></label><label><input type="radio" name="q7" value="1"><span>The file is protected</span></label><label><input type="radio" name="q7" value="2"><span>Their version doesn’t have LAMBDA</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>The numbers are stored as text</span></label><label><input type="radio" name="q7" value="1"><span>The file is protected</span></label><label><input type="radio" name="q7" value="2"><span>Their version doesn’t have LAMBDA</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Check the version list above.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>Their version doesn’t have LAMBDA</strong></p><p>LET is available in Excel 2021, but LAMBDA isn’t.</p></details>

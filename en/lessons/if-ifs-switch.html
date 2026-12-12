@@ -47,7 +47,7 @@
 =IF(OR(D2=&quot;VIP&quot;,E2&gt;10000),&quot;Discount&quot;,&quot;Full price&quot;)
 
 # Fixed values
-=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;IT&quot;,&quot;IT&quot;,&quot;Other&quot;)</code></pre>
+=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;IT&quot;,&quot;IT&quot;,&quot;Other&quot;)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
 <h2 id="mistakes">Three things people mix up</h2>
 <h3>The order of conditions in IFS</h3><p><code>IFS</code> returns the first match and ignores the rest. If you test <code>B2&gt;=70</code> before <code>B2&gt;=90</code>, a score of 95 gets a C. Start with the strictest cut-off.</p><p>Take a score of 85 with the formula above. <code>85&gt;=90</code> is FALSE, so Excel moves on. <code>85&gt;=80</code> is TRUE, so it returns B and never checks the 70 cut-off.</p>
 <h3>What TRUE does at the end of IFS</h3><p>The final <code>TRUE</code> means “everything else”. Without it, a value that matches none of the conditions returns <code>#N/A</code>. In <code>SWITCH</code>, a last value on its own does the same job.</p>

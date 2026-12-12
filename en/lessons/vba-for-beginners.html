@@ -36,7 +36,7 @@
 <h2 id="choose">Should this be a macro?</h2>
 <div class="table-scroll"><table><thead><tr><th>The job</th><th>Better tool</th></tr></thead><tbody><tr><td>Calculate a value in each row</td><td>A formula</td></tr><tr><td>Clean and combine files every month</td><td>Power Query</td></tr><tr><td>Summarize a long list</td><td>A PivotTable</td></tr><tr><td>Click through the same menus every week</td><td>VBA</td></tr><tr><td>Export, rename or create sheets</td><td>VBA</td></tr></tbody></table></div>
 <h2 id="open">Open the editor and run a macro</h2>
-<ol><li>Make a copy of your workbook. Undo doesn’t work after most macros.</li><li>Open the editor with Alt + F11 on Windows. On a Mac, choose <strong>Tools &gt; Macro &gt; Visual Basic Editor</strong>.</li><li>Choose <strong>Insert &gt; Module</strong>. An empty page appears.</li><li>Type or paste the code below.</li><li>Click inside the macro and press F5, or choose <strong>Run</strong>.</li></ol>
+<ol><li>Make a copy of your workbook. Undo doesn’t work after most macros.</li><li>Open the editor with Alt + F11 on Windows. On a Mac, choose <strong>Tools &gt; Macro &gt; Visual Basic Editor</strong>.</li><li>Choose <strong>Insert &gt; Module</strong>. An empty page appears.</li><li>Type or paste the code below.</li><li>Click inside the macro and press F5, or choose <strong>Run</strong>. On some laptops you need Fn + F5.</li></ol>
 <h2 id="first">Write to cells</h2>
 <pre tabindex="0"><code>Sub FirstMacro()
     Range(&quot;A1&quot;).Value = &quot;Price&quot;
@@ -60,7 +60,7 @@ Sub AddPositiveAmounts()
     Next i
 
     MsgBox &quot;Total: &quot; &amp; total
-End Sub</code></pre><p><code>Dim</code> creates a variable. <code>For i = 2 To 100</code> runs the lines in between 99 times, with <code>i</code> going from 2 to 100. <code>Cells(i, 2)</code> means row i, column 2. <code>IsNumeric</code> skips cells that contain text. <code>Option Explicit</code> goes at the top of the module and makes Excel warn you about misspelled variable names.</p>
+End Sub</code></pre><p>Insert a second module for this one, because <code>Option Explicit</code> has to be at the very top. Type a few numbers in B2:B100 first, or the total will be 0.</p><p><code>Dim</code> creates a variable. <code>For i = 2 To 100</code> runs the lines in between 99 times, with <code>i</code> going from 2 to 100. <code>Cells(i, 2)</code> means row i, column 2. <code>IsNumeric</code> skips cells that contain text. <code>Option Explicit</code> makes Excel warn you about misspelled variable names.</p>
 <h2 id="save">Save the file as .xlsm</h2>
 <p>A normal .xlsx file can’t hold macros. Choose <strong>Save As</strong> and the type <strong>Excel Macro-Enabled Workbook (.xlsm)</strong>.</p>
 <h2 id="mistakes">When nothing happens</h2>
