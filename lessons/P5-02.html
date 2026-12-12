@@ -65,7 +65,9 @@ For i = 2 To 1000
         dict.Add key, 1
     End If
 Next i</code></pre>
+<div class="callout"><strong>⚠️ macOS 注意</strong>Scripting.Dictionary 是 Windows 元件，Mac 版 Excel 會出現錯誤 429。Mac 上要去重可以改用 VBA 內建的 Collection，或直接用 UNIQUE 函數；要計數則用 COUNTIF 或樞紐分析表。</div>
 <h2>錯誤處理與安全收尾</h2><pre><code class="lang-vba">Sub Safe()
+    Dim failed As Boolean
     On Error GoTo ErrHandler
 
     Application.ScreenUpdating = False
@@ -74,15 +76,18 @@ Next i</code></pre>
     &#x27; 你的主要流程
 
 CleanUp:
+    On Error GoTo 0
     Application.EnableEvents = True
     Application.ScreenUpdating = True
-    If Err.Number = 0 Then MsgBox &quot;完成&quot;
+    If Not failed Then MsgBox &quot;完成&quot;
     Exit Sub
 
 ErrHandler:
+    failed = True
     MsgBox &quot;錯誤：&quot; &amp; Err.Description
     Resume CleanUp
 End Sub</code></pre>
+<div class="callout"><strong>⚠️ 為什麼用 failed 記錄失敗</strong>Resume 會把 Err 清掉，所以在 CleanUp 裡檢查 Err.Number 永遠是 0，失敗了也會顯示完成。CleanUp 開頭的 On Error GoTo 0 則避免收尾出錯時又跳回 ErrHandler 形成無限迴圈。</div>
 <h2>事件驅動</h2><p>工作表可以掛事件：Worksheet_Change（資料變更時觸發）、Worksheet_SelectionChange（選取變更時）。可以做「自動填入時間戳記」之類的功能。事件程式碼要放在工作表模組，不是一般 Module；如果事件裡會改儲存格，請先關閉 <code>Application.EnableEvents</code>，避免觸發自己造成無限迴圈。</p>
 <h2>macOS 上的進階 VBA 邊界</h2>
 <p>Excel for Mac 可以做工作簿內資料處理、格式化、匯出 PDF、刷新查詢和基本檔案流程；但不要把 Windows 專屬的 COM / ActiveX / Outlook 自動化當成主路線。若需求是清理資料，先問 Power Query 能不能處理；若需求是按鈕化交付流程，再把 VBA 接進來。</p>

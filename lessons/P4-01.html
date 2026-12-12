@@ -63,7 +63,7 @@
 <h3>#CALC!：FILTER 找不到資料</h3><p>FILTER 沒有符合結果、又沒寫第 3 參數時，會顯示 #CALC!。交付報表請加上「查無資料」這類可讀訊息。</p>
 <h3>#NAME?：版本不支援</h3><p>FILTER、SORT、UNIQUE 主要支援 Microsoft 365 / Excel 2021 以後版本。給舊版使用者前，請先確認環境或準備 Power Query、樞紐分析等替代方案。</p>
 <h2>SUMPRODUCT 還需要學嗎？</h2><p>需要。SUMPRODUCT 是舊版 Excel 也能使用的「條件陣列」思路，適合做條件加總或加權平均；但如果你要輸出整片明細清單，動態陣列會更直覺。</p><pre><code class="lang-excel"># 舊版也可用：電子部且金額 &gt; 1000 的加總
-=SUMPRODUCT((A:A=&quot;電子&quot;)*(B:B&gt;1000)*C:C)</code></pre>
+=SUMPRODUCT((A2:A100=&quot;電子&quot;)*(B2:B100&gt;1000)*C2:C100)</code></pre>
 <div class="callout"><strong>⚠️ 交付提醒</strong>原始資料建議放在 Table，動態陣列公式寫在表格外；不要把會溢出的公式塞進 Table 內部，否則很容易和表格自動擴張互相打架。</div>
 <h2>⌨️ 本課常用快捷鍵</h2>
 <div class="mac-kb" data-shortcuts='[{"keys": "cmd,shift,enter", "label": "⌘ ⇧ ↩ · 確認陣列公式"}, {"keys": "cmd,shift,l", "label": "⌘ ⇧ L · 篩選 (FILTER)"}, {"keys": "cmd,t", "label": "⌘ T · 絕對參照"}, {"keys": "cmd,enter", "label": "⌘ ↩ · 動態陣列填入"}]'></div>

@@ -9,7 +9,7 @@ export const CONTENT = {
     "items": [
      [
       "清空白",
-      "SUBSTITUTE(A2,CHAR(160),\"\") → CLEAN → TRIM",
+      "SUBSTITUTE(A2,CHAR(160),\" \") → CLEAN → TRIM",
       "先處理非斷行空白和不可見字元"
      ],
      [
@@ -29,7 +29,7 @@ export const CONTENT = {
     "items": [
      [
       "穩定清空白",
-      "=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),\"\")))",
+      "=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),\" \")))",
       "處理外部系統貼上資料"
      ],
      [
@@ -163,8 +163,8 @@ export const CONTENT = {
     "numLabel": "🟢1",
     "desc": "用清理三連去除姓名的多餘空白與不可見字元",
     "time": "1m",
-    "hint": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\"\")))",
-    "answer": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\"\")))",
+    "hint": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\" \")))",
+    "answer": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\" \")))",
     "explain": "先處理 CHAR(160)，再清不可見字元，最後 TRIM"
    },
    {
@@ -395,7 +395,7 @@ export const DEMOS = [
     "tone": "c1"
    },
    {
-    "text": ", CHAR(160), \"\")",
+    "text": ", CHAR(160), \" \")",
     "step": 1,
     "tone": "c1"
    },

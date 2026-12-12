@@ -34,7 +34,7 @@ const formulas = [
   {name:"MATCH",cat:"lookup",lv:2,syntax:'=MATCH(查找值, 範圍, 0)',desc:"回傳查找值在範圍中的「相對位置」",example:'=MATCH("張志偉", A:A, 0)  →  回傳 3（第 3 個）',detail:"第 3 參數：0=精確、1=小於等於（需升序）、-1=大於等於（需降序）。",tip:"MATCH 回傳的是相對位置，不是列號",tags:["位置","查找"]},
 
   // Text (Lv.2~3)
-  {name:"TRIM",cat:"text",lv:1,syntax:'=TRIM(文字)',desc:"去除多餘空格（前後+連續空格變單一空格）",example:'=TRIM("  Hello   World  ")  →  "Hello World"',detail:"從外部系統貼進來的資料常有隱藏空格，TRIM 是清洗第一步。搭配 CLEAN 去除不可見字元。",tip:"資料清洗三連：TRIM(CLEAN(SUBSTITUTE(A1,CHAR(160),\"\")))",tags:["清洗","空格","文字"]},
+  {name:"TRIM",cat:"text",lv:1,syntax:'=TRIM(文字)',desc:"去除多餘空格（前後+連續空格變單一空格）",example:'=TRIM("  Hello   World  ")  →  "Hello World"',detail:"從外部系統貼進來的資料常有隱藏空格，TRIM 是清洗第一步。搭配 CLEAN 去除不可見字元。",tip:"資料清洗三連：TRIM(CLEAN(SUBSTITUTE(A1,CHAR(160),\" \")))",tags:["清洗","空格","文字"]},
   {name:"LEFT / MID / RIGHT",cat:"text",lv:2,syntax:'=LEFT(文字,字數)  =MID(文字,起始,字數)  =RIGHT(文字,字數)',desc:"擷取字串的左/中/右部分",example:'=MID("A20260311", 2, 4)  →  "2026"',detail:"LEFT 從左邊取。RIGHT 從右邊取。MID 指定起始位置和長度。常搭配 FIND/LEN 使用。",tip:"MID 的起始位置從 1 開始算",tags:["擷取","字串","文字"]},
   {name:"FIND / SEARCH",cat:"text",lv:2,syntax:'=FIND(要找的字, 文字, [起始位])  ',desc:"找出某個字在文字中的位置",example:'=FIND("@", "alice@co.com")  →  6',detail:"FIND 區分大小寫，SEARCH 不區分。找不到會出 #VALUE! 錯誤。",tip:"搭配 LEFT/MID 使用：=LEFT(A1, FIND(\"@\",A1)-1) 取 email 帳號",tags:["搜尋","位置","文字"]},
   {name:"TEXT",cat:"text",lv:3,syntax:'=TEXT(值, 格式碼)',desc:"將數字/日期格式化為指定文字",example:'=TEXT(1234567, "#,##0")  →  "1,234,567"',detail:'常用格式碼：#,##0（千分位）、0.00（兩位小數）、YYYY-MM-DD（日期）、0000（補零）。',tip:"TEXT 的結果是「文字」不是數字，無法直接拿來計算",tags:["格式化","數字","日期"]},

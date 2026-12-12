@@ -47,6 +47,7 @@
 <h2>範例：月報交付自動化</h2>
 <div class="callout"><strong>工具分工提醒</strong>這個範例的重點是 VBA 負責的部分：<strong>觸發更新 → 控制輸出 → 留下交付紀錄</strong>。清資料（刪空白、重複值、格式整形）應該先在 Power Query 裡建好可重跑步驟，再讓 VBA 呼叫 <code>RefreshAll</code>。如果你把清資料邏輯寫進 VBA，每次流程變動就要改巨集，不如讓 Power Query 負責「清」，VBA 負責「跑」。</div>
 <pre><code class="lang-vba">Sub 月報自動化()
+    Dim failed As Boolean
     On Error GoTo ErrHandler
 
     Dim exportPath As String
@@ -68,12 +69,14 @@
         Filename:=exportPath
 
 CleanUp:
+    On Error GoTo 0
     Application.EnableEvents = True
     Application.ScreenUpdating = True
-    If Err.Number = 0 Then MsgBox &quot;月報已輸出：&quot; &amp; vbCrLf &amp; exportPath
+    If Not failed Then MsgBox &quot;月報已輸出：&quot; &amp; vbCrLf &amp; exportPath
     Exit Sub
 
 ErrHandler:
+    failed = True
     MsgBox &quot;月報流程失敗：&quot; &amp; Err.Description, vbCritical
     Resume CleanUp
 End Sub</code></pre>
