@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel tables, structured references and named ranges</title>
+<meta name="description" content="Turn a range into an Excel table, write structured references such as Sales[Amount], and name fixed values such as TaxRate. Includes 8 practice problems.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/tables-and-named-ranges.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/tables-and-named-ranges.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P3-04.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/tables-and-named-ranges.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel tables, structured references and named ranges">
+<meta property="og:description" content="Turn a range into an Excel table, write structured references such as Sales[Amount], and name fixed values such as TaxRate. Includes 8 practice problems.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/tables-and-named-ranges.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Tables and named ranges: formulas you can still read next year","description":"Turn a range into an Excel table, write structured references such as Sales[Amount], and name fixed values such as TaxRate. Includes 8 practice problems.","url":"https://excel-learning-theta.vercel.app/en/lessons/tables-and-named-ranges.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Turn a list into a table and name it","Write a SUMIFS formula with structured references","Explain the difference between [@Amount] and Sales[Amount]","Name a cell and use it in a formula"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P3-04.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Table or named range?</a></li><li><a href="#table">Create and name a table</a></li><li><a href="#name">Name a cell or range</a></li><li><a href="#syntax">How structured references work</a></li><li><a href="#mistakes">Things to know before you rely on tables</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Tables and named ranges: formulas you can still read next year</h1>
+<div class="tldr"><strong>In short</strong><p>Use a table for lists that grow and a named range for single values such as a tax rate. Your formulas will update themselves and be easier to read.</p></div>
+<article class="md-body">
+<p class="en-intro">Compare =SUMIFS(C2:C500,B2:B500,&quot;Electronics&quot;) with =SUMIFS(Sales[Amount],Sales[Department],&quot;Electronics&quot;). Both give the same answer. The second one still makes sense after six months, and it doesn’t stop at row 500.</p>
+<h2 id="choose">Table or named range?</h2>
+<div class="table-scroll"><table><thead><tr><th>What you have</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Orders, customers or any list that grows</td><td>Table</td><td>New rows are included automatically</td></tr><tr><td>A tax rate, exchange rate or target</td><td>Named range</td><td>You change it in one place</td></tr><tr><td>The options for a drop-down list</td><td>Table</td><td>The list can grow</td></tr><tr><td>A formula full of sheet names and cell addresses</td><td>Both</td><td>Names explain what each part is</td></tr></tbody></table></div>
+<h2 id="table">Create and name a table</h2>
+<ol><li>Click any cell in the list and choose <strong>Insert &gt; Table</strong>. On Windows you can press Ctrl + T.</li><li>Confirm that the table has headers and select <strong>OK</strong>.</li><li>Open the table tab that appears in the ribbon and replace the name Table1 with something useful, such as <code>Sales</code>.</li></ol><p>From now on, new rows below the table become part of it, and a formula you enter in one row fills the whole column.</p>
+<h2 id="name">Name a cell or range</h2>
+<ol><li>Select the cell that holds the value.</li><li>Click the Name Box to the left of the formula bar.</li><li>Type a name such as <code>TaxRate</code> and press Enter.</li></ol><p>A name must start with a letter, an underscore or a backslash, and it can’t contain spaces. To change or delete names later, open the <strong>Formulas</strong> tab and choose <strong>Name Manager</strong> (Define Name on a Mac).</p>
+<h2 id="syntax">How structured references work</h2>
+<pre tabindex="0"><code>=SUM(Sales[Amount])                                    # the whole column
+=SUMIFS(Sales[Amount],Sales[Department],&quot;Electronics&quot;)  # works like a range
+=[@Amount]*TaxRate                                     # this row, times a named value
+=COUNTA(Sales[Rep])                                    # entries in a column</code></pre>
+<h2 id="mistakes">Things to know before you rely on tables</h2>
+<h3>The @ means “this row”</h3><p>Inside the table, <code>[@Amount]</code> is the amount on the same row. <code>Sales[Amount]</code> is the entire column. If you get the same total in every row, you probably left out the @.</p>
+<h3>Renaming is safe, deleting isn’t</h3><p>If you rename a column, Excel updates the formulas that use it. If you delete the column, those formulas show <code>#REF!</code>.</p>
+<h3>Formulas that spill don’t work inside a table</h3><p>Functions such as <code>FILTER</code> and <code>UNIQUE</code> return several cells. Put them next to the table, not inside it.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Tables and named ranges work in every current version of Excel. Google Sheets has both features too, but it creates and names them from different menus.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet, turn it into a table and name it Sales. Then put 8% in cell G1 and name that cell TaxRate. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Sales</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Rep</strong></td><td><strong>Department</strong></td><td><strong>Amount</strong></td><td><strong>Cost</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>Electronics</td><td>1200</td><td>800</td></tr><tr><th scope="row">3</th><td>Liam</td><td>Appliances</td><td>950</td><td>600</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>Electronics</td><td>2100</td><td>1500</td></tr><tr><th scope="row">5</th><td>Noah</td><td>Furniture</td><td>640</td><td>400</td></tr><tr><th scope="row">6</th><td>Maya</td><td>Appliances</td><td>1780</td><td>1100</td></tr><tr><th scope="row">7</th><td>Owen</td><td>Electronics</td><td>860</td><td>520</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
+<section class="xc-task" data-answers="[&quot;=SUM(Sales[Amount])&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">Add up the Amount column with a structured reference.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The table name goes first, then the column in square brackets.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUM(Sales[Amount])</code> returns <strong>7,530</strong></p><p>The total keeps working when you add rows.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIFS(Sales[Amount],Sales[Department],\&quot;Electronics\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Find the total amount for Electronics with SUMIFS.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use Sales[...] wherever you would select a range.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIFS(Sales[Amount],Sales[Department],&quot;Electronics&quot;)</code> returns <strong>4,160</strong></p><p>The formula says what it adds and what it tests.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=[@Amount]-[@Cost]&quot;,&quot;=Sales[@Amount]-Sales[@Cost]&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">In a new column, calculate the margin (Amount minus Cost) for the current row. Show the formula for Emma’s row.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use @ for “this row”.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=[@Amount]-[@Cost]</code> returns <strong>400</strong></p><p>Enter it once and Excel fills the column.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=[@Amount]*TaxRate&quot;,&quot;=TaxRate*[@Amount]&quot;,&quot;=Sales[@Amount]*TaxRate&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Calculate the tax for the current row, using the named value. Show the formula for Emma’s row.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Multiply this row’s amount by the name.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=[@Amount]*TaxRate</code> returns <strong>96</strong></p><p>When the rate changes, you edit one cell.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTIF(Sales[Department],\&quot;Appliances\&quot;)&quot;,&quot;=COUNTIFS(Sales[Department],\&quot;Appliances\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Count the orders from Appliances.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>COUNTIF with a table column.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIF(Sales[Department],&quot;Appliances&quot;)</code> returns <strong>2</strong></p><p>Any function that accepts a range accepts a table column.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;Noah\&quot;,Sales[Rep],Sales[Amount])&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Use XLOOKUP to find Noah’s amount.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Search the Rep column and return the Amount column.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=XLOOKUP(&quot;Noah&quot;,Sales[Rep],Sales[Amount])</code> returns <strong>640</strong></p><p>You can read the formula without looking at the sheet.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">Which of these is a valid name?</p>
+<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Tax Rate</span></label><label><input type="radio" name="q7" value="1"><span>2026Rate</span></label><label><input type="radio" name="q7" value="2"><span>Tax_Rate</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Check the spaces and the first character.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Tax_Rate</strong></p><p>Names can’t contain spaces or start with a number.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">You type a new order directly below the table. What happens to =SUM(Sales[Amount])?</p>
+<form class="en-choices"><fieldset aria-labelledby="q8"><label><input type="radio" name="q8" value="0"><span>It includes the new row</span></label><label><input type="radio" name="q8" value="1"><span>It stays the same until you edit the formula</span></label><label><input type="radio" name="q8" value="2"><span>It shows #REF!</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>What happens to the table?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>It includes the new row</strong></p><p>The table expands, and Sales[Amount] always means the whole column.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Turn a list into a table and name it</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Write a SUMIFS formula with structured references</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Explain the difference between [@Amount] and Sales[Amount]</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Name a cell and use it in a formula</span></label></div>
+<div class="lesson-nav"><a class="btn" href="choose-a-chart.html">← How to choose the right chart in Excel</a><a class="btn primary" href="protect-sheet.html">How to protect cells and sheets in Excel →</a></div>
+</main></div>
+</body></html>

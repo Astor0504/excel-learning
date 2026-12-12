@@ -50,9 +50,11 @@ function task(t, n) {
   const form = t.choices
     ? `<form class="en-choices"><fieldset aria-labelledby="${id}">${t.choices.map((c, k) => `<label><input type="radio" name="${id}" value="${k}"><span>${esc(c)}</span></label>`).join('')}</fieldset><button class="xc-btn primary">Check</button></form>`
     : `<form class="xc-input-row"><input class="xc-input" aria-labelledby="${id}" placeholder="${formula ? 'Type a formula' : 'Type the number'}"${formula ? '' : ' inputmode="decimal"'} autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>`;
-  const shown = typeof t.result === 'number' ? t.result.toLocaleString('en-US') : t.result;
+  const shown = t.shown || (typeof t.result === 'number' ? t.result.toLocaleString('en-US') : t.result);
+  const and = a => a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
   const answer = t.choices ? `<strong>${esc(t.choices[t.correct])}</strong>`
     : t.rule ? `<code>${esc(t.a[0])}</code> is TRUE for ${list(t.rule)}.`
+    : t.names ? `<code>${esc(t.a[0])}</code> lists ${esc(and(t.names))}.`
     : formula ? `<code>${esc(t.a[0])}</code> returns <strong>${esc(shown)}</strong>` : `<strong>${esc(shown)}</strong>`;
   return `<section class="xc-task" data-answers="${esc(JSON.stringify(t.choices ? [String(t.correct)] : t.a))}"${t.abs ? ' data-abs="1"' : ''}>
 <div class="xc-task-head"><span class="xc-task-num">${n + 1}</span></div>
@@ -70,7 +72,7 @@ function lesson(l, i) {
   const choose = { id: 'choose', h: l.choose.h, table: l.choose }, syntax = l.code && { id: 'syntax', h: l.code.h, code: l.code.text };
   const more = l.sections || [];
   // PivotTable lesson explains the idea before the reference table; formula lessons show syntax before the details
-  const secs = (l.code && l.slug !== 'conditional-formatting' && l.slug !== 'data-validation' ? [choose, syntax, ...more] : l.code ? [choose, ...more, syntax] : l.extra ? [...more, choose] : [choose, ...more]).concat(l.extra || []);
+  const secs = (l.code && !['conditional-formatting', 'data-validation', 'tables-and-named-ranges'].includes(l.slug) ? [choose, syntax, ...more] : l.code ? [choose, ...more, syntax] : l.extra ? [...more, choose] : [choose, ...more]).concat(l.extra || []);
   const toc = [...secs.map(x => [x.id, x.h]), ['mistakes', l.points.h], ...(l.shortcuts ? [['shortcuts', 'Keyboard shortcuts']] : []), ['versions', 'Which versions work?'], ['practice', 'Practice'], ['goals', 'Check yourself']];
   const body = `<div class="layout">
 <aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ul></nav></aside>

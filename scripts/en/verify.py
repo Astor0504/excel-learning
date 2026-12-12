@@ -6,6 +6,10 @@ warnings.filterwarnings('ignore')
 import datetime
 import numpy as np, formulas, schedula
 
+# The library's TRIM only strips the ends. Excel also reduces runs of spaces between words to one
+# (support.microsoft.com, TRIM function), so use that definition here.
+formulas.get_functions()['TRIM'] = lambda t: re.sub(' +', ' ', str(np.asarray(t, dtype=object).ravel()[0])).strip(' ')
+
 here = os.path.dirname(os.path.abspath(__file__))
 data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
     f"import {{LESSONS}} from 'file://{here.replace(' ', '%20')}/lessons.mjs'; console.log(JSON.stringify(LESSONS))"]))
@@ -24,7 +28,17 @@ def shift(formula, row):
         parts[i] = re.sub(r'(\$?[A-Z])(\d+)(?![\d(])', lambda m: f'{m[1]}{int(m[2]) + row - 2}', parts[i])
     return '"'.join(parts)
 
-def run(formula, grid):
+def expand(formula, d):
+    # Structured references and named values, as seen from row 2
+    if d and 'table' in d:
+        col = lambda n: chr(65 + d['head'].index(n))
+        last = len(d['rows']) + 1
+        formula = re.sub(r'(?:%s)?\[@(\w+)\]' % d['table'], lambda m: f'{col(m[1])}2', formula)
+        formula = re.sub(r'%s\[(\w+)\]' % d['table'], lambda m: f'{col(m[1])}2:{col(m[1])}{last}', formula)
+        for n, v in d.get('names', {}).items(): formula = formula.replace(n, str(v))
+    return formula
+
+def run(formula, grid, whole=False):
     f = formulas.Parser().ast(re.sub(r'(\d+)%', lambda m: str(int(m[1]) / 100), formula))[1].compile()
     args = []
     for ref in f.inputs:
@@ -34,7 +48,8 @@ def run(formula, grid):
         block = np.array([[grid[r][c] for c in range(c1, c2 + 1)] for r in range(r1, r2 + 1)], dtype=object)
         args.append(block if m[3] else block[0, 0])
     out = f(*args)
-    return np.asarray(out, dtype=object).ravel()[0]
+    out = np.asarray(out, dtype=object)
+    return out if whole else out.ravel()[0]
 
 checked = bad = 0
 def same(got, want):
@@ -54,11 +69,18 @@ for lesson in data:
                 except Exception as e: got = f'ERROR {type(e).__name__}: {e}'
                 if got != task['rule']: bad += 1; print('FAIL', lesson['slug'], f, '=>', got, '| expected', task['rule'])
             continue
+        if 'names' in task:
+            for f in task['a']:
+                checked += 1
+                try: got = [str(r[0]) for r in run(f, grid, True)]
+                except Exception as e: got = f'ERROR {type(e).__name__}: {e}'
+                if got != task['names']: bad += 1; print('FAIL', lesson['slug'], f, '=>', got, '| expected', task['names'])
+            continue
         fs = [task['check']] if 'check' in task else task['a']
-        if 'check' in task and float(task['a'][0]) != task['result']: bad += 1; print('FAIL answer/result differ', task['q'])
+        if 'check' in task and not task['a'][0].startswith('=') and float(task['a'][0]) != task['result']: bad += 1; print('FAIL answer/result differ', task['q'])
         for f in fs:
             checked += 1
-            try: got = run(f, grid)
+            try: got = run(expand(f, d), grid)
             except Exception as e: got = f'ERROR {type(e).__name__}: {e}'
             if not same(got, task['result']): bad += 1; print('FAIL', lesson['slug'], f, '=>', got, '| expected', task['result'])
 print(f'{checked} formulas checked, {bad} failed')

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean text and dates in Excel</title>
+<meta name="description" content="Remove extra spaces, split codes and email addresses, and turn text into real Excel dates with TRIM, MID, FIND, DATE and TEXT. Includes 10 practice problems.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P3-02.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Clean text and dates in Excel">
+<meta property="og:description" content="Remove extra spaces, split codes and email addresses, and turn text into real Excel dates with TRIM, MID, FIND, DATE and TEXT. Includes 10 practice problems.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Clean up text and dates from another system","description":"Remove extra spaces, split codes and email addresses, and turn text into real Excel dates with TRIM, MID, FIND, DATE and TEXT. Includes 10 practice problems.","url":"https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Clean a name that contains extra spaces","Split an email address at the @","Turn a code into a real date","Explain why TEXT is for display only"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P3-02.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Work in this order</a></li><li><a href="#syntax">Formulas to keep nearby</a></li><li><a href="#real">Is it a real date?</a></li><li><a href="#mistakes">Three things that catch people out</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Clean up text and dates from another system</h1>
+<div class="tldr"><strong>In short</strong><p>Clean the text first, split it second, and turn dates into real dates last. Use TEXT only for display.</p></div>
+<article class="md-body">
+<p class="en-intro">Exported data often looks fine and still breaks your formulas. The cause is usually an extra space, an invisible character or a date that is stored as text.</p>
+<h2 id="choose">Work in this order</h2>
+<div class="table-scroll"><table><thead><tr><th>Step</th><th>What it fixes</th><th>Functions</th></tr></thead><tbody><tr><td>1. Clean</td><td>Extra spaces and invisible characters</td><td>TRIM, CLEAN, SUBSTITUTE</td></tr><tr><td>2. Split</td><td>Several pieces of information in one cell</td><td>LEFT, MID, RIGHT, FIND</td></tr><tr><td>3. Convert</td><td>Dates stored as text</td><td>DATE, DATEVALUE</td></tr><tr><td>4. Display</td><td>How a value looks in the report</td><td>TEXT, or a number format</td></tr></tbody></table></div>
+<h2 id="syntax">Formulas to keep nearby</h2>
+<pre tabindex="0"><code># Clean: turn non-breaking spaces into normal ones, then tidy up
+=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),&quot; &quot;)))
+
+# Split an email address
+=LEFT(A2,FIND(&quot;@&quot;,A2)-1)
+=MID(A2,FIND(&quot;@&quot;,A2)+1,100)
+
+# Turn A2026031101 into a real date
+=DATE(MID(A2,2,4),MID(A2,6,2),MID(A2,8,2))
+
+# Work with dates
+=B2-A2                         # days between two dates
+=DATEDIF(A2,B2,&quot;M&quot;)            # complete months
+=WORKDAY(A2,10)                # 10 working days later
+=EOMONTH(A2,0)                 # last day of the month</code></pre>
+<h2 id="real">Is it a real date?</h2>
+<p>Excel stores a real date as a number, so <code>=ISNUMBER(A2)</code> returns TRUE for a date and FALSE for text that only looks like one. There is also a quick visual check: in a cell with no alignment set, dates sit on the right and text sits on the left.</p><p><code>DATEVALUE</code> converts text to a date, but it reads the text with your computer’s regional settings. “03/04/2026” is March 4 on one computer and April 3 on another. If you know where the year, month and day are, <code>DATE</code> is safer.</p>
+<h2 id="mistakes">Three things that catch people out</h2>
+<h3>TRIM leaves a space behind</h3><p>Text copied from a web page often contains a non-breaking space, which is character 160. <code>TRIM</code> only handles the normal space, so replace character 160 first. Replace it with a space, not with nothing, or “Emma Reed” becomes “EmmaReed”.</p>
+<h3>TEXT returns text</h3><p><code>=TEXT(A2,"yyyy-mm")</code> looks like a date, but you can’t add days to it or put it on a date axis. Keep the real date in its own column, or change the number format and leave the value alone.</p>
+<h3>DATEDIF doesn’t appear in the suggestions</h3><p>Excel keeps <code>DATEDIF</code> for compatibility with old workbooks, so you have to type the name in full. <code>"Y"</code>, <code>"M"</code> and <code>"D"</code> are the units to use. Microsoft warns that <code>"MD"</code> can return a wrong number.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Every function here works in Excel 2016 and later and in Google Sheets. TEXTSPLIT can replace some of the LEFT and MID formulas, but it needs Excel 2024 or Microsoft 365.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Exported orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Order ID</strong></td><td><strong>Email</strong></td><td><strong>Amount</strong></td><td><strong>Start</strong></td><td><strong>End</strong></td></tr><tr><th scope="row">2</th><td>  Emma   Reed </td><td>A2026031101</td><td>emma@example.com</td><td>1234.5</td><td>2026-01-15</td><td>2026-03-31</td></tr><tr><th scope="row">3</th><td>Liam Stone</td><td>A2026040207</td><td>liam.stone@example.org</td><td>980</td><td>2025-11-03</td><td>2026-02-14</td></tr><tr><th scope="row">4</th><td> Maya  Ortiz</td><td>A2026052213</td><td>maya@example.net</td><td>15250</td><td>2026-02-09</td><td>2026-05-30</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
+<section class="xc-task" data-answers="[&quot;=TRIM(A2)&quot;,&quot;=TRIM(CLEAN(A2))&quot;,&quot;=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),\&quot; \&quot;)))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">Remove the extra spaces from the name in A2.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One function does it. These are normal spaces.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=TRIM(A2)</code> returns <strong>Emma Reed</strong></p><p>TRIM removes spaces at both ends and leaves one between words.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=MID(B2,2,4)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">The order ID in B2 holds a year in characters 2 to 5. Extract it.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>MID(text, start, number of characters)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MID(B2,2,4)</code> returns <strong>2026</strong></p><p>MID counts from 1, and the result is text.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Turn the order ID in B2 into a real date. The ID is a letter, then year, month, day and a two-digit counter.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use MID three times inside DATE.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))</code> returns <strong>March 11, 2026</strong></p><p>DATE accepts the pieces and returns a real date. If you see 46092, apply a date format.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=LEFT(C2,FIND(\&quot;@\&quot;,C2)-1)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Extract the part of the email in C2 before the @.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Find the position of @, then go one step back.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=LEFT(C2,FIND(&quot;@&quot;,C2)-1)</code> returns <strong>emma</strong></p><p>FIND returns 5, so LEFT takes the first 4 characters.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,100)&quot;,&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,LEN(C2))&quot;,&quot;=RIGHT(C2,LEN(C2)-FIND(\&quot;@\&quot;,C2))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Extract the domain from the email in C2.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Start one character after the @.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MID(C2,FIND(&quot;@&quot;,C2)+1,100)</code> returns <strong>example.com</strong></p><p>MID stops at the end of the text, so a generous length such as 100 is fine.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=TEXT(D2,\&quot;#,##0.00\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Show the amount in D2 as text with a thousands separator and two decimals.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The format code is &quot;#,##0.00&quot;.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=TEXT(D2,&quot;#,##0.00&quot;)</code> returns <strong>1,234.50</strong></p><p>Use this inside a sentence or label. For calculations, keep D2.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=F2-E2&quot;,&quot;=DATEDIF(E2,F2,\&quot;D\&quot;)&quot;,&quot;=DAYS(F2,E2)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">How many days are there from E2 to F2?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Dates are numbers, so you can subtract them.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=F2-E2</code> returns <strong>75</strong></p><p>Subtract the earlier date from the later one.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=DATEDIF(E2,F2,\&quot;M\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">How many complete months are there from E2 to F2?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>DATEDIF with the unit for months.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=DATEDIF(E2,F2,&quot;M&quot;)</code> returns <strong>2</strong></p><p>January 15 to March 15 is two complete months. The remaining 16 days don’t count.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=WORKDAY(E2,10)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">9</span></div>
+<p class="xc-task-desc" id="q9">Which date is 10 working days after E2?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q9" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>WORKDAY skips weekends.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=WORKDAY(E2,10)</code> returns <strong>January 29, 2026</strong></p><p>Add a list of holidays as the third argument if you want to skip those too.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=EOMONTH(E2,0)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">10</span></div>
+<p class="xc-task-desc" id="q10">What is the last day of the month in E2?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q10" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>EOMONTH(date, months to move)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=EOMONTH(E2,0)</code> returns <strong>January 31, 2026</strong></p><p>Zero means the same month. Use 1 for the next month and -1 for the previous one.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Clean a name that contains extra spaces</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Split an email address at the @</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Turn a code into a real date</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Explain why TEXT is for display only</span></label></div>
+<div class="lesson-nav"><a class="btn" href="data-validation.html">← Excel data validation and drop-down lists</a><a class="btn primary" href="choose-a-chart.html">How to choose the right chart in Excel →</a></div>
+</main></div>
+</body></html>

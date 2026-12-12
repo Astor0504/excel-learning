@@ -26,3 +26,11 @@
 .en-site kbd{font-family:"IBM Plex Mono",monospace;font-size:.88em;padding:2px 6px;border:1px solid var(--line-strong)}
 .en-site .en-choices input{accent-color:var(--accent);width:18px;height:18px;flex:none}
 .en-site .en-choices label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.en-site .xc-data td{white-space:pre}
+.en-figure{margin:20px 0}
+.en-figure svg{width:100%;max-width:560px;height:auto;display:block}
+.en-figure text{fill:var(--text);font-size:15px}
+.en-figure .t{font-size:17px;font-weight:700}
+.en-figure rect{fill:var(--line-strong)}
+.en-figure rect.hi{fill:var(--accent)}
+.en-figure figcaption{color:var(--muted);font-size:14px;margin-top:8px}

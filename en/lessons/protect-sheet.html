@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to protect cells and sheets in Excel</title>
+<meta name="description" content="Lock formulas, leave input cells open, protect the workbook structure and learn when you need a file password instead. Includes a 7-question quiz.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/protect-sheet.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/protect-sheet.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P3-05.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/protect-sheet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to protect cells and sheets in Excel">
+<meta property="og:description" content="Lock formulas, leave input cells open, protect the workbook structure and learn when you need a file password instead. Includes a 7-question quiz.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/protect-sheet.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Protect an Excel sheet without locking people out","description":"Lock formulas, leave input cells open, protect the workbook structure and learn when you need a file password instead. Includes a 7-question quiz.","url":"https://excel-learning-theta.vercel.app/en/lessons/protect-sheet.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Unlock input cells and protect a sheet","Explain why protecting a new sheet locks everything","Choose between Protect Sheet, Protect Workbook and a password to open","Test a protected file before sending it"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P3-05.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Four kinds of protection</a></li><li><a href="#steps">Lock the formulas and leave the inputs open</a></li><li><a href="#test">Test it like a user</a></li><li><a href="#mistakes">What protection doesn’t do</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Protect an Excel sheet without locking people out</h1>
+<div class="tldr"><strong>In short</strong><p>Unlock the cells people should fill in, then protect the sheet. This prevents accidents; it doesn’t keep data secret.</p></div>
+<article class="md-body">
+<p class="en-intro">You send someone a template and it comes back with the formulas typed over. Sheet protection solves that problem. Keeping information confidential is a different problem and needs a different tool.</p>
+<h2 id="choose">Four kinds of protection</h2>
+<div class="table-scroll"><table><thead><tr><th>What you want</th><th>Use</th><th>Where</th></tr></thead><tbody><tr><td>Stop people changing formulas</td><td>Locked cells and Protect Sheet</td><td>Review &gt; Protect Sheet</td></tr><tr><td>Hide a formula but show its result</td><td>Hidden, and Protect Sheet</td><td>Format Cells &gt; Protection</td></tr><tr><td>Stop people adding, deleting or moving sheets</td><td>Protect Workbook</td><td>Review &gt; Protect Workbook</td></tr><tr><td>Stop people opening the file</td><td>Password to open</td><td>Windows: File &gt; Info &gt; Protect Workbook &gt; Encrypt with Password. Mac: File &gt; Passwords</td></tr></tbody></table></div>
+<h2 id="steps">Lock the formulas and leave the inputs open</h2>
+<p>Every cell is marked as locked from the start, but that has no effect until you protect the sheet. That is why you begin by unlocking.</p><ol><li>Select the cells people should fill in.</li><li>Open Format Cells with Ctrl + 1 (⌘ + 1 on a Mac), go to <strong>Protection</strong> and clear <strong>Locked</strong>.</li><li>Give those cells a light fill color so people can find them.</li><li>Choose <strong>Review &gt; Protect Sheet</strong>. Tick only the actions people need, such as sorting or using filters.</li><li>Add a password if you like. Keep a copy of it somewhere safe.</li></ol>
+<h2 id="test">Test it like a user</h2>
+<p>Before you send the file, try to do the job yourself. Fill in every input, paste a value, use a filter and print the page. Then try to change a formula. Keep an unprotected copy for your own edits.</p>
+<h2 id="mistakes">What protection doesn’t do</h2>
+<h3>Sheet protection isn’t security</h3><p>Microsoft says worksheet protection isn’t intended as a security feature. Someone who is determined can get around it. Don’t rely on it, or on hidden sheets, for salaries or customer data.</p>
+<h3>A file password can’t be recovered</h3><p>A password to open the file encrypts it. If you forget the password, Microsoft can’t get it back for you. Save it in a password manager before you set it.</p>
+<h3>Sharing settings matter more</h3><p>If a file is in OneDrive, SharePoint or Google Drive, limit who has access. Someone who can download a copy can keep it.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Locked cells, Protect Sheet and Protect Workbook work in Excel for Windows and Mac. In Google Sheets, use Data &gt; Protect sheets and ranges, which controls editing by person.</p>
+<h2 id="practice">Practice</h2>
+<p>Choose the best answer for each situation.</p>
+
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 7 correct</p>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">You protect a new sheet without changing any cell settings. Which cells can people edit?</p>
+<form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>All of them</span></label><label><input type="radio" name="q1" value="1"><span>Only the empty ones</span></label><label><input type="radio" name="q1" value="2"><span>None of them</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>What is the starting setting for every cell?</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>None of them</strong></p><p>All cells start as locked, and protecting the sheet puts that into effect.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">You clear Locked for B2:B10 but don’t protect the sheet. What changes?</p>
+<form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>Only B2:B10 can be edited</span></label><label><input type="radio" name="q2" value="1"><span>Nothing yet</span></label><label><input type="radio" name="q2" value="2"><span>B2:B10 is hidden</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>There are two steps.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Nothing yet</strong></p><p>The Locked setting only matters while the sheet is protected.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">You want to stop people deleting a worksheet.</p>
+<form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>Protect Sheet</span></label><label><input type="radio" name="q3" value="1"><span>Protect Workbook</span></label><label><input type="radio" name="q3" value="2"><span>Clear Locked</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>A sheet is part of the structure.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Protect Workbook</strong></p><p>Protect Workbook covers adding, deleting, moving and renaming sheets.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">A file contains salaries, and only two people should open it.</p>
+<form class="en-choices"><fieldset aria-labelledby="q4"><label><input type="radio" name="q4" value="0"><span>Hide the sheet</span></label><label><input type="radio" name="q4" value="1"><span>Protect the sheet with a password</span></label><label><input type="radio" name="q4" value="2"><span>Use a password to open and limit who has access</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>This is about reading, not editing.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Use a password to open and limit who has access</strong></p><p>Hiding and sheet protection don’t encrypt anything.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">You want to show a result but not the formula behind it.</p>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Tick Hidden in Format Cells, then protect the sheet</span></label><label><input type="radio" name="q5" value="1"><span>Make the text white</span></label><label><input type="radio" name="q5" value="2"><span>Hide the column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The setting is next to Locked.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Tick Hidden in Format Cells, then protect the sheet</strong></p><p>The formula bar stays empty for that cell while the sheet is protected.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;1&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">People need to filter a protected list.</p>
+<form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>It is never possible</span></label><label><input type="radio" name="q6" value="1"><span>Allow AutoFilter when you protect the sheet</span></label><label><input type="radio" name="q6" value="2"><span>Remove the password</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Look at the list of allowed actions.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Allow AutoFilter when you protect the sheet</strong></p><p>Turn the filter on first, then tick Use AutoFilter in the Protect Sheet window.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;2&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">You forgot the password needed to open a workbook.</p>
+<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Microsoft can recover it</span></label><label><input type="radio" name="q7" value="1"><span>Excel emails it to you</span></label><label><input type="radio" name="q7" value="2"><span>Microsoft can’t recover it</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>This one is encryption.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Microsoft can’t recover it</strong></p><p>Use a password manager and keep an unprotected copy in a safe place.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Unlock input cells and protect a sheet</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Explain why protecting a new sheet locks everything</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between Protect Sheet, Protect Workbook and a password to open</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Test a protected file before sending it</span></label></div>
+<div class="lesson-nav"><a class="btn" href="tables-and-named-ranges.html">← Excel tables, structured references and named ranges</a><a class="btn primary" href="filter-sort-unique.html">FILTER, SORT and UNIQUE in Excel →</a></div>
+</main></div>
+</body></html>

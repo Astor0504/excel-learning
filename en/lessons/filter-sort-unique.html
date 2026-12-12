@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FILTER, SORT and UNIQUE in Excel</title>
+<meta name="description" content="Build lists that update themselves with FILTER, SORT, UNIQUE and TAKE in Excel, use the # spill operator, and fix #SPILL! and #CALC! errors.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/filter-sort-unique.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/filter-sort-unique.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P4-01.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/filter-sort-unique.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FILTER, SORT and UNIQUE in Excel">
+<meta property="og:description" content="Build lists that update themselves with FILTER, SORT, UNIQUE and TAKE in Excel, use the # spill operator, and fix #SPILL! and #CALC! errors.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/filter-sort-unique.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Dynamic arrays: FILTER, SORT and UNIQUE","description":"Build lists that update themselves with FILTER, SORT, UNIQUE and TAKE in Excel, use the # spill operator, and fix #SPILL! and #CALC! errors.","url":"https://excel-learning-theta.vercel.app/en/lessons/filter-sort-unique.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Filter a list with one condition and with two","Sort the result of a FILTER formula","Refer to a spilled list with #","Fix #SPILL! and #CALC!"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P4-01.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">What each function gives you</a></li><li><a href="#syntax">Build it up one step at a time</a></li><li><a href="#hash">Use the whole list with #</a></li><li><a href="#mistakes">What the errors mean</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Dynamic arrays: FILTER, SORT and UNIQUE</h1>
+<div class="tldr"><strong>In short</strong><p>Write one formula in one cell and the results fill the cells around it. When the data changes, the list changes too.</p></div>
+<article class="md-body">
+<p class="en-intro">Most formulas return one value. FILTER, SORT and UNIQUE return a whole list. Excel calls this spilling: you type in the top-left cell and the rest fills in.</p>
+<h2 id="choose">What each function gives you</h2>
+<div class="table-scroll"><table><thead><tr><th>You want</th><th>Function</th><th>Example</th></tr></thead><tbody><tr><td>Only the rows that match</td><td>FILTER</td><td>Everyone in Sales</td></tr><tr><td>The list in a different order</td><td>SORT</td><td>Highest score first</td></tr><tr><td>Each value once</td><td>UNIQUE</td><td>A list of departments</td></tr><tr><td>A series of numbers</td><td>SEQUENCE</td><td>1 to 10</td></tr><tr><td>Only the first few rows</td><td>TAKE</td><td>Top 3</td></tr></tbody></table></div>
+<h2 id="syntax">Build it up one step at a time</h2>
+<pre tabindex="0"><code># Rows where the department is Sales
+=FILTER(A2:E9,B2:B9=&quot;Sales&quot;,&quot;No results&quot;)
+
+# Two conditions: * means and, + means or
+=FILTER(A2:E9,(B2:B9=&quot;Sales&quot;)*(E2:E9&gt;=90),&quot;No results&quot;)
+
+# Sort by column 5, largest first (1 = ascending, -1 = descending)
+=SORT(FILTER(A2:E9,B2:B9=&quot;Sales&quot;,&quot;No results&quot;),5,-1)
+
+# Departments, each listed once, in alphabetical order
+=SORT(UNIQUE(B2:B9))
+
+# Everything that spills from H2
+=COUNTA(H2#)</code></pre>
+<h2 id="hash">Use the whole list with #</h2>
+<p><code>H2#</code> means “the list that starts in H2, however long it is”. Use it in another formula, or as the source of a drop-down list: choose List in Data Validation and type <code>=H2#</code>. The drop-down then grows and shrinks with your data.</p>
+<h2 id="mistakes">What the errors mean</h2>
+<h3>#SPILL!</h3><p>Something is in the way. Click the formula and Excel outlines the cells it needs; clear them and the list appears. You also get this error inside a table, because tables can’t hold formulas that spill. Put the formula next to the table.</p>
+<h3>#CALC!</h3><p><code>FILTER</code> found nothing and you didn’t say what to show. Add a third argument such as <code>"No results"</code>.</p>
+<h3>#NAME?</h3><p>This version of Excel doesn’t have the function. Someone with Excel 2019 can open the file, but the formula won’t recalculate there.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>FILTER, SORT, UNIQUE and SEQUENCE need Excel 2021 or later, or Microsoft 365. TAKE needs Excel 2024 or Microsoft 365. Google Sheets has FILTER and SORT as well, but the arguments are different, so these formulas need small changes there.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employees</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Salary</strong></td><td><strong>Years</strong></td><td><strong>Score</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>Sales</td><td>55000</td><td>7</td><td>88</td></tr><tr><th scope="row">3</th><td>Liam</td><td>Finance</td><td>48000</td><td>5</td><td>72</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>Sales</td><td>68000</td><td>10</td><td>95</td></tr><tr><th scope="row">5</th><td>Noah</td><td>HR</td><td>42000</td><td>3</td><td>65</td></tr><tr><th scope="row">6</th><td>Maya</td><td>IT</td><td>75000</td><td>8</td><td>91</td></tr><tr><th scope="row">7</th><td>Owen</td><td>Finance</td><td>52000</td><td>6</td><td>79</td></tr><tr><th scope="row">8</th><td>Zoe</td><td>Sales</td><td>82000</td><td>11</td><td>98</td></tr><tr><th scope="row">9</th><td>Ivan</td><td>IT</td><td>63000</td><td>4</td><td>84</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 9 correct</p>
+<section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,B2:B9=\&quot;Sales\&quot;,\&quot;No results\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">List everyone in Sales, with all columns. Show “No results” if there is nobody.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>FILTER(what to return, condition, if empty)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,B2:B9=&quot;Sales&quot;,&quot;No results&quot;)</code> lists Emma, Sofia and Zoe.</p><p>The condition has to cover the same rows as the data.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,C2:C9&gt;=60000,\&quot;No results\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">List everyone who earns 60000 or more. Show “No results” if there is nobody.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Only the condition changes.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,C2:C9&gt;=60000,&quot;No results&quot;)</code> lists Sofia, Maya, Zoe and Ivan.</p><p>FILTER keeps the original order.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SORT(A2:E9,3,-1)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Sort the whole list by salary, highest first.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Salary is column 3 of the range.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SORT(A2:E9,3,-1)</code> lists Zoe, Maya, Sofia, Ivan, Emma, Owen, Liam and Noah.</p><p>The number is the position inside the range, not the worksheet column.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SORT(UNIQUE(B2:B9))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">List each department once, in alphabetical order.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Remove the duplicates, then sort.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SORT(UNIQUE(B2:B9))</code> lists Finance, HR, IT and Sales.</p><p>UNIQUE runs first because it is inside SORT.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,(B2:B9=\&quot;Sales\&quot;)*(E2:E9&gt;=90),\&quot;No results\&quot;)&quot;,&quot;=FILTER(A2:E9,(E2:E9&gt;=90)*(B2:B9=\&quot;Sales\&quot;),\&quot;No results\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">List the people in Sales with a score of 90 or more. Show “No results” if there is nobody.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Put each test in parentheses and multiply them.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,(B2:B9=&quot;Sales&quot;)*(E2:E9&gt;=90),&quot;No results&quot;)</code> lists Sofia and Zoe.</p><p>TRUE counts as 1 and FALSE as 0, so the product is 1 only when both tests pass.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,(B2:B9=\&quot;Sales\&quot;)+(E2:E9&gt;=90),\&quot;No results\&quot;)&quot;,&quot;=FILTER(A2:E9,(E2:E9&gt;=90)+(B2:B9=\&quot;Sales\&quot;),\&quot;No results\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">List the people who are in Sales or have a score of 90 or more. Show “No results” if there is nobody.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Add the tests instead.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,(B2:B9=&quot;Sales&quot;)+(E2:E9&gt;=90),&quot;No results&quot;)</code> lists Emma, Sofia, Maya and Zoe.</p><p>FILTER keeps any row where the sum isn’t zero, so nobody is listed twice.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=TAKE(SORT(A2:E9,5,-1),3)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">Show the three people with the highest scores, best first.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Sort by column 5, then keep 3 rows.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=TAKE(SORT(A2:E9,5,-1),3)</code> lists Zoe, Sofia and Maya.</p><p>TAKE keeps the first rows of the sorted list.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTA(H2#)&quot;,&quot;=ROWS(H2#)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Your department list spills from H2. Count the departments without typing the last row.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use the # sign.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTA(H2#)</code> returns <strong>4</strong></p><p>H2# always covers the current size of the list.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;0&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">9</span></div>
+<p class="xc-task-desc" id="q9">Which formula lists the numbers 1 to 10 in a column?</p>
+<form class="en-choices"><fieldset aria-labelledby="q9"><label><input type="radio" name="q9" value="0"><span>=SEQUENCE(10)</span></label><label><input type="radio" name="q9" value="1"><span>=SEQUENCE(1,10)</span></label><label><input type="radio" name="q9" value="2"><span>=UNIQUE(10)</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The first argument is the number of rows.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>=SEQUENCE(10)</strong></p><p>=SEQUENCE(1,10) gives one row with ten columns.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Filter a list with one condition and with two</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Sort the result of a FILTER formula</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Refer to a spilled list with #</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Fix #SPILL! and #CALC!</span></label></div>
+<div class="lesson-nav"><a class="btn" href="protect-sheet.html">← How to protect cells and sheets in Excel</a><a class="btn primary" href="../index.html">All lessons →</a></div>
+</main></div>
+</body></html>

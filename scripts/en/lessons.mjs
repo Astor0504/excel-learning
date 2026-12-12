@@ -1,6 +1,7 @@
 // English lesson content. Text fields may contain inline HTML; formulas are plain text (escaped at build time).
 // `result` is the value the first listed answer returns on the practice table - checked by scripts/en/verify.py.
 import { SHORTCUTS, COUNTIF, PIVOT, CONDFMT, VALIDATION } from './batch1.mjs';
+import { TEXTDATE, CHARTS, TABLES, PROTECT, ARRAYS } from './batch2.mjs';
 
 const [BASICS, LOGIC, LOOKUP] = [
 {
@@ -140,4 +141,4 @@ const [BASICS, LOGIC, LOOKUP] = [
 ];
 
 // Same order as the Chinese course
-export const LESSONS = [SHORTCUTS, BASICS, LOGIC, COUNTIF, LOOKUP, PIVOT, CONDFMT, VALIDATION];
+export const LESSONS = [SHORTCUTS, BASICS, LOGIC, COUNTIF, LOOKUP, PIVOT, CONDFMT, VALIDATION, TEXTDATE, CHARTS, TABLES, PROTECT, ARRAYS];
