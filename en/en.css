@@ -20,3 +20,9 @@
 .en-list p{margin:0 0 12px;color:var(--muted)}
 .en-list span{font-size:14px;color:var(--accent-ink)}
 @media (max-width:600px){.en-site .xc-input-row{flex-wrap:wrap}.en-site .xc-input{flex-basis:100%;min-width:0}}
+.en-site .en-choices fieldset{border:0;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.en-site .en-choices label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);cursor:pointer}
+.en-site .en-choices label:hover,.en-site .en-choices label:focus-within{border-color:var(--accent)}
+.en-site kbd{font-family:"IBM Plex Mono",monospace;font-size:.88em;padding:2px 6px;border:1px solid var(--line-strong)}
+.en-site .en-choices input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.en-site .en-choices label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}

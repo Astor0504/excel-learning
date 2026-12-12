@@ -3,11 +3,26 @@ Run from the Excel folder:  uvx --with formulas python scripts/en/verify.py
 """
 import json, os, re, subprocess, sys, warnings
 warnings.filterwarnings('ignore')
-import numpy as np, formulas
+import datetime
+import numpy as np, formulas, schedula
 
 here = os.path.dirname(os.path.abspath(__file__))
 data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
     f"import {{LESSONS}} from 'file://{here.replace(' ', '%20')}/lessons.mjs'; console.log(JSON.stringify(LESSONS))"]))
+
+def cell(v):
+    if v == '': return schedula.EMPTY
+    # ISO dates become Excel serial numbers
+    if isinstance(v, str) and re.fullmatch(r'\d{4}-\d\d-\d\d', v):
+        return (datetime.date.fromisoformat(v) - datetime.date(1899, 12, 30)).days
+    return v
+
+def shift(formula, row):
+    # Move references without a row $ from row 2 to the given row, as Excel does
+    parts = formula.replace('ROW()', str(row)).split('"')
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r'(\$?[A-Z])(\d+)(?![\d(])', lambda m: f'{m[1]}{int(m[2]) + row - 2}', parts[i])
+    return '"'.join(parts)
 
 def run(formula, grid):
     f = formulas.Parser().ast(re.sub(r'(\d+)%', lambda m: str(int(m[1]) / 100), formula))[1].compile()
@@ -22,16 +37,29 @@ def run(formula, grid):
     return np.asarray(out, dtype=object).ravel()[0]
 
 checked = bad = 0
+def same(got, want):
+    if isinstance(want, (int, float)) and not isinstance(got, str): return abs(float(got) - want) < 1e-6
+    return str(got) == str(want)
+
 for lesson in data:
-    grid = [lesson['data']['head']] + lesson['data']['rows']
+    d = lesson.get('data')
+    grid = d and [d['head']] + [[cell(v) for v in r] for r in d['rows']]
     for task in lesson['tasks']:
-        for answer in task['a']:
+        if 'choices' in task:
+            assert 0 <= task['correct'] < len(task['choices']); continue
+        if 'rule' in task:
+            for f in task['a']:
+                checked += 1
+                try: got = [r for r in range(2, len(grid) + 1) if bool(run(shift(f, r), grid))]
+                except Exception as e: got = f'ERROR {type(e).__name__}: {e}'
+                if got != task['rule']: bad += 1; print('FAIL', lesson['slug'], f, '=>', got, '| expected', task['rule'])
+            continue
+        fs = [task['check']] if 'check' in task else task['a']
+        if 'check' in task and float(task['a'][0]) != task['result']: bad += 1; print('FAIL answer/result differ', task['q'])
+        for f in fs:
             checked += 1
-            try: got = run(answer, grid)
+            try: got = run(f, grid)
             except Exception as e: got = f'ERROR {type(e).__name__}: {e}'
-            want = task['result']
-            ok = abs(float(got) - want) < 1e-6 if isinstance(want, (int, float)) and not isinstance(got, str) else str(got) == str(want)
-            if not ok:
-                bad += 1; print('FAIL', lesson['slug'], answer, '=>', got, '| expected', want)
+            if not same(got, task['result']): bad += 1; print('FAIL', lesson['slug'], f, '=>', got, '| expected', task['result'])
 print(f'{checked} formulas checked, {bad} failed')
 sys.exit(bool(bad))

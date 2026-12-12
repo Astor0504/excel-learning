@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel conditional formatting with formulas</title>
+<meta name="description" content="Use Excel conditional formatting to highlight whole rows, duplicates, missing values and due dates. Learn where the $ goes, with 8 practice rules.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/conditional-formatting.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/conditional-formatting.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P2-04.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/conditional-formatting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel conditional formatting with formulas">
+<meta property="og:description" content="Use Excel conditional formatting to highlight whole rows, duplicates, missing values and due dates. Learn where the $ goes, with 8 practice rules.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/conditional-formatting.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Conditional formatting: highlight the rows that need attention","description":"Use Excel conditional formatting to highlight whole rows, duplicates, missing values and due dates. Learn where the $ goes, with 8 practice rules.","url":"https://excel-learning-theta.vercel.app/en/lessons/conditional-formatting.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Choose between a data bar, a color scale and a formula rule","Highlight a whole row with a formula","Explain the difference between $E2 and $E$2","Check the order of rules in Manage Rules"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P2-04.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Choose a rule for the job</a></li><li><a href="#row">Highlight a whole row</a></li><li><a href="#syntax">Rules you can reuse</a></li><li><a href="#mistakes">Why a rule colors the wrong cells</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Conditional formatting: highlight the rows that need attention</h1>
+<div class="tldr"><strong>In short</strong><p>Select the whole area you want to color, write the formula for its first row, and put a $ before the column letter only.</p></div>
+<article class="md-body">
+<p class="en-intro">Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule.</p>
+<h2 id="choose">Choose a rule for the job</h2>
+<div class="table-scroll"><table><thead><tr><th>You want to</th><th>Use</th><th>Example</th></tr></thead><tbody><tr><td>Compare sizes</td><td>Data bars</td><td>Sales, stock levels</td></tr><tr><td>See highs and lows at a glance</td><td>Color scale</td><td>Risk scores, margins by month</td></tr><tr><td>Show a status</td><td>Icon set</td><td>Up or down, on track or late</td></tr><tr><td>Color a row based on one of its cells</td><td>A formula</td><td>Overdue orders, missing data</td></tr></tbody></table></div>
+<h2 id="row">Highlight a whole row</h2>
+<ol><li>Select all the data without the header, for example <code>A2:E9</code>, starting from A2.</li><li>Choose <strong>Home &gt; Conditional Formatting &gt; New Rule</strong>, then the option to use a formula. On a Mac, choose the Classic style first.</li><li>Type the formula for the first row of the selection: <code>=$E2="Overdue"</code></li><li>Choose a fill color and select <strong>OK</strong>.</li></ol><p>Excel adjusts the formula for every cell in the selection. <code>$E</code> keeps each cell looking at column E, and the plain <code>2</code> lets the row change.</p>
+<h2 id="syntax">Rules you can reuse</h2>
+<pre tabindex="0"><code># Data in A2:E9, formula written for row 2
+=$E2=&quot;Overdue&quot;                        # status is Overdue
+=$D2&gt;AVERAGE($D$2:$D$9)               # above average
+=COUNTIF($A$2:$A$9,$A2)&gt;1             # repeated order number
+=AND($C2&lt;&gt;&quot;&quot;,$C2-TODAY()&lt;7)           # due within 7 days, or already past
+=WEEKDAY($C2,2)&gt;=6                    # falls on a weekend
+=MOD(ROW(),2)=0                       # every other row</code></pre>
+<h2 id="mistakes">Why a rule colors the wrong cells</h2>
+<h3>The $ is in the wrong place</h3><p><code>$E2</code> checks column E of each row. <code>$E$2</code> checks one cell for the entire selection, so either everything is colored or nothing is. <code>E2</code> moves sideways, so column B checks column F.</p>
+<h3>The formula starts on a different row than the selection</h3><p>If the selection starts in row 2, write the formula for row 2. A formula written for row 1 colors the row below the one you meant.</p>
+<h3>Two rules apply to the same cell</h3><p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or select <strong>Stop If True</strong>.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>Data bars, color scales, icon sets and formula rules all work in Excel for Windows and Mac. Google Sheets supports formula rules and color scales, but not data bars or icon sets as conditional formats.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet. Each rule applies to A2:E9, so write the formula for row 2. Dollar signs count here. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Orders to review</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Order</strong></td><td><strong>Customer</strong></td><td><strong>Due</strong></td><td><strong>Amount</strong></td><td><strong>Status</strong></td></tr><tr><th scope="row">2</th><td>1001</td><td>Acme</td><td>2026-02-10</td><td>1200</td><td>Paid</td></tr><tr><th scope="row">3</th><td>1002</td><td>Birch</td><td>2026-02-14</td><td>850</td><td>Overdue</td></tr><tr><th scope="row">4</th><td>1003</td><td>Cedar</td><td>2026-02-20</td><td>3100</td><td>Overdue</td></tr><tr><th scope="row">5</th><td>1004</td><td>Dune</td><td>2026-03-05</td><td>640</td><td>Open</td></tr><tr><th scope="row">6</th><td>1005</td><td>Elm</td><td>2026-03-12</td><td>2400</td><td>Open</td></tr><tr><th scope="row">7</th><td>1006</td><td>Fern</td><td>2026-03-15</td><td>1900</td><td></td></tr><tr><th scope="row">8</th><td>1002</td><td>Birch</td><td>2026-03-18</td><td>980</td><td>Open</td></tr><tr><th scope="row">9</th><td>1008</td><td>Grove</td><td>2026-03-25</td><td>2750</td><td>Paid</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
+<section class="xc-task" data-answers="[&quot;=$E2=\&quot;Overdue\&quot;&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">Color the whole row when the status is Overdue.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Lock the column, not the row.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=$E2=&quot;Overdue&quot;</code> is TRUE for rows 3 and 4.</p><p>Every cell in a row checks column E of that row.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=$D2&gt;2000&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Color the whole row when the amount is more than 2000.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Same idea, with column D.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=$D2&gt;2000</code> is TRUE for rows 4, 6 and 9.</p><p>A rule formula only has to return TRUE or FALSE. You don’t need IF.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=AND($E2=\&quot;Overdue\&quot;,$D2&gt;1000)&quot;,&quot;=AND($D2&gt;1000,$E2=\&quot;Overdue\&quot;)&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Color the row when the status is Overdue and the amount is more than 1000.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Put both tests inside AND.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=AND($E2=&quot;Overdue&quot;,$D2&gt;1000)</code> is TRUE for row 4.</p><p>The order for 850 is overdue, but it is too small to match.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=$E2=\&quot;\&quot;&quot;,&quot;=ISBLANK($E2)&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Color the row when the status is missing.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Compare with empty quotation marks, or use ISBLANK.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=$E2=&quot;&quot;</code> is TRUE for row 7.</p><p>Both work here. If column E contained a formula that returns &quot;&quot;, only the first one would match.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=MOD(ROW(),2)=0&quot;,&quot;=ISEVEN(ROW())&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Shade every even row.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use MOD with ROW().</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MOD(ROW(),2)=0</code> is TRUE for rows 2, 4, 6 and 8.</p><p>ROW() returns the row number, and MOD returns the remainder after dividing by 2.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTIF($A$2:$A$9,$A2)&gt;1&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Color the rows whose order number appears more than once.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Count the current order number in A2:A9, with the range fully locked.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIF($A$2:$A$9,$A2)&gt;1</code> is TRUE for rows 3 and 8.</p><p>The range stays fixed while $A2 moves down. Order 1002 appears twice.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=$D2&gt;AVERAGE($D$2:$D$9)&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">Color the rows with an amount above the average of D2:D9.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The range inside AVERAGE needs dollar signs on both parts.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=$D2&gt;AVERAGE($D$2:$D$9)</code> is TRUE for rows 4, 6, 7 and 9.</p><p>The average is 1,727.50. Without the dollar signs, the range would slide down with each row.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=AND($E2=\&quot;Open\&quot;,$C2&lt;DATE(2026,3,10))&quot;,&quot;=AND($C2&lt;DATE(2026,3,10),$E2=\&quot;Open\&quot;)&quot;]" data-abs="1">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Color the rows that are Open and due before March 10, 2026. Use DATE for the date.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>DATE(year, month, day)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=AND($E2=&quot;Open&quot;,$C2&lt;DATE(2026,3,10))</code> is TRUE for row 5.</p><p>DATE avoids confusion between day-first and month-first formats.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Choose between a data bar, a color scale and a formula rule</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Highlight a whole row with a formula</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Explain the difference between $E2 and $E$2</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Check the order of rules in Manage Rules</span></label></div>
+<div class="lesson-nav"><a class="btn" href="pivot-table.html">← How to make a PivotTable in Excel</a><a class="btn primary" href="data-validation.html">Excel data validation and drop-down lists →</a></div>
+</main></div>
+</body></html>

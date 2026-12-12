@@ -48,7 +48,7 @@
 <h3>How AVERAGE treats zeros, blanks and text</h3><div class="table-scroll"><table><thead><tr><th>Cell contains</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>0</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>(blank)</td><td>Skipped</td><td>Skipped</td><td>Skipped</td></tr><tr><td>TBD</td><td>Skipped</td><td>Counted</td><td>Skipped</td></tr></tbody></table></div><p>For the values 120000, 0, blank, TBD and 95000, <code>AVERAGE</code> calculates (120000 + 0 + 95000) ÷ 3 = 71,667. A zero is a real value, so it pulls the average down. A blank doesn’t.</p>
 <h3>MAX or LARGE?</h3><p><code>MAX</code> gives you first place and nothing else. <code>LARGE(range, 3)</code> gives you third place. <code>MIN</code> and <code>SMALL</code> work the same way from the bottom.</p>
 <h2 id="shortcuts">Keyboard shortcuts</h2>
-<div class="table-scroll"><table><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>AutoSum</td><td>Alt + =</td><td>⌘ + Shift + T</td></tr><tr><td>Fill down</td><td>Ctrl + D</td><td>Control + D</td></tr><tr><td>Enter the same thing in all selected cells</td><td>Ctrl + Enter</td><td>Control + Return</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>AutoSum</td><td>Alt + =</td><td>⌘ + Shift + T</td></tr><tr><td>Fill down</td><td>Ctrl + D</td><td>⌘ + D or Control + D</td></tr><tr><td>Enter the same thing in all selected cells</td><td>Ctrl + Enter</td><td>⌘ + Return or Control + Return</td></tr></tbody></table></div>
 <h2 id="versions">Which versions work?</h2>
 <p>Every function in this lesson works in all current versions of Excel and in Google Sheets.</p>
 <h2 id="practice">Practice</h2>
@@ -121,6 +121,6 @@
 </section>
 </article>
 <div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Explain the difference between COUNT and COUNTA</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Predict how AVERAGE treats zeros, blanks and text</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between MAX and LARGE</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Say when MEDIAN is a better choice than AVERAGE</span></label></div>
-<div class="lesson-nav"><a class="btn" href="../index.html">← All lessons</a><a class="btn primary" href="if-ifs-switch.html">IF, IFS, AND, OR and SWITCH in Excel →</a></div>
+<div class="lesson-nav"><a class="btn" href="keyboard-shortcuts.html">← Excel keyboard shortcuts for Windows and Mac</a><a class="btn primary" href="if-ifs-switch.html">IF, IFS, AND, OR and SWITCH in Excel →</a></div>
 </main></div>
 </body></html>

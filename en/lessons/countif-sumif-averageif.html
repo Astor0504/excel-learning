@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COUNTIF, SUMIFS and AVERAGEIFS in Excel</title>
+<meta name="description" content="Choose between COUNTIF, SUMIF and AVERAGEIF and their IFS versions, get the argument order right, and practice on 10 sample orders.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/countif-sumif-averageif.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/countif-sumif-averageif.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P2-01.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/countif-sumif-averageif.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="COUNTIF, SUMIFS and AVERAGEIFS in Excel">
+<meta property="og:description" content="Choose between COUNTIF, SUMIF and AVERAGEIF and their IFS versions, get the argument order right, and practice on 10 sample orders.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/countif-sumif-averageif.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Count, add and average by condition: COUNTIF, SUMIF and AVERAGEIF","description":"Choose between COUNTIF, SUMIF and AVERAGEIF and their IFS versions, get the argument order right, and practice on 10 sample orders.","url":"https://excel-learning-theta.vercel.app/en/lessons/countif-sumif-averageif.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Choose a function from the wording of a question","Write SUMIF and SUMIFS with the arguments in the right order","Use a comparison such as \">=1500\" as a condition","Explain how to handle “or”"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P2-01.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Pick the function in two steps</a></li><li><a href="#syntax">The syntax</a></li><li><a href="#conditions">Conditions beyond “equals”</a></li><li><a href="#or">What about “or”?</a></li><li><a href="#mistakes">Three things that go wrong</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Count, add and average by condition: COUNTIF, SUMIF and AVERAGEIF</h1>
+<div class="tldr"><strong>In short</strong><p>Decide whether you need a count, a total or an average. Then count your conditions: one means the IF version, two or more means the IFS version.</p></div>
+<article class="md-body">
+<p class="en-intro">These six functions follow one pattern. Answer two questions and you will know which one to use.</p>
+<h2 id="choose">Pick the function in two steps</h2>
+<div class="table-scroll"><table><thead><tr><th>The question</th><th>One condition</th><th>Two or more conditions</th></tr></thead><tbody><tr><td>How many orders are from the North?</td><td>COUNTIF</td><td>COUNTIFS</td></tr><tr><td>What is the total for Electronics?</td><td>SUMIF</td><td>SUMIFS</td></tr><tr><td>What is the average order in the North?</td><td>AVERAGEIF</td><td>AVERAGEIFS</td></tr></tbody></table></div>
+<h2 id="syntax">The syntax</h2>
+<pre tabindex="0"><code># C = region, D = category, E = amount, F = status
+
+# One condition: the range you test comes first
+=COUNTIF(C:C,&quot;North&quot;)
+=SUMIF(D:D,&quot;Electronics&quot;,E:E)
+=AVERAGEIF(C:C,&quot;North&quot;,E:E)
+
+# Several conditions: the range you calculate comes first
+=COUNTIFS(C:C,&quot;North&quot;,E:E,&quot;&gt;=1500&quot;)
+=SUMIFS(E:E,D:D,&quot;Electronics&quot;,F:F,&quot;Paid&quot;)
+=AVERAGEIFS(E:E,C:C,&quot;North&quot;,D:D,&quot;Electronics&quot;)</code></pre>
+<h2 id="conditions">Conditions beyond “equals”</h2>
+<pre tabindex="0"><code>=COUNTIF(B:B,&quot;S*&quot;)             # starts with S
+=COUNTIF(D:D,&quot;*phone*&quot;)        # contains phone
+=COUNTIF(F:F,&quot;&lt;&gt;Paid&quot;)         # anything except Paid
+=COUNTIF(E:E,&quot;&gt;=&quot;&amp;H2)          # the cut-off is in cell H2
+=SUMIFS(E:E,A:A,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A:A,&quot;&lt;&quot;&amp;DATE(2026,3,1))   # February only</code></pre><p>An asterisk stands for any number of characters and a question mark stands for one. Put comparison signs in quotation marks. If the cut-off lives in a cell, join the two with <code>&amp;</code>.</p>
+<h2 id="or">What about “or”?</h2>
+<pre tabindex="0"><code># North or South
+=SUMIF(C:C,&quot;North&quot;,E:E)+SUMIF(C:C,&quot;South&quot;,E:E)</code></pre><p>In the IFS versions, every condition must be true. For “or”, add separate results together. This only works if no row can match both conditions; otherwise you count that row twice.</p>
+<h2 id="mistakes">Three things that go wrong</h2>
+<h3>Mixing up the argument order</h3><p><code>SUMIF</code> puts the range to add at the end. <code>SUMIFS</code> puts it at the start. The same goes for <code>AVERAGEIF</code> and <code>AVERAGEIFS</code>. If you always use the IFS versions, even for one condition, you only have one order to remember.</p>
+<h3>Ranges of different sizes</h3><p>In the IFS versions, every range needs the same number of rows. <code>E2:E100</code> with <code>C2:C99</code> returns <code>#VALUE!</code>.</p>
+<h3>Text that only looks the same</h3><p>“Paid” with a space at the end doesn’t match “Paid”. If a total looks too low, filter the column and look for near-duplicates in the list of values.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>All six functions work in every current version of Excel and in Google Sheets.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Date</strong></td><td><strong>Rep</strong></td><td><strong>Region</strong></td><td><strong>Category</strong></td><td><strong>Amount</strong></td><td><strong>Status</strong></td></tr><tr><th scope="row">2</th><td>2026-01-05</td><td>Emma</td><td>North</td><td>Electronics</td><td>1500</td><td>Paid</td></tr><tr><th scope="row">3</th><td>2026-01-12</td><td>Liam</td><td>South</td><td>Clothing</td><td>850</td><td>Unpaid</td></tr><tr><th scope="row">4</th><td>2026-01-18</td><td>Sofia</td><td>North</td><td>Electronics</td><td>2200</td><td>Paid</td></tr><tr><th scope="row">5</th><td>2026-02-03</td><td>Emma</td><td>North</td><td>Clothing</td><td>1200</td><td>Paid</td></tr><tr><th scope="row">6</th><td>2026-02-10</td><td>Noah</td><td>East</td><td>Electronics</td><td>980</td><td>Unpaid</td></tr><tr><th scope="row">7</th><td>2026-02-15</td><td>Liam</td><td>South</td><td>Electronics</td><td>3100</td><td>Paid</td></tr><tr><th scope="row">8</th><td>2026-03-01</td><td>Sofia</td><td>North</td><td>Electronics</td><td>1850</td><td>Paid</td></tr><tr><th scope="row">9</th><td>2026-03-08</td><td>Noah</td><td>East</td><td>Clothing</td><td>720</td><td>Paid</td></tr><tr><th scope="row">10</th><td>2026-03-20</td><td>Emma</td><td>North</td><td>Electronics</td><td>2600</td><td>Unpaid</td></tr><tr><th scope="row">11</th><td>2026-03-25</td><td>Liam</td><td>South</td><td>Clothing</td><td>1400</td><td>Paid</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
+<section class="xc-task" data-answers="[&quot;=COUNTIF(C2:C11,\&quot;North\&quot;)&quot;,&quot;=COUNTIFS(C2:C11,\&quot;North\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">How many orders came from the North region?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One condition, and you are counting.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIF(C2:C11,&quot;North&quot;)</code> returns <strong>5</strong></p><p>COUNTIF(range, condition) counts the cells that match.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIF(D2:D11,\&quot;Electronics\&quot;,E2:E11)&quot;,&quot;=SUMIFS(E2:E11,D2:D11,\&quot;Electronics\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">What is the total amount for Electronics?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>SUMIF(range to test, condition, range to add)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIF(D2:D11,&quot;Electronics&quot;,E2:E11)</code> returns <strong>12,230</strong></p><p>Excel tests column D and adds the matching amounts from column E.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIFS(E2:E11,D2:D11,\&quot;Electronics\&quot;,F2:F11,\&quot;Paid\&quot;)&quot;,&quot;=SUMIFS(E2:E11,F2:F11,\&quot;Paid\&quot;,D2:D11,\&quot;Electronics\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">What is the total for Electronics orders that are Paid?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Two conditions, so the range to add comes first.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIFS(E2:E11,D2:D11,&quot;Electronics&quot;,F2:F11,&quot;Paid&quot;)</code> returns <strong>8,650</strong></p><p>A row has to pass both tests before its amount is added.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=AVERAGEIFS(E2:E11,C2:C11,\&quot;North\&quot;,D2:D11,\&quot;Electronics\&quot;)&quot;,&quot;=AVERAGEIFS(E2:E11,D2:D11,\&quot;Electronics\&quot;,C2:C11,\&quot;North\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">What is the average amount for Electronics orders in the North?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Same order of arguments as SUMIFS.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=AVERAGEIFS(E2:E11,C2:C11,&quot;North&quot;,D2:D11,&quot;Electronics&quot;)</code> returns <strong>2,037.5</strong></p><p>Four orders match: 1,500, 2,200, 1,850 and 2,600.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTIF(E2:E11,\&quot;&gt;=2000\&quot;)&quot;,&quot;=COUNTIFS(E2:E11,\&quot;&gt;=2000\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">How many orders are 2000 or more?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The comparison goes inside the quotation marks.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIF(E2:E11,&quot;&gt;=2000&quot;)</code> returns <strong>3</strong></p><p>Conditions can use &gt;, &lt;, &gt;=, &lt;= and &lt;&gt;.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIF(F2:F11,\&quot;Unpaid\&quot;,E2:E11)&quot;,&quot;=SUMIFS(E2:E11,F2:F11,\&quot;Unpaid\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">What is the total amount still Unpaid?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Test column F, add column E.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIF(F2:F11,&quot;Unpaid&quot;,E2:E11)</code> returns <strong>4,430</strong></p><p>The test column can be to the right of the column you add.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=COUNTIFS(C2:C11,\&quot;North\&quot;,E2:E11,\&quot;&gt;=1500\&quot;)&quot;,&quot;=COUNTIFS(E2:E11,\&quot;&gt;=1500\&quot;,C2:C11,\&quot;North\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">How many North orders are 1500 or more?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Write each condition as a pair: range, then test.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=COUNTIFS(C2:C11,&quot;North&quot;,E2:E11,&quot;&gt;=1500&quot;)</code> returns <strong>4</strong></p><p>The North order for 1,200 fails the second test.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SUMIF(C2:C11,\&quot;North\&quot;,E2:E11)+SUMIF(C2:C11,\&quot;South\&quot;,E2:E11)&quot;,&quot;=SUMIF(C2:C11,\&quot;South\&quot;,E2:E11)+SUMIF(C2:C11,\&quot;North\&quot;,E2:E11)&quot;,&quot;=SUMIFS(E2:E11,C2:C11,\&quot;North\&quot;)+SUMIFS(E2:E11,C2:C11,\&quot;South\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">What is the total for North and South together?</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One row can’t be in both regions, so add two results.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SUMIF(C2:C11,&quot;North&quot;,E2:E11)+SUMIF(C2:C11,&quot;South&quot;,E2:E11)</code> returns <strong>14,700</strong></p><p>9,350 from the North plus 5,350 from the South.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Choose a function from the wording of a question</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Write SUMIF and SUMIFS with the arguments in the right order</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Use a comparison such as &quot;&gt;=1500&quot; as a condition</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Explain how to handle “or”</span></label></div>
+<div class="lesson-nav"><a class="btn" href="if-ifs-switch.html">← IF, IFS, AND, OR and SWITCH in Excel</a><a class="btn primary" href="xlookup-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel →</a></div>
+</main></div>
+</body></html>

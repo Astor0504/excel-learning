@@ -1,6 +1,8 @@
 // English lesson content. Text fields may contain inline HTML; formulas are plain text (escaped at build time).
 // `result` is the value the first listed answer returns on the practice table - checked by scripts/en/verify.py.
-export const LESSONS = [
+import { SHORTCUTS, COUNTIF, PIVOT, CONDFMT, VALIDATION } from './batch1.mjs';
+
+const [BASICS, LOGIC, LOOKUP] = [
 {
   slug: 'sum-average-count', zh: 'P1-02',
   title: 'SUM, AVERAGE, COUNT and LARGE in Excel',
@@ -27,7 +29,7 @@ export const LESSONS = [
     ['How AVERAGE treats zeros, blanks and text', `<div class="table-scroll"><table><thead><tr><th>Cell contains</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>0</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>(blank)</td><td>Skipped</td><td>Skipped</td><td>Skipped</td></tr><tr><td>TBD</td><td>Skipped</td><td>Counted</td><td>Skipped</td></tr></tbody></table></div><p>For the values 120000, 0, blank, TBD and 95000, <code>AVERAGE</code> calculates (120000 + 0 + 95000) ÷ 3 = 71,667. A zero is a real value, so it pulls the average down. A blank doesn’t.</p>`],
     ['MAX or LARGE?', '<p><code>MAX</code> gives you first place and nothing else. <code>LARGE(range, 3)</code> gives you third place. <code>MIN</code> and <code>SMALL</code> work the same way from the bottom.</p>'],
   ]},
-  shortcuts: [['AutoSum','Alt + =','⌘ + Shift + T'],['Fill down','Ctrl + D','Control + D'],['Enter the same thing in all selected cells','Ctrl + Enter','Control + Return']],
+  shortcuts: [['AutoSum','Alt + =','⌘ + Shift + T'],['Fill down','Ctrl + D','⌘ + D or Control + D'],['Enter the same thing in all selected cells','Ctrl + Enter','⌘ + Return or Control + Return']],
   compat: 'Every function in this lesson works in all current versions of Excel and in Google Sheets.',
   data: { caption: 'Monthly sales by rep', head: ['Rep','Jan','Feb','Mar','Apr','May','Jun'], rows: [
     ['Emma',42000,38000,51000,47000,55000,60000],['Liam',35000,41000,39000,43000,40000,38000],['Sofia',58000,62000,57000,65000,70000,68000],['Noah',29000,33000,31000,28000,35000,37000],['Maya',47000,45000,50000,52000,49000,53000]]},
@@ -117,7 +119,7 @@ export const LESSONS = [
     ['Counting columns by hand', '<p>In <code>=VLOOKUP(A2,A:E,4,FALSE)</code>, the 4 is typed in. If someone inserts a column inside the table, the formula may still work but return the wrong field. <code>XLOOKUP</code> and <code>INDEX</code> + <code>MATCH</code> refer to the column itself, so they adjust.</p>'],
     ['Looking to the left with VLOOKUP', '<p><code>VLOOKUP</code> can only return columns to the right of the one it searches. If you know the product name and need the code beside it on the left, use <code>XLOOKUP</code> or <code>INDEX</code> + <code>MATCH</code>.</p>'],
   ]},
-  shortcuts: [['Jump to the edge of the data','Ctrl + arrow key','⌘ + arrow key'],['Switch a reference between A1 and $A$1','F4','⌘ + T, or Fn + F4']],
+  shortcuts: [['Jump to the edge of the data','Ctrl + arrow key','⌘ + arrow key'],['Switch a reference between A1 and $A$1','F4','⌘ + T or F4 (Fn + F4 on many laptops)']],
   compat: 'XLOOKUP needs Excel 2021 or later, or Microsoft 365; it also works in Google Sheets. VLOOKUP, INDEX, MATCH and IFERROR work in all current versions of both.',
   data: { caption: 'Product list', head: ['Code','Product','Category','Price','Stock'], rows: [
     ['P001','Wireless mouse','Accessories',19,120],['P002','Mechanical keyboard','Accessories',75,45],['P003','27-inch monitor','Displays',289,18],['P004','USB hub','Accessories',12,200],['P005','Webcam','Accessories',49,63],['P006','Headset','Audio',25,85]]},
@@ -136,3 +138,6 @@ export const LESSONS = [
   goals: ['Find a name and a price with XLOOKUP','Explain where VLOOKUP goes wrong','Look to the left with INDEX and MATCH','Replace #N/A with a message people understand'],
 },
 ];
+
+// Same order as the Chinese course
+export const LESSONS = [SHORTCUTS, BASICS, LOGIC, COUNTIF, LOOKUP, PIVOT, CONDFMT, VALIDATION];
