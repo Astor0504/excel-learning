@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://excel-learning-theta.vercel.app/sitemap.xml

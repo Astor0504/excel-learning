@@ -11,7 +11,7 @@ const col = i => String.fromCharCode(65 + i);
 const table = t => `<div class="table-scroll"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 function page({ path, zhPath, title, desc, type, depth, body, ld }) {
-  const url = `${SITE}/en/${path}`, zh = `${SITE}/${zhPath}`;
+  const url = `${SITE}/en/${path}`, zh = `${SITE}/${zhPath === 'index.html' ? '' : zhPath}`;
   return `<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
