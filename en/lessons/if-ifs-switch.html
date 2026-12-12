@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IF, IFS, AND, OR and SWITCH in Excel</title>
+<meta name="description" content="Choose the right Excel logic function for yes/no checks, score bands, combined conditions and fixed codes. Includes clear examples and 8 practice problems.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/if-ifs-switch.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/if-ifs-switch.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P1-03.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/if-ifs-switch.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IF, IFS, AND, OR and SWITCH in Excel">
+<meta property="og:description" content="Choose the right Excel logic function for yes/no checks, score bands, combined conditions and fixed codes. Includes clear examples and 8 practice problems.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/if-ifs-switch.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Conditional logic in Excel: IF, IFS, AND, OR and SWITCH","description":"Choose the right Excel logic function for yes/no checks, score bands, combined conditions and fixed codes. Includes clear examples and 8 practice problems.","url":"https://excel-learning-theta.vercel.app/en/lessons/if-ifs-switch.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Write an IF formula for a yes/no check","Grade a score with IFS and explain the final TRUE","Combine conditions with AND and OR","Map fixed values with SWITCH"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P1-03.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Four kinds of decisions</a></li><li><a href="#syntax">The syntax</a></li><li><a href="#mistakes">Three things people mix up</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Conditional logic in Excel: IF, IFS, AND, OR and SWITCH</h1>
+<div class="tldr"><strong>In short</strong><p>Use IF for one yes/no question, IFS for score bands, AND or OR to combine tests, and SWITCH to turn one fixed value into another.</p></div>
+<article class="md-body">
+<p class="en-intro">Logic functions let each row decide what it should show. Before you type anything, work out which kind of decision you are making.</p>
+<h2 id="choose">Four kinds of decisions</h2>
+<div class="table-scroll"><table><thead><tr><th>What you are checking</th><th>Function</th><th>Remember</th></tr></thead><tbody><tr><td>One condition that is true or false</td><td>IF</td><td>If this, then that, otherwise something else</td></tr><tr><td>Several cut-offs for the same value</td><td>IFS</td><td>Checks from left to right and stops at the first match</td></tr><tr><td>More than one condition at once</td><td>AND / OR</td><td>AND needs every test to pass; OR needs at least one</td></tr><tr><td>A fixed value that maps to a fixed result</td><td>SWITCH</td><td>Good for department codes, status codes and month numbers</td></tr></tbody></table></div>
+<h2 id="syntax">The syntax</h2>
+<pre tabindex="0"><code># One condition
+=IF(B2&gt;=60,&quot;Pass&quot;,&quot;Fail&quot;)
+
+# Several cut-offs, highest first
+=IFS(B2&gt;=90,&quot;A&quot;,B2&gt;=80,&quot;B&quot;,B2&gt;=70,&quot;C&quot;,TRUE,&quot;F&quot;)
+
+# Combined conditions, wrapped in IF
+=IF(AND(B2&gt;=60,C2&gt;=60),&quot;Passed both&quot;,&quot;Retake&quot;)
+=IF(OR(D2=&quot;VIP&quot;,E2&gt;10000),&quot;Discount&quot;,&quot;Full price&quot;)
+
+# Fixed values
+=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;IT&quot;,&quot;IT&quot;,&quot;Other&quot;)</code></pre>
+<h2 id="mistakes">Three things people mix up</h2>
+<h3>The order of conditions in IFS</h3><p><code>IFS</code> returns the first match and ignores the rest. If you test <code>B2&gt;=70</code> before <code>B2&gt;=90</code>, a score of 95 gets a C. Start with the strictest cut-off.</p><p>Take a score of 85 with the formula above. <code>85&gt;=90</code> is FALSE, so Excel moves on. <code>85&gt;=80</code> is TRUE, so it returns B and never checks the 70 cut-off.</p>
+<h3>What TRUE does at the end of IFS</h3><p>The final <code>TRUE</code> means “everything else”. Without it, a value that matches none of the conditions returns <code>#N/A</code>. In <code>SWITCH</code>, a last value on its own does the same job.</p>
+<h3>SWITCH matches exact values</h3><p><code>SWITCH</code> is tidy for “Sales becomes SLS”. For ranges such as “90 or more”, use <code>IFS</code>.</p>
+
+<h2 id="versions">Which versions work?</h2>
+<p>IF, AND and OR work everywhere. IFS and SWITCH need Excel 2019 or later, or Microsoft 365; both also work in Google Sheets. In Excel 2016 and earlier, use nested IF instead.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employee reviews</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Salary</strong></td><td><strong>Score</strong></td><td><strong>Days present</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>Sales</td><td>55000</td><td>88</td><td>22</td></tr><tr><th scope="row">3</th><td>Liam</td><td>Finance</td><td>48000</td><td>72</td><td>20</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>Sales</td><td>68000</td><td>95</td><td>23</td></tr><tr><th scope="row">5</th><td>Noah</td><td>HR</td><td>42000</td><td>65</td><td>18</td></tr><tr><th scope="row">6</th><td>Maya</td><td>IT</td><td>75000</td><td>91</td><td>22</td></tr><tr><th scope="row">7</th><td>Owen</td><td>Finance</td><td>52000</td><td>79</td><td>21</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
+<section class="xc-task" data-answers="[&quot;=IF(D2&gt;=80,\&quot;Good\&quot;,\&quot;Needs work\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">For Emma (row 2), show “Good” if the score is 80 or more, otherwise “Needs work”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>IF(test, value if true, value if false)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IF(D2&gt;=80,&quot;Good&quot;,&quot;Needs work&quot;)</code> returns <strong>Good</strong></p><p>Emma scored 88, so the test is TRUE and IF returns the first result.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IF(C2&gt;=60000,\&quot;High\&quot;,\&quot;Standard\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">For Emma, show “High” if the salary is 60000 or more, otherwise “Standard”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Same shape as before, using column C.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IF(C2&gt;=60000,&quot;High&quot;,&quot;Standard&quot;)</code> returns <strong>Standard</strong></p><p>55,000 is below the cut-off, so IF returns the second result.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,\&quot;A\&quot;,D2&gt;=75,\&quot;B\&quot;,TRUE,\&quot;C\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Grade Emma’s score with IFS: 90 or more is “A”, 75 or more is “B”, anything else is “C”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Put the highest cut-off first and finish with TRUE.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IFS(D2&gt;=90,&quot;A&quot;,D2&gt;=75,&quot;B&quot;,TRUE,&quot;C&quot;)</code> returns <strong>B</strong></p><p>88 fails the first test and passes the second, so IFS stops at B.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IF(D2&gt;=90,\&quot;A\&quot;,IF(D2&gt;=75,\&quot;B\&quot;,\&quot;C\&quot;))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Write the same grading rule with nested IF.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The second IF goes where the “otherwise” value would be.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IF(D2&gt;=90,&quot;A&quot;,IF(D2&gt;=75,&quot;B&quot;,&quot;C&quot;))</code> returns <strong>B</strong></p><p>This version also works in Excel 2016 and earlier.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IF(AND(E2&gt;=22,D2&gt;=80),\&quot;Star\&quot;,\&quot;Standard\&quot;)&quot;,&quot;=IF(AND(D2&gt;=80,E2&gt;=22),\&quot;Star\&quot;,\&quot;Standard\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Show “Star” if Emma was present 22 days or more and scored 80 or more, otherwise “Standard”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Both tests have to pass.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IF(AND(E2&gt;=22,D2&gt;=80),&quot;Star&quot;,&quot;Standard&quot;)</code> returns <strong>Star</strong></p><p>AND is TRUE only when every test inside it is TRUE.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IF(OR(B6=\&quot;Sales\&quot;,D6&gt;=90),\&quot;Review\&quot;,\&quot;Standard\&quot;)&quot;,&quot;=IF(OR(D6&gt;=90,B6=\&quot;Sales\&quot;),\&quot;Review\&quot;,\&quot;Standard\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">For Maya (row 6), show “Review” if the department is Sales or the score is 90 or more, otherwise “Standard”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>One passing test is enough.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IF(OR(B6=&quot;Sales&quot;,D6&gt;=90),&quot;Review&quot;,&quot;Standard&quot;)</code> returns <strong>Review</strong></p><p>Maya isn’t in Sales, but a score of 91 is enough for OR.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,C2*10%,D2&gt;=75,C2*5%,TRUE,0)&quot;,&quot;=IFS(D2&gt;=90,C2*0.1,D2&gt;=75,C2*0.05,TRUE,0)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">Use IFS to calculate Emma’s bonus: 10% of salary for a score of 90 or more, 5% for 75 or more, otherwise 0.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>The results can be calculations such as C2*10%.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IFS(D2&gt;=90,C2*10%,D2&gt;=75,C2*5%,TRUE,0)</code> returns <strong>2,750</strong></p><p>88 falls in the second band, so the result is 55,000 × 5%.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=SWITCH(B2,\&quot;Sales\&quot;,\&quot;SLS\&quot;,\&quot;Finance\&quot;,\&quot;FIN\&quot;,\&quot;Other\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Use SWITCH to turn Emma’s department into a code: Sales is “SLS”, Finance is “FIN”, anything else is “Other”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>SWITCH(value, match 1, result 1, match 2, result 2, default)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;Other&quot;)</code> returns <strong>SLS</strong></p><p>SWITCH compares B2 with each listed value and uses the last value if nothing matches.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Write an IF formula for a yes/no check</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Grade a score with IFS and explain the final TRUE</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Combine conditions with AND and OR</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Map fixed values with SWITCH</span></label></div>
+<div class="lesson-nav"><a class="btn" href="sum-average-count.html">← SUM, AVERAGE, COUNT and LARGE in Excel</a><a class="btn primary" href="xlookup-vlookup-index-match.html">XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel →</a></div>
+</main></div>
+</body></html>

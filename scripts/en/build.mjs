@@ -1,0 +1,98 @@
+// Builds the static English pages:  node scripts/en/build.mjs
+// When the custom domain is ready, change SITE here and rebuild.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { LESSONS } from './lessons.mjs';
+const SITE = 'https://excel-learning-theta.vercel.app';
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../en');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const col = i => String.fromCharCode(65 + i);
+const table = t => `<div class="table-scroll"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+function page({ path, zhPath, title, desc, type, depth, body, ld }) {
+  const url = `${SITE}/en/${path}`, zh = `${SITE}/${zhPath}`;
+  return `<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en" href="${url}">
+<link rel="alternate" hreflang="zh-Hant" href="${zh}">
+<link rel="alternate" hreflang="x-default" href="${url}">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="${depth}../styles.css">
+<link rel="stylesheet" href="${depth}en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="${depth}en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="${depth}index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="${depth}../${zhPath}" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+${body}
+</body></html>
+`;
+}
+
+function lesson(l, i) {
+  const prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  const toc = [['choose', l.choose.h], ['syntax', l.code.h], ['mistakes', l.points.h], ...(l.shortcuts ? [['shortcuts', 'Keyboard shortcuts']] : []), ['versions', 'Which versions work?'], ['practice', 'Practice'], ['goals', 'Check yourself']];
+  const body = `<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>${esc(l.h1)}</h1>
+<div class="tldr"><strong>In short</strong><p>${esc(l.tldr)}</p></div>
+<article class="md-body">
+<p class="en-intro">${esc(l.intro)}</p>
+<h2 id="choose">${esc(l.choose.h)}</h2>
+${table(l.choose)}
+<h2 id="syntax">${esc(l.code.h)}</h2>
+<pre tabindex="0"><code>${esc(l.code.text)}</code></pre>
+<h2 id="mistakes">${esc(l.points.h)}</h2>
+${l.points.items.map(([h, p]) => `<h3>${esc(h)}</h3>${p}`).join('\n')}
+${l.shortcuts ? `<h2 id="shortcuts">Keyboard shortcuts</h2>\n${table({ head: ['Action','Windows','Mac'], rows: l.shortcuts })}` : ''}
+<h2 id="versions">Which versions work?</h2>
+<p>${esc(l.compat)}</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>${esc(l.data.caption)}</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th>${l.data.head.map((_, c) => `<th>${col(c)}</th>`).join('')}</tr></thead><tbody>${[l.data.head, ...l.data.rows].map((r, n) => `<tr><th scope="row">${n + 1}</th>${r.map(c => n ? `<td>${esc(c)}</td>` : `<td><strong>${esc(c)}</strong></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of ${l.tasks.length} correct</p>
+${l.tasks.map((t, n) => `<section class="xc-task" data-answers="${esc(JSON.stringify(t.a))}">
+<div class="xc-task-head"><span class="xc-task-num">${n + 1}</span></div>
+<p class="xc-task-desc" id="q${n + 1}">${esc(t.q)}</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q${n + 1}" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>${esc(t.hint)}</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>${esc(t.a[0])}</code> returns <strong>${esc(typeof t.result === 'number' ? t.result.toLocaleString('en-US') : t.result)}</strong></p><p>${esc(t.why)}</p></details>
+</section>`).join('\n')}
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3>${l.goals.map((g, n) => `<label><input type="checkbox" data-key="${n}"><span class="box"></span><span class="txt">${esc(g)}</span></label>`).join('')}</div>
+<div class="lesson-nav">${prev ? `<a class="btn" href="${prev.slug}.html">← ${esc(prev.title)}</a>` : `<a class="btn" href="../index.html">← All lessons</a>`}${next ? `<a class="btn primary" href="${next.slug}.html">${esc(next.title)} →</a>` : `<a class="btn primary" href="../index.html">All lessons →</a>`}</div>
+</main></div>`;
+  const path = `lessons/${l.slug}.html`;
+  return page({ path, zhPath: `lessons/${l.zh}.html`, title: l.title, desc: l.desc, type: 'article', depth: '../', body, ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.h1, description: l.desc, url: `${SITE}/en/${path}`, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Lesson', teaches: l.goals } });
+}
+
+const indexTitle = 'Learn Excel formulas with short, practical lessons';
+const indexDesc = 'Free Excel lessons on totals, conditional logic and lookups, with small datasets and practice problems for Windows, Mac and Google Sheets users.';
+const index = page({ path: '', zhPath: 'index.html', title: indexTitle, desc: indexDesc, type: 'website', depth: '', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'GRID / OPS', url: `${SITE}/en/`, inLanguage: 'en' }, body: `<main class="en-home" id="main">
+<h1>Learn Excel by solving small, real problems</h1>
+<p class="en-intro">Each lesson explains how to choose a function, shows where it goes wrong, and gives you a table to practice on.</p>
+<ol class="en-list">${LESSONS.map(l => `<li><a href="lessons/${l.slug}.html"><h2>${esc(l.title)}</h2><p>${esc(l.tldr)}</p><span>${l.tasks.length} practice problems</span></a></li>`).join('')}</ol>
+</main>` });
+
+mkdirSync(join(OUT, 'lessons'), { recursive: true });
+writeFileSync(join(OUT, 'index.html'), index);
+LESSONS.forEach((l, i) => writeFileSync(join(OUT, 'lessons', l.slug + '.html'), lesson(l, i)));
+console.log(`built ${LESSONS.length} lessons + index`);

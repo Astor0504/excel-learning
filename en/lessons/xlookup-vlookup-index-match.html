@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel</title>
+<meta name="description" content="See when to use XLOOKUP, VLOOKUP or INDEX + MATCH, how to avoid wrong matches and #N/A errors, then practice with 10 problems on a product table.">
+<link rel="canonical" href="https://excel-learning-theta.vercel.app/en/lessons/xlookup-vlookup-index-match.html">
+<link rel="alternate" hreflang="en" href="https://excel-learning-theta.vercel.app/en/lessons/xlookup-vlookup-index-match.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://excel-learning-theta.vercel.app/lessons/P2-02.html">
+<link rel="alternate" hreflang="x-default" href="https://excel-learning-theta.vercel.app/en/lessons/xlookup-vlookup-index-match.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel">
+<meta property="og:description" content="See when to use XLOOKUP, VLOOKUP or INDEX + MATCH, how to avoid wrong matches and #N/A errors, then practice with 10 problems on a product table.">
+<meta property="og:url" content="https://excel-learning-theta.vercel.app/en/lessons/xlookup-vlookup-index-match.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Excel lookups: XLOOKUP, VLOOKUP and INDEX + MATCH","description":"See when to use XLOOKUP, VLOOKUP or INDEX + MATCH, how to avoid wrong matches and #N/A errors, then practice with 10 problems on a product table.","url":"https://excel-learning-theta.vercel.app/en/lessons/xlookup-vlookup-index-match.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","teaches":["Find a name and a price with XLOOKUP","Explain where VLOOKUP goes wrong","Look to the left with INDEX and MATCH","Replace #N/A with a message people understand"]}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../en.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="../en.js"></script></head>
+<body class="en-site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="nav" aria-label="Site">
+  <div class="brand"><a href="../index.html"><span class="dot"></span><span>GRID / OPS</span></a></div>
+  <div class="tools"><a class="btn" href="../../lessons/P2-02.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
+</nav>
+<div class="layout">
+<aside class="toc"><p class="toc-label">On this page</p><nav aria-label="On this page"><ul><li><a href="#choose">Which lookup should you use?</a></li><li><a href="#syntax">The same lookup, three ways</a></li><li><a href="#mistakes">Three mistakes that return the wrong answer</a></li><li><a href="#shortcuts">Keyboard shortcuts</a></li><li><a href="#versions">Which versions work?</a></li><li><a href="#practice">Practice</a></li><li><a href="#goals">Check yourself</a></li></ul></nav></aside>
+<main class="lesson" id="main">
+<div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
+<h1>Excel lookups: XLOOKUP, VLOOKUP and INDEX + MATCH</h1>
+<div class="tldr"><strong>In short</strong><p>Use XLOOKUP if your version has it. Know INDEX + MATCH for older versions, and learn enough VLOOKUP to fix the workbooks you inherit.</p></div>
+<article class="md-body">
+<p class="en-intro">Every lookup answers four questions. What are you looking for? Which column should Excel search? Which column holds the answer? What should appear if there is no match?</p>
+<h2 id="choose">Which lookup should you use?</h2>
+<div class="table-scroll"><table><thead><tr><th>Your situation</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Microsoft 365, or Excel 2021 and later</td><td>XLOOKUP</td><td>You select the search and return columns directly, so there is nothing to count</td></tr><tr><td>An older version, or a file shared with people who have one</td><td>INDEX + MATCH</td><td>Works in every version and can return a column to the left</td></tr><tr><td>A workbook that already uses VLOOKUP</td><td>VLOOKUP</td><td>Check that the last argument is FALSE or 0</td></tr><tr><td>A missing match would break the report</td><td>XLOOKUP’s fourth argument, or IFERROR</td><td>Readers see a useful message instead of #N/A</td></tr></tbody></table></div>
+<h2 id="syntax">The same lookup, three ways</h2>
+<pre tabindex="0"><code># XLOOKUP(what, where to look, what to return, if not found)
+=XLOOKUP(A2,Products!A:A,Products!B:B,&quot;Not found&quot;)
+
+# MATCH finds the position, INDEX returns the value there
+=INDEX(Products!B:B,MATCH(A2,Products!A:A,0))
+
+# VLOOKUP searches the first column and returns the 2nd
+=VLOOKUP(A2,Products!A:E,2,FALSE)
+
+# A friendly message in older versions
+=IFERROR(VLOOKUP(A2,Products!A:E,2,FALSE),&quot;Not found&quot;)</code></pre>
+<h2 id="mistakes">Three mistakes that return the wrong answer</h2>
+<h3>Leaving out VLOOKUP’s last argument</h3><p>If you leave it out, <code>VLOOKUP</code> uses approximate match and expects sorted data. On an unsorted list it can return the wrong row without any error. For product codes, employee IDs and customer numbers, always end with <code>FALSE</code> or <code>0</code>.</p>
+<h3>Counting columns by hand</h3><p>In <code>=VLOOKUP(A2,A:E,4,FALSE)</code>, the 4 is typed in. If someone inserts a column inside the table, the formula may still work but return the wrong field. <code>XLOOKUP</code> and <code>INDEX</code> + <code>MATCH</code> refer to the column itself, so they adjust.</p>
+<h3>Looking to the left with VLOOKUP</h3><p><code>VLOOKUP</code> can only return columns to the right of the one it searches. If you know the product name and need the code beside it on the left, use <code>XLOOKUP</code> or <code>INDEX</code> + <code>MATCH</code>.</p>
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>Jump to the edge of the data</td><td>Ctrl + arrow key</td><td>⌘ + arrow key</td></tr><tr><td>Switch a reference between A1 and $A$1</td><td>F4</td><td>⌘ + T, or Fn + F4</td></tr></tbody></table></div>
+<h2 id="versions">Which versions work?</h2>
+<p>XLOOKUP needs Excel 2021 or later, or Microsoft 365; it also works in Google Sheets. VLOOKUP, INDEX, MATCH and IFERROR work in all current versions of both.</p>
+<h2 id="practice">Practice</h2>
+<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Product list</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Code</strong></td><td><strong>Product</strong></td><td><strong>Category</strong></td><td><strong>Price</strong></td><td><strong>Stock</strong></td></tr><tr><th scope="row">2</th><td>P001</td><td>Wireless mouse</td><td>Accessories</td><td>19</td><td>120</td></tr><tr><th scope="row">3</th><td>P002</td><td>Mechanical keyboard</td><td>Accessories</td><td>75</td><td>45</td></tr><tr><th scope="row">4</th><td>P003</td><td>27-inch monitor</td><td>Displays</td><td>289</td><td>18</td></tr><tr><th scope="row">5</th><td>P004</td><td>USB hub</td><td>Accessories</td><td>12</td><td>200</td></tr><tr><th scope="row">6</th><td>P005</td><td>Webcam</td><td>Accessories</td><td>49</td><td>63</td></tr><tr><th scope="row">7</th><td>P006</td><td>Headset</td><td>Audio</td><td>25</td><td>85</td></tr></tbody></table></div></div>
+<p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;P003\&quot;,A2:A7,B2:B7,\&quot;Not found\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">1</span></div>
+<p class="xc-task-desc" id="q1">Use XLOOKUP to find the product name for P003. Show “Not found” if there is no match.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>XLOOKUP(what, where to look, what to return, if not found)</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=XLOOKUP(&quot;P003&quot;,A2:A7,B2:B7,&quot;Not found&quot;)</code> returns <strong>27-inch monitor</strong></p><p>Excel finds P003 in column A and returns the value from the same row in column B.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;P005\&quot;,A2:A7,D2:D7,\&quot;Not found\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">2</span></div>
+<p class="xc-task-desc" id="q2">Use XLOOKUP to find the price of P005. Show “Not found” if there is no match.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Only the return column changes.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=XLOOKUP(&quot;P005&quot;,A2:A7,D2:D7,&quot;Not found&quot;)</code> returns <strong>49</strong></p><p>You point to column D instead of counting columns.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=VLOOKUP(\&quot;P003\&quot;,A2:E7,2,FALSE)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">3</span></div>
+<p class="xc-task-desc" id="q3">Use VLOOKUP to find the product name for P003.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Search A2:E7 and return the 2nd column. Don’t forget exact match.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=VLOOKUP(&quot;P003&quot;,A2:E7,2,FALSE)</code> returns <strong>27-inch monitor</strong></p><p>The search column has to be the first column of the range. FALSE asks for an exact match.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=VLOOKUP(\&quot;P005\&quot;,A2:E7,4,FALSE)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">4</span></div>
+<p class="xc-task-desc" id="q4">Use VLOOKUP to find the price of P005.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Price is the 4th column of the range.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=VLOOKUP(&quot;P005&quot;,A2:E7,4,FALSE)</code> returns <strong>49</strong></p><p>The 4 means the fourth column of A2:E7. It is also the part that breaks when someone inserts a column.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=INDEX(B2:B7,MATCH(\&quot;P003\&quot;,A2:A7,0))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">5</span></div>
+<p class="xc-task-desc" id="q5">Use INDEX and MATCH to find the product name for P003.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>MATCH goes inside INDEX and supplies the position.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=INDEX(B2:B7,MATCH(&quot;P003&quot;,A2:A7,0))</code> returns <strong>27-inch monitor</strong></p><p>MATCH returns 3, and INDEX returns the third value in B2:B7.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=INDEX(A2:A7,MATCH(\&quot;Mechanical keyboard\&quot;,B2:B7,0))&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">6</span></div>
+<p class="xc-task-desc" id="q6">Use INDEX and MATCH to find the code for “Mechanical keyboard”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>This time, search column B and return column A.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=INDEX(A2:A7,MATCH(&quot;Mechanical keyboard&quot;,B2:B7,0))</code> returns <strong>P002</strong></p><p>The answer is to the left of the search column, so VLOOKUP can’t do this.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;P999\&quot;,A2:A7,B2:B7,\&quot;No such product\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">7</span></div>
+<p class="xc-task-desc" id="q7">Look up the name of P999 with XLOOKUP and show “No such product”.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Use the fourth argument.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=XLOOKUP(&quot;P999&quot;,A2:A7,B2:B7,&quot;No such product&quot;)</code> returns <strong>No such product</strong></p><p>The fourth argument is what XLOOKUP shows when nothing matches.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=IFERROR(VLOOKUP(\&quot;P999\&quot;,A2:E7,2,FALSE),\&quot;No such product\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">8</span></div>
+<p class="xc-task-desc" id="q8">Do the same with VLOOKUP and IFERROR.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Wrap the whole VLOOKUP in IFERROR.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=IFERROR(VLOOKUP(&quot;P999&quot;,A2:E7,2,FALSE),&quot;No such product&quot;)</code> returns <strong>No such product</strong></p><p>VLOOKUP returns #N/A and IFERROR replaces it. IFERROR also hides other errors, so get the lookup working first.</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=MATCH(\&quot;27-inch monitor\&quot;,B2:B7,0)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">9</span></div>
+<p class="xc-task-desc" id="q9">Use MATCH to find the position of “27-inch monitor” in B2:B7.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q9" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>Finish with 0 for an exact match.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MATCH(&quot;27-inch monitor&quot;,B2:B7,0)</code> returns <strong>3</strong></p><p>MATCH returns the position inside the range (3), not the worksheet row (4).</p></details>
+</section>
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;Webcam\&quot;,B2:B7,A2:A7,\&quot;Not found\&quot;)&quot;]">
+<div class="xc-task-head"><span class="xc-task-num">10</span></div>
+<p class="xc-task-desc" id="q10">Use XLOOKUP to find the code for “Webcam”. Show “Not found” if there is no match.</p>
+<form class="xc-input-row"><input class="xc-input" aria-labelledby="q10" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
+<div class="xc-feedback" role="status"></div>
+<details class="en-more"><summary>Hint</summary><p>XLOOKUP can look left.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=XLOOKUP(&quot;Webcam&quot;,B2:B7,A2:A7,&quot;Not found&quot;)</code> returns <strong>P005</strong></p><p>The search and return columns are separate, so their order doesn’t matter.</p></details>
+</section>
+</article>
+<div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Find a name and a price with XLOOKUP</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Explain where VLOOKUP goes wrong</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Look to the left with INDEX and MATCH</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Replace #N/A with a message people understand</span></label></div>
+<div class="lesson-nav"><a class="btn" href="if-ifs-switch.html">← IF, IFS, AND, OR and SWITCH in Excel</a><a class="btn primary" href="../index.html">All lessons →</a></div>
+</main></div>
+</body></html>
