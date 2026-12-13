@@ -23,6 +23,17 @@ Excel 站建立了一套 lesson 結構，新增課程請沿用：
 - 每課 HTML 行數 `wc -l` 控制在可維護範圍
 - **課程資料按課切片(2026-07-14 起)**:每課的互動內容與示範資料在 `lesson-data/{slug}.js`(`export const CONTENT / DEMOS`),首頁用的全站資料+各課 meta 在 `site-data.js`。舊的 xlsx-content.js / lesson-demos-data.js 已移除——**新增課程時直接建立新切片檔,不要重建整包大檔**。
 
+## 英文版（2026-12-13 起，`en/`）
+- 內容來源在 `scripts/en/lessons.mjs`、`batch1~3.mjs`（每課一個物件，`zh` 欄位對應中文課號）。**不要直接改 `en/` 下的 HTML**，改來源後跑 `node scripts/en/build.mjs`。
+- 驗算練習答案：`uvx --with formulas python -W ignore scripts/en/verify.py`（必須 0 failed）；頁面檢查：`python3 scripts/en/check_pages.py`；作答測試：在 `/en/index.html` 的瀏覽器主控台跑 `scripts/en/browser-test.js`。
+- 英文版是靜態頁，沒有 AI 教練、朗讀、動畫。P5-05（WPS JS 宏）刻意不翻。
+- 換網域：改 `scripts/en/build.mjs` 的 `SITE` 與 `../tools/seo_apply.py` 的 `BASE`，兩邊都要重跑。
+
+## 頁首標籤、關於與隱私頁（工作站共用工具）
+- `../tools/seo_apply.py`：補 canonical／hreflang／OG／結構化資料／字型與圖示連結，產生 sitemap.xml、robots.txt。標記在 `<!-- seo:start/end -->` 之間，可重複執行。
+- `../tools/site_pages.py`：產生 about.html、privacy.html（中英）、頁尾連結、中文課的 EN 按鈕。**上線前要填 `CONTACT`**，放 AdSense 時把 `AD_SECTION` 改 True。
+- 字型不再用 `styles.css` 的 `@import`（會擋住畫面 5 秒以上），改由各頁 `<head>` 非阻塞載入；新增頁面要記得跑上面兩支工具。
+
 ## 建站時的部署流程
 1. `git push` → Vercel 自動部署
 2. 驗證 5 個關鍵 URL 都 200：`/`、`/quiz-data.js`、`/lessons/<id>.html`、`/lessons/img/<svg>`、`/styles.css`
