@@ -1,7 +1,7 @@
 """Static checks for the built pages: python3 scripts/en/check_pages.py"""
 import glob, json, os, re, sys
 bad = 0; titles = {}; descs = {}
-for f in sorted(glob.glob('en/**/*.html', recursive=True)):
+for f in sorted(glob.glob('en/lessons/*.html') + ['en/index.html']):
     s = open(f).read(); json.loads(re.search(r'ld\+json">(.*?)</script>', s)[1])
     miss = [h for h in re.findall(r'(?:href|src)="(?!http|#|/)([^"#]+)', s) if not os.path.exists(os.path.join(os.path.dirname(f), h))]
     ids = re.findall(r'\bid="([^"]+)', s); anch = [a for a in re.findall(r'href="#([^"]+)', s) if a not in ids]

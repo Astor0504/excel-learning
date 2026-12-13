@@ -40,6 +40,7 @@ function page({ path, zhPath, title, desc, type, depth, body, ld }) {
   <div class="tools"><a class="btn" href="${depth}../${zhPath}" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><button class="btn" id="enTheme" type="button">Light mode</button></div>
 </nav>
 ${body}
+<footer class="en-footer"><a href="${depth}about.html">About and contact</a> · <a href="${depth}privacy.html">Privacy policy</a> · <a href="${depth}../${zhPath}" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></footer>
 </body></html>
 `;
 }

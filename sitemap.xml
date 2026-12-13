@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://excel-learning-theta.vercel.app/about.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/cheatsheet.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/</loc></url>
+  <url><loc>https://excel-learning-theta.vercel.app/privacy.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/lessons/P1-01.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/lessons/P1-02.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/lessons/P1-03.html</loc></url>
@@ -25,6 +27,8 @@
   <url><loc>https://excel-learning-theta.vercel.app/lessons/P5-04.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/lessons/P5-05.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/en/</loc></url>
+  <url><loc>https://excel-learning-theta.vercel.app/en/about.html</loc></url>
+  <url><loc>https://excel-learning-theta.vercel.app/en/privacy.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/en/lessons/automate-monthly-report.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/en/lessons/choose-a-chart.html</loc></url>
   <url><loc>https://excel-learning-theta.vercel.app/en/lessons/clean-text-and-dates.html</loc></url>
