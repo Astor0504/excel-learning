@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap");
+/* 字型改由各頁 <head> 非阻塞載入（tools/seo_apply.py、scripts/en/build.mjs、tools/site_pages.py），不要再用 @import */
 
 :root{
   --bg:#F1F4EE;
