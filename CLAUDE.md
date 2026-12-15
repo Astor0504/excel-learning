@@ -37,3 +37,6 @@ Excel 站建立了一套 lesson 結構，新增課程請沿用：
 ## 建站時的部署流程
 1. `git push` → Vercel 自動部署
 2. 驗證 5 個關鍵 URL 都 200：`/`、`/quiz-data.js`、`/lessons/<id>.html`、`/lessons/img/<svg>`、`/styles.css`
+
+## 出錯怎麼辦（fix/）
+- `fix/*.html` 是產生的，不要手改。改 `scripts/fix/fNN.json`，再依序跑 `python3 scripts/build_fix.py`、（工作站根目錄）`python3 tools/site_pages.py`、`python3 tools/seo_apply.py excel`；公式重算用 `tools/doudou-sites/check2.py`
