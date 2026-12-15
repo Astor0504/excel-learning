@@ -6,7 +6,7 @@
 - **GitHub**: Astor0504/excel-learning
 
 ## 環境變數（Vercel Production）
-- `ANTHROPIC_KEY`、`ANTHROPIC_MODEL=claude-haiku-4-5`（教學對話 Haiku 夠用、省 token）
+- `GROQ_API_KEY`：AI 教練用 Groq **免費方案**（不綁信用卡）。Astor 2026-12-15 要求網站不得呼叫付費 AI，**不要改回 Anthropic 或其他付費 API**；模型與長度限制在 `api/_ai.js`。沒設金鑰時回 503，前端顯示暫停服務
 - `AZURE_KEY`、`AZURE_REGION=eastasia`
 
 ## 已解決的歷史雷點（不要走回頭路）
