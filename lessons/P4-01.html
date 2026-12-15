@@ -48,18 +48,14 @@
 =FILTER(A2:E100, (B2:B100=&quot;業務&quot;)*(E2:E100&gt;=90), &quot;查無資料&quot;)
 
 # 先篩選，再依第 3 欄由大到小排序
-=SORT(FILTER(A2:E100, B2:B100=&quot;業務&quot;), 3, -1)
+=IF(COUNTIF(B2:B100,&quot;業務&quot;)=0,&quot;查無資料&quot;,SORT(FILTER(A2:E100,B2:B100=&quot;業務&quot;),3,-1))
 
 # 產生不重複清單，再排序
-=SORT(UNIQUE(B2:B100))
+=SORT(UNIQUE(FILTER(B2:B100,B2:B100&lt;&gt;&quot;&quot;,&quot;&quot;)))
 
 # 引用從 D2 開始的整個動態結果
 =COUNTA(D2#)</code></pre>
-<h2>實戰流程：從原始表到自動清單</h2><p>職場最常見的做法不是把每個函數分開炫技，而是用一條公式把「篩選 → 排序 → 輸出」串起來。例如主管要看業務部績效 90 分以上的人，你可以用 FILTER 先挑列，再用 SORT 依績效排序。</p><pre><code class="lang-excel">=SORT(
-  FILTER(A2:E100, (B2:B100=&quot;業務&quot;)*(E2:E100&gt;=90), &quot;查無資料&quot;),
-  5,
-  -1
-)</code></pre>
+<h2>實戰流程：從原始表到自動清單</h2><p>職場最常見的做法不是把每個函數分開炫技，而是用一條公式把「篩選 → 排序 → 輸出」串起來。例如主管要看業務部績效 90 分以上的人，你可以用 FILTER 先挑列，再用 SORT 依績效排序。</p><pre><code class="lang-excel">=LET(mask,(B2:B100=&quot;業務&quot;)*(E2:E100&gt;=90),IF(SUM(mask)=0,&quot;查無資料&quot;,SORT(FILTER(A2:E100,mask),5,-1)))</code></pre>
 <h2>最常見的 3 個錯誤</h2>
 <h3>#SPILL!：結果要展開，但旁邊被擋住</h3><p>動態陣列會往下或往右溢出。若輸出範圍裡有任何內容，Excel 會顯示 #SPILL!。先清空輸出區，再讓公式自己展開。</p>
 <h3>#CALC!：FILTER 找不到資料</h3><p>FILTER 沒有符合結果、又沒寫第 3 參數時，會顯示 #CALC!。交付報表請加上「查無資料」這類可讀訊息。</p>
@@ -68,7 +64,7 @@
 =SUMPRODUCT((A2:A100=&quot;電子&quot;)*(B2:B100&gt;1000)*C2:C100)</code></pre>
 <div class="callout"><strong>⚠️ 交付提醒</strong>原始資料建議放在 Table，動態陣列公式寫在表格外；不要把會溢出的公式塞進 Table 內部，否則很容易和表格自動擴張互相打架。</div>
 <h2>⌨️ 本課常用快捷鍵</h2>
-<div class="mac-kb" data-shortcuts='[{"keys": "cmd,shift,enter", "label": "⌘ ⇧ ↩ · 確認陣列公式"}, {"keys": "cmd,shift,l", "label": "⌘ ⇧ L · 篩選 (FILTER)"}, {"keys": "cmd,t", "label": "⌘ T · 絕對參照"}, {"keys": "cmd,enter", "label": "⌘ ↩ · 動態陣列填入"}]'></div>
+<div class="mac-kb" data-shortcuts='[{"keys": "cmd,shift,enter", "label": "⌘ ⇧ ↩ · 舊式陣列公式（本課動態陣列不用）"}, {"keys": "ctrl,shift,l", "label": "⌃ ⇧ L · 切換資料篩選（非 FILTER 函式）"}, {"keys": "cmd,t", "label": "⌘ T · 絕對參照"}, {"keys": "enter", "label": "↩ · 輸入動態陣列公式（在左上角單格確認）"}]'></div>
 <script src="../keyboard.js"></script>
 
 
@@ -76,9 +72,9 @@
 <span class="wps-label">WPS Office</span>
 <strong>動態陣列相容性</strong>
 <ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.8">
-<li>WPS 從 2022 版開始支援 FILTER、SORT、UNIQUE 等動態陣列函式</li>
+<li>WPS 較新的版本才支援 FILTER、SORT、UNIQUE 等動態陣列函式，請先實測函式可用、結果會自動展開</li>
 <li>LAMBDA 函式在 WPS 中<b>尚未支援</b></li>
-<li>動態陣列的「溢出」行為與 Excel 365 相同</li>
+<li>不要假設 WPS 與 Excel 365 的溢出及 D2# 引用完全相同；交換檔案前以收件者版本測試。</li>
 </ul>
 </div>
 

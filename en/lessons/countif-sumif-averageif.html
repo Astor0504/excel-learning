@@ -52,7 +52,7 @@
 <h2 id="conditions">Conditions beyond “equals”</h2>
 <pre tabindex="0"><code>=COUNTIF(B:B,&quot;S*&quot;)             # starts with S
 =COUNTIF(D:D,&quot;*phone*&quot;)        # contains phone
-=COUNTIF(F:F,&quot;&lt;&gt;Paid&quot;)         # anything except Paid
+=COUNTIF(F2:F11,&quot;&lt;&gt;Paid&quot;)      # anything except Paid
 =COUNTIF(E:E,&quot;&gt;=&quot;&amp;H2)          # the cut-off is in cell H2
 =SUMIFS(E:E,A:A,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A:A,&quot;&lt;&quot;&amp;DATE(2026,3,1))   # February only</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p><p>An asterisk stands for any number of characters and a question mark stands for one. Put comparison signs in quotation marks. If the cut-off lives in a cell, join the two with <code>&amp;</code>.</p>
 <h2 id="or">What about “or”?</h2>

@@ -50,7 +50,7 @@
 # 加總：電子類別的金額合計？
 =SUMIF(D:D, &quot;電子&quot;, E:E)
 
-# 平均：業務部平均績效？
+# 切換到員工表（B 欄是部門、D 欄是績效分數）：業務部平均績效？
 =AVERAGEIF(B:B, &quot;業務&quot;, D:D)</code></pre>
 <p>單條件的思路是先指定「去哪一欄檢查條件」。COUNTIF 數命中的格數；SUMIF / AVERAGEIF 會再去同列的數字欄做加總或平均。</p>
 <h2>第三步：多條件是一組一組篩</h2><pre><code class="lang-excel"># 多條件計數：北區且金額 >= 15000 的訂單數
@@ -61,7 +61,7 @@
 
 # 多條件平均：北區電子類的平均金額
 =AVERAGEIFS(E:E, C:C, &quot;北區&quot;, D:D, &quot;電子&quot;)</code></pre>
-<p>所有 <code>IFS</code> 版本都是 AND 關係：每個條件都要同時成立。每一組條件都要寫成「條件範圍、條件值」，而且所有範圍列數必須一致。</p>
+<p>所有 <code>IFS</code> 版本都是 AND 關係：每個條件都要同時成立。每一組條件都要寫成「條件範圍、條件值」，而且所有範圍的列數和欄數都必須相同，且要對應到同一批資料。</p>
 <h2>第四步：專門記住範圍順序</h2><pre><code class="lang-excel"># SUMIF：條件範圍在前，加總範圍在後
 =SUMIF(條件範圍, 條件, 加總範圍)
 
@@ -73,7 +73,7 @@
 <div class="callout"><strong>注意</strong>本課最常見錯誤就是把 <code>SUMIF</code> 和 <code>SUMIFS</code> 的順序混在一起。單條件 SUMIF 是「先條件、後加總」；多條件 SUMIFS 是「先加總、後條件」。</div>
 <h2>條件寫法：不只等於</h2><pre><code class="lang-excel">=COUNTIF(B:B, &quot;王*&quot;)          # 開頭是「王」
 =COUNTIF(D:D, &quot;*電子*&quot;)        # 包含「電子」
-=COUNTIF(F:F, &quot;&lt;&gt;已付&quot;)       # 不等於已付
+=COUNTIFS(F6:F15, &quot;&lt;&gt;已付&quot;, F6:F15, &quot;&lt;&gt;&quot;)
 =COUNTIF(E:E, &quot;&gt;=15000&quot;)       # 大於等於 15000
 =SUMIFS(E:E, C:C, &quot;北區&quot;, E:E, &quot;&gt;=15000&quot;)</code></pre>
 <p><code>*</code> 代表任意長度文字，<code>?</code> 代表單一字元。比較運算子如 <code>&gt;=</code>、<code>&lt;&gt;</code> 通常要放在引號裡；如果門檻放在 H2，寫成 <code>&quot;&gt;=&quot;&amp;H2</code>。</p>
@@ -82,7 +82,7 @@
 <li>條件欄和計算欄的列數是否一致；不要一欄抓到 100 列、另一欄抓到 99 列。</li>
 <li>文字條件有沒有多餘空白、全形半形或狀態名稱不一致。</li>
 <li>日期條件是否是真正日期，而不是看起來像日期的文字。</li>
-<li>多條件預設是 AND；如果需求是 OR，通常要把多個 <code>COUNTIFS</code> 或 <code>SUMIFS</code> 相加。</li>
+<li>多條件預設是 AND；兩個 OR 條件若互斥，才可直接相加；若會重疊，兩邊相加後還要扣掉同時符合兩條件的筆數或金額。</li>
 </ul>
 
 <div class="wps-callout">

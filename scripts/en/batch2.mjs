@@ -11,7 +11,7 @@ export const TEXTDATE = {
     ['1. Clean','Extra spaces and invisible characters','TRIM, CLEAN, SUBSTITUTE'],['2. Split','Several pieces of information in one cell','LEFT, MID, RIGHT, FIND'],
     ['3. Convert','Dates stored as text','DATE, DATEVALUE'],['4. Display','How a value looks in the report','TEXT, or a number format']]},
   code: { h: 'Formulas to keep nearby', text: `# Clean: turn non-breaking spaces into normal ones, then tidy up
-=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))
+=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160)," ")))
 
 # Split an email address
 =LEFT(A2,FIND("@",A2)-1)
@@ -35,7 +35,7 @@ export const TEXTDATE = {
   data: { caption: 'Exported orders', head: ['Name','Order ID','Email','Amount','Start','End'], rows: [
     ['  Emma   Reed ','A2026031101','emma@example.com',1234.5,'2026-01-15','2026-03-31'],['Liam Stone','A2026040207','liam.stone@example.org',980,'2025-11-03','2026-02-14'],[' Maya  Ortiz','A2026052213','maya@example.net',15250,'2026-02-09','2026-05-30']]},
   tasks: [
-    { q:'Remove the extra spaces from the name in A2.', hint:'One function does it. These are normal spaces.', a:['=TRIM(A2)','=TRIM(CLEAN(A2))','=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))'], result:'Emma Reed', why:'TRIM removes spaces at both ends and leaves one between words.' },
+    { q:'Remove the extra spaces from the name in A2.', hint:'One function does it. These are normal spaces.', a:['=TRIM(A2)','=TRIM(CLEAN(A2))','=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160)," ")))'], result:'Emma Reed', why:'TRIM removes spaces at both ends and leaves one between words.' },
     { q:'The order ID in B2 holds a year in characters 2 to 5. Extract it.', hint:'MID(text, start, number of characters)', a:['=MID(B2,2,4)'], result:'2026', why:'MID counts from 1, and the result is text.' },
     { q:'Turn the order ID in B2 into a real date. The ID is a letter, then year, month, day and a two-digit counter.', hint:'Use MID three times inside DATE.', a:['=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))'], result:46092, shown:'March 11, 2026', why:'DATE accepts the pieces and returns a real date. If you see 46092, apply a date format.' },
     { q:'Extract the part of the email in C2 before the @.', hint:'Find the position of @, then go one step back.', a:['=LEFT(C2,FIND("@",C2)-1)'], result:'emma', why:'FIND returns 5, so LEFT takes the first 4 characters.' },

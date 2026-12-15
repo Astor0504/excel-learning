@@ -189,7 +189,7 @@ export const CONTENT = {
     "items": [
      [
       "算什麼",
-      "幾筆用 COUNT；合計用 SUM；平均用 AVERAGE。先決定家族，再看條件數。"
+      "計算數字格用 COUNT，計算非空白格用 COUNTA，依條件計數用 COUNTIF 或 COUNTIFS；合計用 SUM，平均用 AVERAGE。先決定家族，再看條件數。"
      ],
      [
       "條件幾個",
@@ -210,7 +210,7 @@ export const CONTENT = {
      ],
      [
       "範圍大小一致",
-      "SUMIFS / COUNTIFS / AVERAGEIFS 裡每個條件範圍都要同樣列數，計算範圍也要對齊。"
+      "SUMIFS / COUNTIFS / AVERAGEIFS 的各範圍須有相同的列數和欄數，並依同一批資料對齊。"
      ],
      [
       "文字條件乾淨",
@@ -222,7 +222,7 @@ export const CONTENT = {
      ],
      [
       "OR 要另外處理",
-      "多條件預設 AND。如果需求是 OR，通常要把多個 COUNTIFS 或 SUMIFS 相加。"
+      "多條件預設 AND。兩個 OR 條件互斥時可直接相加；有重疊時，要再扣除同時符合兩條件的筆數或金額。"
      ]
     ]
    }
@@ -634,7 +634,7 @@ export const DEMOS = [
     "label": "1. 先問：要算什麼",
     "tone": "c1",
     "text": "題目問的是「金額合計」，所以不是 COUNT，也不是 AVERAGE，而是 SUM 家族。",
-    "caption": "幾筆用 COUNT；合計用 SUM；平均用 AVERAGE。"
+    "caption": "計算數字格用 COUNT，計算非空白格用 COUNTA，依條件計數用 COUNTIF 或 COUNTIFS；合計用 SUM，平均用 AVERAGE。"
    },
    {
     "label": "2. 再問：條件幾個",
@@ -1517,7 +1517,7 @@ export const DEMOS = [
     "label": "3. 同時成立才計數",
     "tone": "c3",
     "text": "只有北區且金額 >= 15,000 的列被計入，所以結果是 3。",
-    "caption": "如果你想做 OR，通常要把多個 COUNTIFS 相加。"
+    "caption": "算「北區或電子」時，把兩邊的筆數加起來，再用 COUNTIFS 扣掉同時符合兩者的筆數。"
    }
   ]
  },

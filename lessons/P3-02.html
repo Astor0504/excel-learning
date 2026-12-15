@@ -42,11 +42,11 @@
     <article class="md-body">
     <p style="font-size:18px;color:var(--muted);line-height:1.7">從系統匯出的資料常常不是「看起來髒」而已，而是混了不可見字元、奇怪空白、文字日期和格式不一致。這課的重點是建立一條穩定清理線，而不是零散背函數。</p><h2>清資料的 4 步驟</h2><table><caption class="lesson-caption">先判斷資料問題，再選函數</caption><thead><tr><th>步驟</th><th>目的</th><th>常用函數</th></tr></thead><tbody><tr><td>清掉髒字元</td><td>處理多餘空白、不可見字元、非斷行空白</td><td>SUBSTITUTE / CLEAN / TRIM</td></tr><tr><td>拆出欄位</td><td>從訂單號、Email、地址中抓出需要片段</td><td>LEFT / MID / RIGHT / FIND</td></tr><tr><td>轉成真日期</td><td>把 20260315 或 2026-03-15 變成 Excel 可計算日期</td><td>DATE / DATEVALUE / VALUE</td></tr><tr><td>輸出顯示格式</td><td>讓日期、金額、代碼以交付格式呈現</td><td>TEXT / TEXTJOIN / &amp;</td></tr></tbody></table>
 <h2>文字清理起手式</h2><pre><code class="lang-excel"># 最穩的空白清理：先處理非斷行空白，再清不可見字元，最後 TRIM
-=TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), &quot; &quot;)))
+=TRIM(CLEAN(SUBSTITUTE(A2, UNICHAR(160), &quot; &quot;)))
 
 # Email 取帳號與網域
 =LEFT(A2, FIND(&quot;@&quot;, A2)-1)
-=MID(A2, FIND(&quot;@&quot;, A2)+1, 100)
+=MID(A2, FIND(&quot;@&quot;, A2)+1, LEN(A2))
 
 # 訂單號 A2026031101：取年份、月份、日期
 =MID(A2, 2, 4)
@@ -58,8 +58,10 @@
 <h2>日期處理起手式</h2><pre><code class="lang-excel"># 訂單號 A2026031101 → 真正日期
 =DATE(MID(A2,2,4), MID(A2,6,2), MID(A2,8,2))
 
-# 文字日期 → 真正日期
+# 系統可辨識的文字日期（例如 2026-03-15）才用 DATEVALUE；結果格套用日期格式
 =DATEVALUE(A2)
+# 若 A2 是八碼 20260315，改拆年月日
+=DATE(LEFT(A2,4),MID(A2,5,2),RIGHT(A2,2))
 
 # 年資、工作天、月底
 =DATEDIF(A2, TODAY(), &quot;Y&quot;)

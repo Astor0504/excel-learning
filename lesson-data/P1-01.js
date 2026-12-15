@@ -14,13 +14,13 @@ export const CONTENT = {
       "note": "同 Windows 的 Ctrl+方向鍵功能"
      },
      {
-      "key": "⌘ + Home (fn+←)",
+      "key": "⌃ + Home（MacBook：⌃ + fn + ←）",
       "desc": "跳到 A1",
       "note": "Mac 鍵盤用 fn+← 代替 Home"
      },
      {
-      "key": "⌘ + End (fn+→)",
-      "desc": "跳到有資料的最右下角",
+      "key": "⌃ + End（MacBook：⌃ + fn + →）",
+      "desc": "移到工作表最後使用的儲存格，不一定有值",
       "note": "fn+→ 代替 End"
      },
      {
@@ -36,7 +36,7 @@ export const CONTENT = {
      {
       "key": "⌘ + F",
       "desc": "搜尋",
-      "note": "⌘+H = 取代"
+      "note": "⌃+H 或 ⌘+⇧+H = 取代"
      }
     ]
    },
@@ -49,9 +49,9 @@ export const CONTENT = {
       "note": "最常用的選取方式"
      },
      {
-      "key": "⌘ + ⇧ + End",
-      "desc": "選取到有資料的右下角",
-      "note": "快速選取整個資料區"
+      "key": "⌃ + ⇧ + End",
+      "desc": "從目前格選到最後使用的格子",
+      "note": "MacBook 可按 ⌃ + ⇧ + fn + →。要選目前連續資料區，點資料內任一格後按 ⌘ + A"
      },
      {
       "key": "⌃ + Space",
@@ -69,7 +69,7 @@ export const CONTENT = {
       "note": "按一次=區域，再按=全部"
      },
      {
-      "key": "⌘ + ⇧ + L",
+      "key": "⌃ + ⇧ + L",
       "desc": "開啟/關閉自動篩選",
       "note": "跟 Windows 一樣"
      }
@@ -99,7 +99,7 @@ export const CONTENT = {
       "note": "⚠️ 跟 Windows 不同！Windows 是 Ctrl+Shift+;"
      },
      {
-      "key": "⌃ + ⌘ + Return",
+      "key": "⌃ + Return 或 ⌘ + Return",
       "desc": "同時在多格輸入相同內容",
       "note": "Windows 是 Ctrl+Enter"
      },
@@ -129,9 +129,9 @@ export const CONTENT = {
     "title": "⚡ 效率神技",
     "items": [
      {
-      "key": "⌃ + T / ⌃ + L（選取資料時）",
+      "key": "⌃ + T / ⌘ + T（選取資料時）",
       "desc": "轉換為表格",
-      "note": "⚠️ 注意：⌘+T 在公式中=切換參照；建立表格請用 ⌃+T 或 ⌃+L"
+      "note": "⌘+T 在編輯公式參照時才是切換參照；⌃+L 是定義名稱"
      },
      {
       "key": "⌘ + ⇧ + T",
@@ -159,7 +159,7 @@ export const CONTENT = {
       "note": "最常用的格式化入口"
      },
      {
-      "key": "⌘ + E",
+      "key": "⌃ + E",
       "desc": "快速填入（Flash Fill）",
       "note": "自動辨識模式填充，超好用"
      }
@@ -179,9 +179,9 @@ export const CONTENT = {
       "note": "跟 Windows Alt+N+V 一樣"
      },
      {
-      "key": "⌘ + [",
-      "desc": "追蹤公式的來源儲存格",
-      "note": "按 ⌘+] 追蹤相依儲存格"
+      "key": "⌃ + ⇧ + [",
+      "desc": "選取公式直接參照的儲存格",
+      "note": "用 ⌃ + ] 選取直接相依的公式格；這裡不是畫追蹤箭頭"
      },
      {
       "key": "⌃ + ⇧ + U",
@@ -221,7 +221,7 @@ export const CONTENT = {
      {
       "key": "Power Query",
       "desc": "Mac 版可用但資料來源較少",
-      "note": "不支援：Access、SQL Server 直連、部分 Web"
+      "note": "SQL Server：可重新整理既有查詢，新匯入請以你的 Mac 版選單為準；Access 等其他來源請先查該版支援清單"
      },
      {
       "key": "KeyTips 限制",
@@ -259,7 +259,7 @@ export const CONTENT = {
      {
       "key": "表格操作",
       "desc": "",
-      "note": "⌃+T 建立表格、⌘+⇧+L 開關篩選、排序（KeyTips 觸發）"
+      "note": "⌃+T 建立表格、⌃+⇧+L 開關篩選、排序（KeyTips 觸發）"
      },
      {
       "key": "格式化",
@@ -269,7 +269,7 @@ export const CONTENT = {
      {
       "key": "工作表管理",
       "desc": "",
-      "note": "⌃+Page Up/Down 切換工作表、⌥+⇧+→ 群組/取消群組"
+      "note": "⌃+Page Up/Down 切換工作表、⌘+⇧+K 群組、⌘+⇧+J 取消群組（用於資料列／欄的大綱，不是工作表頁籤）"
      },
      {
       "key": "檔案操作",
@@ -279,7 +279,7 @@ export const CONTENT = {
      {
       "key": "VBA 編輯",
       "desc": "",
-      "note": "Tools → Macro → VBE 開啟編輯器（無快捷鍵但可 KeyTips 觸發）"
+      "note": "⌥+F11 開啟 Visual Basic 編輯器，也可從工具 → 巨集開啟"
      }
     ]
    },
@@ -329,12 +329,12 @@ export const CONTENT = {
      {
       "key": "第 2 週",
       "desc": "",
-      "note": "⌃+T 表格 + ⌘+⇧+T 自動SUM + ⌘+1 格式化 + ⌘+⇧+L 篩選"
+      "note": "⌃+T 表格 + ⌘+⇧+T 自動SUM + ⌘+1 格式化 + ⌃+⇧+L 篩選"
      },
      {
       "key": "第 3 週",
       "desc": "",
-      "note": "⌃+; 日期 + ⌘+E Flash Fill + ⌃+` 顯示公式 + ⌘+D/R 填滿"
+      "note": "⌃+; 日期 + ⌃+E Flash Fill + ⌃+` 顯示公式 + ⌘+D/R 填滿"
      },
      {
       "key": "第 4 週",
@@ -362,7 +362,7 @@ export const CONTENT = {
      },
      {
       "key": "KeyTips (Ribbon 鍵盤導航)",
-      "desc": "⌥ 按住啟動（需在偏好設定開啟）",
+      "desc": "⌥ 按一下放開啟動（需先在偏好設定開啟），再依畫面提示按鍵",
       "note": "macOS 版未確認支援"
      },
      {
@@ -371,8 +371,8 @@ export const CONTENT = {
       "note": "完整支援，與 Excel 相同"
      },
      {
-      "key": "⌃+T / ⌃+L 建立表格",
-      "desc": "⌃+T 或 ⌃+L",
+      "key": "建立表格",
+      "desc": "⌃+T 或 ⌘+T（選取資料時）",
       "note": "WPS 快捷鍵可能依版本不同，建議以選單操作為主"
      },
      {
@@ -387,7 +387,7 @@ export const CONTENT = {
      },
      {
       "key": "Flash Fill 快速填入",
-      "desc": "⌘+E（365 版）",
+      "desc": "⌃+E 或「資料 → 快速填入」",
       "note": "不支援"
      },
      {
@@ -406,9 +406,9 @@ export const CONTENT = {
       "note": "⌘+1"
      },
      {
-      "key": "⌘+⇧+L 篩選",
-      "desc": "⌘+⇧+L",
-      "note": "⌘+⇧+L（大致相同）"
+      "key": "⌃+⇧+L 篩選",
+      "desc": "⌃+⇧+L 或 ⌘+⇧+F",
+      "note": "WPS 請用「資料」選單的篩選"
      },
      {
       "key": "VBA / 巨集",
@@ -525,7 +525,7 @@ export const CONTENT = {
    {
     "num": 1,
     "difficulty": "🟢 暖身",
-    "desc": "開一張任意工作表，連續做 3 次：⌘+S 存檔 → ⌘+Z 復原 → 再輸入一個值"
+    "desc": "在新建的練習檔先存檔，再連做 3 次：輸入測試值 → 按 Return → ⌘+Z 復原"
    },
    {
     "num": 2,
@@ -667,7 +667,7 @@ export const DEMOS = [
     "stage": 4,
     "label": "4. 用 ⌃ D 填滿向下",
     "tone": "c4",
-    "text": "公式寫好一格後，選取下方需要填滿的範圍，按 ⌃ D 就能把上方公式向下填滿。",
+    "text": "先在 D2 輸入 =B2*C2，再連同公式格選取 D2:D4，按 ⌃ D。D3、D4 會依序變成 =B3*C3、=B4*C4。",
     "result": "一整欄公式快速填滿，並保留相對參照邏輯。",
     "caption": "填滿前先檢查第一格公式是否正確，錯一格會一路錯到底。",
     "panels": [

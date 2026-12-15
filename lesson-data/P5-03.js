@@ -46,11 +46,15 @@ export const CONTENT = {
      "If userName = \"\" Then Exit Sub",
      "amountText = InputBox(\"請輸入金額\")",
      "If amountText = \"\" Then Exit Sub",
+     "If Not IsNumeric(amountText) Then",
+     "MsgBox \"金額必須是數字，未寫入\"",
+     "Exit Sub",
+     "End If",
      "nextRow = Cells(Rows.Count, 1).End(xlUp).Row + 1",
      "Cells(nextRow, 1).Value = userName",
      "Cells(nextRow, 2).Value = CDbl(amountText)",
      "Cells(nextRow, 3).Value = Now()",
-     "MsgBox \"已新增！\"",
+     "MsgBox \"已新增！\",
      "End Sub"
     ],
     "tip": "💡 這是 Mac 可走的安全做法：不用 UserForm，也能快速建立半自動輸入流程"
@@ -100,16 +104,16 @@ export const CONTENT = {
      "Dim i As Integer",
      "On Error Resume Next",
      "Application.DisplayAlerts = False",
-     "Sheets(\"目錄\").Delete",
+     "ThisWorkbook.Sheets(\"目錄\").Delete",
      "Application.DisplayAlerts = True",
      "On Error GoTo 0",
-     "Set idxWs = Sheets.Add(Before:=Sheets(1))",
+     "Set idxWs = ThisWorkbook.Sheets.Add(Before:=ThisWorkbook.Sheets(1))",
      "idxWs.Name = \"目錄\"",
      "idxWs.Range(\"A1\").Value = \"📋 工作表目錄\"",
      "idxWs.Range(\"A1\").Font.Size = 14",
      "idxWs.Range(\"A1\").Font.Bold = True",
      "i = 3",
-     "For Each ws In ThisWorkbook.Sheets",
+     "For Each ws In ThisWorkbook.Worksheets",
      "If ws.Name <> \"目錄\" Then",
      "idxWs.Hyperlinks.Add _",
      "Anchor:=idxWs.Cells(i, 1), _",
@@ -122,7 +126,7 @@ export const CONTENT = {
      "idxWs.Columns(\"A\").AutoFit",
      "End Sub"
     ],
-    "tip": "💡 自動目錄 + 超連結，方便在多工作表間導航"
+    "tip": "💡 每次執行會先刪掉舊的「目錄」工作表再重建，別在那一頁放自己的資料"
    },
    {
     "title": "實戰 6：批次條件標色（取代手動格式化）",
@@ -149,16 +153,19 @@ export const CONTENT = {
     "time": "⏱ 2 分鐘",
     "code": [
      "Sub OptimizedMacro()",
-     "' ── 關閉更新提升效能 ──",
+     "Dim savedCalc As XlCalculation",
+     "savedCalc = Application.Calculation",
+     "On Error GoTo CleanUp",
      "Application.ScreenUpdating = False",
      "Application.Calculation = xlCalculationManual",
      "Application.EnableEvents = False",
      "' ... 你的主要程式碼 ...",
-     "' ── 恢復設定 ──",
+     "CleanUp:",
      "Application.ScreenUpdating = True",
-     "Application.Calculation = xlCalculationAutomatic",
+     "Application.Calculation = savedCalc",
      "Application.EnableEvents = True",
-     "End Sub"
+     "If Err.Number <> 0 Then MsgBox \"發生錯誤: \" & Err.Description",
+     "End Sub
     ],
     "tip": "💡 大量操作時關閉畫面更新和自動計算，速度差 10 倍以上"
    },
@@ -172,15 +179,14 @@ export const CONTENT = {
      "' === 主要邏輯 ===",
      "' ... 你的程式碼 ...",
      "CleanUp:",
+     "On Error GoTo 0",
      "Application.ScreenUpdating = True",
-     "Application.Calculation = xlCalculationAutomatic",
      "Exit Sub",
      "ErrHandler:",
      "MsgBox \"錯誤 \" & Err.Number & \": \" & Err.Description, _",
      "vbCritical, \"發生錯誤\"",
      "Resume CleanUp",
-     "End Sub",
-     "🎯 動手練習（做完打 ✓，難度漸進！）"
+     "End Sub"
     ],
     "tip": "💡 專業模板：錯誤處理 + 效能優化 + 清理，養成好習慣"
    }

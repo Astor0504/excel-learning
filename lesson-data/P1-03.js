@@ -64,7 +64,7 @@ export const CONTENT = {
      [
       "把兜底結果補上",
       "IFS 最後常放 TRUE；SWITCH 最後常放其他",
-      "沒有兜底，資料一變就容易出錯或顯示空白"
+      "IFS 沒有條件成立、SWITCH 找不到匹配值，若也沒有預設結果，兩者都會回傳 #N/A"
      ],
      [
       "讓每列自己判斷",
@@ -365,8 +365,8 @@ export const DEMOS = [
   "id": "ifs-grade-flow",
   "kind": "formula",
   "badge": "公式拆解",
-  "title": "IFS：多個門檻要由高到低檢查",
-  "subtitle": "IFS 會從左到右找第一個 TRUE。一旦命中，就回傳結果，不會再看後面的條件。",
+  "title": "IFS：用 >= 分級時先列高門檻",
+  "subtitle": "IFS 會從左到右找第一個 TRUE。後面即使還有成立的條件，也不會取代第一個成立的結果。",
   "outcome": "結果：85 >= 90 是 FALSE，85 >= 80 是 TRUE，所以回傳 B",
   "formulaParts": [
    {
@@ -438,7 +438,7 @@ export const DEMOS = [
       }
      },
      {
-      "text": "跳過",
+      "text": "TRUE（不採用）",
       "marks": {
        "3": "result"
       }
@@ -465,10 +465,10 @@ export const DEMOS = [
     "label": "2. 第二個條件命中",
     "tone": "c2",
     "text": "85 大於等於 80，這一組條件成立，所以 IFS 立即回傳 B。",
-    "caption": "IFS 的重點是一命中就結束，不會把後面所有條件都跑完。"
+    "caption": "85 也符合 >=70，但先符合的 >=80 已決定回傳 B。"
    },
    {
-    "label": "3. 後面的條件不再執行",
+    "label": "3. 後面的條件不再改變等第",
     "tone": "c3",
     "text": "雖然 85 也大於等於 70，但前面已經命中 B，這一段不會再影響結果。",
     "caption": "這就是為什麼條件順序會直接改變答案。"

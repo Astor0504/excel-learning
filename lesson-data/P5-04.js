@@ -115,7 +115,7 @@ export const CONTENT = {
     "numLabel": "🟡4",
     "desc": "條件統計題：用 SUMIFS 算業務部年終總額",
     "time": "3m",
-    "hint": "先完成獎金欄，再 =SUMIFS(獎金欄,部門欄,\"業務\")",
+    "hint": "將第 3 題的獎金公式填在 I6:I13，且 C6:C13 是同列的部門欄，再用 =SUMIFS(I6:I13,C6:C13,\"業務\")；驗收結果為 560000。",
     "answer": "=SUMIFS(I6:I13,C6:C13,\"業務\")",
     "explain": "只問某部門合計，不需要先做樞紐；若要多部門交叉分析才改用樞紐"
    },
@@ -257,7 +257,7 @@ export const DEMOS = [
      {
       "title": "端到端路徑",
       "lines": [
-       "CSV 資料夾 → Power Query",
+       "Power Query 匯入 CSV：Mac 先各檔匯入並附加，或刷新可用的既有資料夾查詢",
        "乾淨資料表 → 樞紐 / 公式",
        "月報頁 → VBA 輸出 PDF",
        "紀錄表 → 留下執行結果"

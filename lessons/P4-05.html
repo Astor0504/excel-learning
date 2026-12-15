@@ -40,7 +40,7 @@
     <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">Power Pivot + DAX：把 Excel 變成迷你 BI 工具</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
-    <p style="font-size:18px;color:var(--muted);line-height:1.7">資料超過樞紐處理上限、需要跨多張表關聯分析、或要建立可重複使用的量值計算——這時就進入資料模型的思維範疇。對 macOS 使用者來說，這課的價值是建立觀念與判斷力，而不是操作 Power Pivot 的路線指引。</p>
+    <p style="font-size:18px;color:var(--muted);line-height:1.7">資料量已讓目前的樞紐更新或維護變慢、需要跨多張表關聯分析、或要建立可重複使用的量值計算——這時就進入資料模型的思維範疇。對 macOS 使用者來說，這課的價值是建立觀念與判斷力，而不是操作 Power Pivot 的路線指引。</p>
 
 <h2>為什麼要學這個概念</h2>
 <p>傳統樞紐只能用「一張表」。當你開始遇到以下情境，就代表已經走到資料模型的邊界：</p>
@@ -55,17 +55,18 @@
 <h2>核心概念：資料模型與 DAX</h2>
 <p>資料模型（Data Model）允許你把多張表匯入，設定表與表之間的關聯（類似資料庫的 JOIN），再建立跨表樞紐分析。DAX（Data Analysis Expressions）是在模型上寫量值的公式語言：</p>
 <pre><code class="lang-dax"># 量值（Measures）= 定義好的計算邏輯，可被多個樞紐共用
-總業績 := SUM(訂單[金額])
+總業績 := SUM('訂單'[金額])
 
 電子部業績 :=
     CALCULATE(
-        SUM(訂單[金額]),
-        部門[部門名] = "電子"
+        SUM('訂單'[金額]),
+        '部門'[部門名] = "電子"
     )
 
 # 同期比較（Time Intelligence）
 去年同期 :=
-    CALCULATE([總業績], SAMEPERIODLASTYEAR('日期'[日期]))</code></pre>
+    CALCULATE([總業績], SAMEPERIODLASTYEAR('日期'[日期]))
+# 前提：以連續且每日唯一的日期表建立日期關聯；用該日期表的月份篩選樞紐</code></pre>
 
 <h2>Power Query vs Data Model：分工定位</h2>
 <table><thead><tr><th>工具</th><th>負責什麼</th><th>何時用</th></tr></thead><tbody>
@@ -78,7 +79,7 @@
 <ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.9">
   <li>什麼情況該請 Windows 同事協作或開 VM</li>
   <li>什麼情況可以先用 Power Query + 樞紐的組合撐住</li>
-  <li>什麼情況應該直接跨到 Power BI（完全支援 Mac 瀏覽器使用）</li>
+  <li>什麼情況應該直接跨到 Power BI（Mac 瀏覽器可用 Power BI 服務查看報表，部分模型也可依權限在網頁編輯；Power BI Desktop 仍要 Windows）</li>
 </ul>
 </div>
 <div class="callout"><strong>WPS 使用者注意</strong>WPS（含免費版）同樣沒有 Power Pivot 與資料模型／DAX，只提供一般樞紐分析表。所以對 WPS 使用者來說，這課一樣是「觀念課」——真要落地跨表關聯與量值，路線和 Mac 相同：借用 Windows 版 Excel，或直接走 Power BI。</div>

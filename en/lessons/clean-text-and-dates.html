@@ -39,7 +39,7 @@
 <div class="table-scroll"><table><thead><tr><th>Step</th><th>What it fixes</th><th>Functions</th></tr></thead><tbody><tr><td>1. Clean</td><td>Extra spaces and invisible characters</td><td>TRIM, CLEAN, SUBSTITUTE</td></tr><tr><td>2. Split</td><td>Several pieces of information in one cell</td><td>LEFT, MID, RIGHT, FIND</td></tr><tr><td>3. Convert</td><td>Dates stored as text</td><td>DATE, DATEVALUE</td></tr><tr><td>4. Display</td><td>How a value looks in the report</td><td>TEXT, or a number format</td></tr></tbody></table></div>
 <h2 id="syntax">Formulas to keep nearby</h2>
 <pre tabindex="0"><code># Clean: turn non-breaking spaces into normal ones, then tidy up
-=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),&quot; &quot;)))
+=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160),&quot; &quot;)))
 
 # Split an email address
 =LEFT(A2,FIND(&quot;@&quot;,A2)-1)
@@ -66,7 +66,7 @@
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Exported orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Order ID</strong></td><td><strong>Email</strong></td><td><strong>Amount</strong></td><td><strong>Start</strong></td><td><strong>End</strong></td></tr><tr><th scope="row">2</th><td>  Emma   Reed </td><td>A2026031101</td><td>emma@example.com</td><td>1234.5</td><td>2026-01-15</td><td>2026-03-31</td></tr><tr><th scope="row">3</th><td>Liam Stone</td><td>A2026040207</td><td>liam.stone@example.org</td><td>980</td><td>2025-11-03</td><td>2026-02-14</td></tr><tr><th scope="row">4</th><td> Maya  Ortiz</td><td>A2026052213</td><td>maya@example.net</td><td>15250</td><td>2026-02-09</td><td>2026-05-30</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
-<section class="xc-task" data-answers="[&quot;=TRIM(A2)&quot;,&quot;=TRIM(CLEAN(A2))&quot;,&quot;=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),\&quot; \&quot;)))&quot;]">
+<section class="xc-task" data-answers="[&quot;=TRIM(A2)&quot;,&quot;=TRIM(CLEAN(A2))&quot;,&quot;=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160),\&quot; \&quot;)))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
 <p class="xc-task-desc" id="q1">Remove the extra spaces from the name in A2.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>

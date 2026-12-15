@@ -37,21 +37,23 @@
     <h1>資料驗證</h1>
     <div class="progress"><span></span></div>
     <div class="progress-label">本課進度 0 / 4</div>
-    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">資料驗證：讓使用者只能輸入合法的值</p></div>
+    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">資料驗證：減少直接輸入錯誤，貼上或填滿後仍需複查</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
     <p style="font-size:18px;color:var(--muted);line-height:1.7">資料驗證的價值，是把錯誤擋在輸入當下。與其月底再清「2024/13/45」「電子部電子部電子部」這種髒資料，不如一開始就讓使用者只能填合法值。</p>
 <h2>先決定要防什麼錯</h2><table><caption class="lesson-caption">資料驗證類型速查</caption><thead><tr><th>要防的錯</th><th>驗證類型</th><th>例子</th></tr></thead><tbody><tr><td>選項打錯或同義字混用</td><td>清單</td><td>部門只能選電子/業務/行政</td></tr><tr><td>數字超出合理範圍</td><td>整數 / 小數</td><td>折扣介於 0% 到 30%</td></tr><tr><td>日期不在期間內</td><td>日期</td><td>只能填本季日期</td></tr><tr><td>格式或跨欄條件</td><td>自訂公式</td><td>結束日必須晚於開始日</td></tr></tbody></table>
-<h2>最常用：下拉選單</h2><p>資料 → 資料驗證 → 允許「清單」→ 來源輸入 <code>電子,業務,行政</code>（用半形逗號），或選一個維護清單的範圍。正式表單建議用範圍來源，因為之後新增選項時不必逐格修改規則。</p>
-<h2>日期、數字與錯誤提醒</h2><p>數字與日期驗證要同時設定「輸入訊息」和「錯誤提醒」。輸入訊息告訴使用者該填什麼，錯誤提醒則說明為什麼被擋下。這兩個訊息寫清楚，表單才不會變成只會跳錯的黑盒子。</p>
+<h2>最常用：下拉選單</h2><p>資料 → 資料驗證 → 允許「清單」→ 來源輸入 <code>電子,業務,行政</code>（用半形逗號），或選一個維護清單的範圍。選項常變時，先把來源清單轉成 Excel 表格，再以該欄資料作為來源。若只選固定範圍，新增到範圍外要另調來源。</p>
+<h2>日期、數字與錯誤提醒</h2><p>可另外開啟「輸入訊息」提示格式；若要攔下手動輸入的無效值，請開啟「錯誤提醒」並選「停止」。輸入訊息告訴使用者該填什麼，錯誤提醒則說明為什麼被擋下。這兩個訊息寫清楚，表單才不會變成只會跳錯的黑盒子。</p>
 <h2>自訂公式：跨欄防呆</h2><pre><code class="lang-excel"># 結束日必須晚於開始日
-=B2&gt;=A2
+# 在 B2 套用驗證：結束日必須晚於開始日
+=AND(ISNUMBER(A2),ISNUMBER(B2),B2&gt;A2)
 
 # 員工編號不可重複
 =COUNTIF($A:$A, A2)=1
 
 # 金額必須大於 0，且狀態不可空白
-=AND($C2&gt;0, $D2&lt;&gt;&quot;&quot;)</code></pre>
+# 在 C2 套用驗證：金額須為大於 0 的數字，且 D2 不可只有空格
+=AND(ISNUMBER($C2),$C2&gt;0,LEN(TRIM($D2))&gt;0)</code></pre>
 <h2>串聯下拉（進階）</h2><pre><code class="lang-excel"># 第一個下拉選「部門」
 # 第二個下拉根據第一個顯示對應「員工」
 =INDIRECT(A2)

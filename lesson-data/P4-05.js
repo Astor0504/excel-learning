@@ -38,7 +38,7 @@ export const CONTENT = {
      ],
      [
       "Relationship",
-      "用共同欄位把表連起來，例如 訂單[客戶ID] → 客戶[客戶ID]"
+      "用同型別鍵值連表，例如訂單可有多筆同一客戶，但客戶表的客戶 ID 必須各只出現一次。"
      ],
      [
       "Measure",
@@ -55,7 +55,7 @@ export const CONTENT = {
     "items": [
      [
       "原始表",
-      "訂單表有金額與商品ID，客戶表有客戶等級，商品表有類別與成本"
+      "訂單明細含客戶 ID、商品 ID、銷售金額與數量；客戶表每個 ID 一筆，存等級；商品表每個 ID 一筆，存類別與同口徑的單位成本。"
      ],
      [
       "想回答的問題",
@@ -118,7 +118,7 @@ export const CONTENT = {
    {
     "num": 6,
     "difficulty": "🔴 挑戰",
-    "desc": "找一個跨部門或跨月份分析需求，寫下：若在 Mac 上完成，你會選 Power Query + 樞紐、請 Windows 同事協作，還是直接用 Power BI，並說明理由"
+    "desc": "找一個跨部門或跨月份分析需求，寫下：若在 Mac 上完成，你會選 Power Query + 樞紐、請 Windows 同事協作，還是用瀏覽器的 Power BI 服務。寫清楚是看報表還是建模；要用 Desktop 時另外安排 Windows，網頁能否編輯則先查授權與權限。"
    }
   ]
  },

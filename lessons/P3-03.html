@@ -40,7 +40,7 @@
     <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">圖表設計：選對類型比畫得漂亮重要</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
-    <p style="font-size:18px;color:var(--muted);line-height:1.7">Excel 提供 17 種圖表，但 80% 的場合只需要 4 種。選錯類型再美也是錯。</p>
+    <p style="font-size:18px;color:var(--muted);line-height:1.7">選圖先看問題。本課用比較、趨勢、占比、關係和不同單位的指標這五種情境練習。選錯類型再美也是錯。</p>
 
 <h2>先搞清楚：這份資料適合什麼圖？</h2>
 <p>不知道選哪種圖？照著下面這個決策樹走一遍就對了：</p>
@@ -48,7 +48,7 @@
 <img class="diagram-dark" src="img/chart-selection.dark.svg" alt="圖表選型決策樹" style="max-width:100%;margin:12px 0;border-radius:12px" loading="lazy" decoding="async">
 
 
-<h2>4 種圖表配對什麼資料</h2><table><caption class="lesson-caption">圖表類型選擇指南</caption><thead><tr><th>想回答的問題</th><th>圖表</th><th>適合資料</th></tr></thead><tbody><tr><td>誰比較大？</td><td>柱狀 / 長條</td><td>部門業績、產品銷量</td></tr><tr><td>趨勢怎麼走？</td><td>折線</td><td>每月收入、每日流量</td></tr><tr><td>占比是多少？</td><td>圓餅 / 環圈</td><td>類別少於 5 個的市場份額</td></tr><tr><td>兩件事有沒有關係？</td><td>散佈</td><td>廣告費 vs 銷售、工時 vs 產量</td></tr><tr><td>單位不同但要一起看？</td><td>組合圖</td><td>營收金額 + 成長率</td></tr></tbody></table>
+<h2>5 種資料問題如何選圖</h2><table><caption class="lesson-caption">圖表類型選擇指南</caption><thead><tr><th>想回答的問題</th><th>圖表</th><th>適合資料</th></tr></thead><tbody><tr><td>誰比較大？</td><td>柱狀 / 長條</td><td>部門業績、產品銷量</td></tr><tr><td>趨勢怎麼走？</td><td>折線</td><td>每月收入、每日流量</td></tr><tr><td>占比是多少？</td><td>圓餅 / 環圈</td><td>能加總成整體的少數正值類別，例如 3 家廠商的市占率加上其他</td></tr><tr><td>兩件事有沒有關係？</td><td>散佈</td><td>廣告費 vs 銷售、工時 vs 產量</td></tr><tr><td>單位不同但要一起看？</td><td>組合圖</td><td>營收金額 + 成長率</td></tr></tbody></table>
 <h2>從自動圖改成專業圖</h2><p>Excel 預設圖通常只是「有圖」，還不是「有訊息」。先把標題改成結論，例如「電子部連續三月成長放緩」，再移除不必要的圖例、粗網格線、外框和 3D 效果，最後只用一個重點色標出你要觀眾看的資料點。</p>
 <h2>標題、標籤、重點色</h2><p>標題負責講結論，資料標籤只放在最後值、最高值、最低值或被討論的點，不要每個點都貼滿。顏色最多分三層：重點色、一般資料色、背景輔助色。當整張圖都很亮，等於沒有重點。</p>
 <h2>走勢圖（Sparklines）</h2><p>插入 → 走勢圖 → 在單一儲存格內塞迷你折線圖。最適合做 KPI 表格旁邊的趨勢列：左邊看本月數字，右邊一眼看近 6 個月方向。</p>

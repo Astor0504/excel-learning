@@ -172,7 +172,7 @@ export const CONTENT = {
    },
    {
     "numLabel": "🔴8",
-    "desc": "用 LET + SWITCH 將總額分成高 / 中 / 低",
+    "desc": "用 LET + SWITCH 將 2025 總額分類：600000 以上為高，500000 以上但未達 600000 為中，其餘為低",
     "time": "3m",
     "hint": "=LET(total,SUM(B7:E7),SWITCH(TRUE,total>=600000,\"高\",total>=500000,\"中\",\"低\"))",
     "answer": "=LET(total,SUM(B7:E7),SWITCH(TRUE,total>=600000,\"高\",total>=500000,\"中\",\"低\"))",
@@ -282,7 +282,7 @@ export const CONTENT = {
    {
     "num": 4,
     "difficulty": "🔵",
-    "desc": "用 AGGREGATE 忽略錯誤求月薪平均",
+    "desc": "用 AGGREGATE(1,6,C6:C11) 算月薪平均；再在副本將 C6 改成 =NA()，比較 AVERAGE 與 AGGREGATE",
     "hint": "=AGGREGATE(1,6,C6:C11)",
     "answer": "=AGGREGATE(1,6,C6:C11)"
    },
@@ -310,7 +310,7 @@ export const CONTENT = {
    {
     "num": 8,
     "difficulty": "🔴",
-    "desc": "用 LET + SWITCH 將全年業績分成高 / 中 / 低",
+    "desc": "用 LET + SWITCH 將王小明全年業績分類：500000 以上為高，300000 以上但未達 500000 為中，其餘為低",
     "hint": "SWITCH(TRUE, 條件1, 結果1, 條件2, 結果2, 預設)",
     "answer": "=LET(total,SUM(D6:G6),SWITCH(TRUE,total>=500000,\"高\",total>=300000,\"中\",\"低\"))"
    }
@@ -606,7 +606,7 @@ export const DEMOS = [
     "caption": "不要把沒測過的 LAMBDA 直接丟進名稱管理員。"
    },
    {
-    "label": "4. 測通後再放進名稱管理員",
+    "label": "4. 測通後到「公式 → 定義名稱」（Mac）",
     "tone": "c4",
     "text": "命名成含稅價後，就能像內建函數一樣使用：=含稅價(120000,5%)。",
     "caption": "LAMBDA 的價值是讓常用邏輯可重用，而不是把公式藏起來。"

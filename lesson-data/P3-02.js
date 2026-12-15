@@ -9,7 +9,7 @@ export const CONTENT = {
     "items": [
      [
       "清空白",
-      "SUBSTITUTE(A2,CHAR(160),\" \") → CLEAN → TRIM",
+      "SUBSTITUTE(A2,UNICHAR(160),\" \") → CLEAN → TRIM",
       "先處理非斷行空白和不可見字元"
      ],
      [
@@ -29,7 +29,7 @@ export const CONTENT = {
     "items": [
      [
       "穩定清空白",
-      "=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160),\" \")))",
+      "=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160),\" \")))",
       "處理外部系統貼上資料"
      ],
      [
@@ -86,7 +86,7 @@ export const CONTENT = {
   ],
   "dataRows": [
    [
-    "王小明",
+    "  王小明  ",
     "姓名（有空格）",
     "",
     "",
@@ -163,9 +163,9 @@ export const CONTENT = {
     "numLabel": "🟢1",
     "desc": "用清理三連去除姓名的多餘空白與不可見字元",
     "time": "1m",
-    "hint": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\" \")))",
-    "answer": "=TRIM(CLEAN(SUBSTITUTE(A6,CHAR(160),\" \")))",
-    "explain": "先處理 CHAR(160)，再清不可見字元，最後 TRIM"
+    "hint": "=TRIM(CLEAN(SUBSTITUTE(A6,UNICHAR(160),\" \")))",
+    "answer": "=TRIM(CLEAN(SUBSTITUTE(A6,UNICHAR(160),\" \")))",
+    "explain": "先處理 UNICHAR(160)，再清不可見字元，最後 TRIM"
    },
    {
     "numLabel": "🟢2",
@@ -221,7 +221,7 @@ export const CONTENT = {
     "time": "1m",
     "hint": "=DATEDIF(A11,A12,\"M\")",
     "answer": "=DATEDIF(A11,A12,\"M\")",
-    "explain": "改成 M 就是月份差"
+    "explain": "M 只算完整月數。從 2025/6/1 到 2026/3/31 是 9 個完整月，另有 30 天。"
    },
    {
     "numLabel": "🔴9",
@@ -348,7 +348,7 @@ export const CONTENT = {
    {
     "num": 6,
     "difficulty": "🟡",
-    "desc": "將王小明姓名全轉大寫（英文測試用 Email）",
+    "desc": "將王小明的 Email 整段轉為大寫",
     "hint": "UPPER(文字)",
     "answer": "=UPPER(D6)"
    },
@@ -375,7 +375,7 @@ export const DEMOS = [
   "kind": "formula",
   "badge": "清理順序",
   "title": "TRIM + CLEAN + SUBSTITUTE：先處理看不見的髒資料",
-  "subtitle": "外部系統匯出的空白不一定是一般空白。先換掉 CHAR(160)，再清不可見字元，最後 TRIM。",
+  "subtitle": "外部系統匯出的空白不一定是一般空白。先換掉 UNICHAR(160)，再清不可見字元，最後 TRIM。",
   "outcome": "結果：看起來正常但混亂的姓名，變成可比對、可查找的乾淨文字",
   "formulaParts": [
    {
@@ -395,7 +395,7 @@ export const DEMOS = [
     "tone": "c1"
    },
    {
-    "text": ", CHAR(160), \" \")",
+    "text": ", UNICHAR(160), \" \")",
     "step": 1,
     "tone": "c1"
    },
@@ -408,9 +408,6 @@ export const DEMOS = [
     "text": ")",
     "step": 3,
     "tone": "c3"
-   },
-   {
-    "text": ")"
    }
   ],
   "board": {
@@ -423,7 +420,7 @@ export const DEMOS = [
    "rows": [
     [
      {
-      "text": "王小明",
+      "text": "  王小明  ",
       "marks": {
        "1": "focus"
       }
@@ -443,7 +440,7 @@ export const DEMOS = [
     ],
     [
      {
-      "text": "林 美華",
+      "text": "林   美華",
       "marks": {
        "1": "focus"
       }
@@ -463,13 +460,13 @@ export const DEMOS = [
     ],
     [
      {
-      "text": "張志偉",
+      "text": "\u00A0張志偉",
       "marks": {
        "1": "focus"
       }
      },
      {
-      "text": "CHAR(160)",
+      "text": "UNICHAR(160)",
       "marks": {
        "1": "match"
       }
@@ -483,7 +480,7 @@ export const DEMOS = [
     ],
     [
      {
-      "text": "陳雅琪",
+      "text": "陳雅琪\t",
       "marks": {
        "2": "focus"
       }
@@ -505,9 +502,9 @@ export const DEMOS = [
   },
   "steps": [
    {
-    "label": "1. 先處理非斷行空白 CHAR(160)",
+    "label": "1. 先處理非斷行空白 UNICHAR(160)",
     "tone": "c1",
-    "text": "網頁或系統貼上來的空白常常不是一般空白，而是 CHAR(160)。TRIM 不一定能處理它，所以先用 SUBSTITUTE 換掉。",
+    "text": "網頁資料可能帶有 U+00A0 非斷行空白。跨平台請用 UNICHAR(160) 指定這個字元，再以 SUBSTITUTE 換成一般空白，最後 TRIM。",
     "caption": "如果 VLOOKUP 明明看起來一樣卻查不到，常常就是這種隱藏字元。"
    },
    {

@@ -39,7 +39,7 @@
     <article class="md-body">
     <p style="font-size:18px;color:var(--muted);line-height:1.7">這是一堂番外課，寫給平常用 WPS 的你。前面三課的 VBA 觀念——流程拆解、錯誤處理、陣列加速——一個都不會浪費，這課只是幫它們換一個語法的殼。</p>
 <h2>為什麼 WPS 用戶需要這一課</h2>
-<p>WPS 免費版不含 VBA 模組，P5-01～03 的巨集在 WPS 裡按了沒反應是正常的。WPS 官方的自動化路線是內建的 <strong>JS 宏（JSA）</strong>：用 JavaScript 語法，操作跟 VBA 同一套物件模型（Application、Worksheets、Range）。macOS 國際版免費 WPS（v12.1 實測）就內建，不用另外裝任何元件。</p>
+<p>WPS 免費版不含 VBA 模組，P5-01～03 的巨集在 WPS 裡按了沒反應是正常的。WPS 官方的自動化路線是內建的 <strong>JS 宏（JSA）</strong>：用 JavaScript 語法，常用物件名稱與 VBA 相似（例如 Application、Worksheets、Range）；在所用 WPS 版本逐項確認方法與行為。macOS 國際版免費 WPS（v12.1 實測）就內建，不用另外裝任何元件。</p>
 <h2>打開 JS 宏編輯器</h2>
 <p>在 WPS 表格裡找「<strong>開發工具</strong>」分頁 →「<strong>JS 宏</strong>」（不同版本入口名稱略有差異，可能在「工具」選單底下；找不到就用選單搜尋輸入「宏」）。打開後新增一個模組，就可以寫第一個宏了。</p>
 <h2>第一個 JS 宏</h2>
@@ -56,23 +56,26 @@
     let sh = Worksheets.Item("名單");
     let lastRow = sh.Cells.Item(sh.Rows.Count, "A").End(xlUp).Row;
     for (let r = 2; r &lt;= lastRow; r++) {
-        if (!sh.Cells.Item(r, 2).Value2) {        // B 欄空白視為未填
+        const mark = sh.Cells.Item(r, 2).Value2;
+        if (mark === null || mark === undefined || mark === "") {  // 0 與 false 不是空白
             sh.Cells.Item(r, 3).Value2 = "缺交";
+        } else if (sh.Cells.Item(r, 3).Value2 === "缺交") {
+            sh.Cells.Item(r, 3).Value2 = "";
         }
     }
 }</code></pre>
+<p>本例把 C 欄留作巨集標記專用欄，不在該欄輸入人工備註。若名單縮短，另外確認已移出名單的舊標記。</p>
 <h2>範例：錯誤處理與設定復原</h2>
 <p>P5-02 的「出錯也要把設定復原」原則，在 JS 宏用 <code>try / catch / finally</code> 實現——<code>finally</code> 不管成功失敗都會執行，正是放復原程式碼的位置：</p>
 <pre><code class="lang-js">function 安全執行() {
-    Application.ScreenUpdating = false;
-    Application.DisplayAlerts = false;
+    const oldScreen = Application.ScreenUpdating;
     try {
+        Application.ScreenUpdating = false;
         Worksheets.Item("月報").Range("A1").Value2 = "更新於 " + new Date().toLocaleString();
     } catch (err) {
         alert("流程失敗：" + err.message);
     } finally {
-        Application.ScreenUpdating = true;
-        Application.DisplayAlerts = true;
+        Application.ScreenUpdating = oldScreen;
     }
 }</code></pre>
 <h2>範例：陣列一次讀寫</h2>
@@ -80,6 +83,7 @@
 <pre><code class="lang-js">function 陣列加速() {
     let sh = Worksheets.Item("資料");
     let lastRow = sh.Cells.Item(sh.Rows.Count, "A").End(xlUp).Row;
+    if (lastRow &lt; 2) return;  // 沒有資料列，勿把標題當資料
     let data = sh.Range("A2:B" + lastRow).Value2;      // 一次讀進二維陣列
     let result = [];
     for (let i = 0; i &lt; data.length; i++) {
@@ -90,8 +94,9 @@
 <h2>實戰：跨工作表彙總</h2>
 <p>把整本活頁簿裡名稱符合規則的工作表掃一遍、彙總到同一張表——月報、分店報表最常見的需求，也是前面所有招式的合體：</p>
 <pre><code class="lang-js">function 彙總各分店() {
-    Application.ScreenUpdating = false;
+    const oldScreen = Application.ScreenUpdating;
     try {
+        Application.ScreenUpdating = false;
         let target = Worksheets.Item("彙總");
         let result = [];
         for (let s = 1; s &lt;= Worksheets.Count; s++) {
@@ -102,10 +107,14 @@
             if (lastRow &lt; 2) continue;
             let data = sh.Range("A2:B" + lastRow).Value2;
             for (let i = 0; i &lt; data.length; i++) {
-                if (data[i][0]) result.push([name, data[i][0], data[i][1]]);
+                const key = data[i][0];
+                if (key !== null && key !== undefined && key !== "") result.push([name, key, data[i][1]]);
             }
         }
         if (result.length &gt; 0) {
+            // target 僅在本表 A:C 存放本巨集輸出；先核對上一批末列，再清除舊輸出。
+            const priorEnd = target.Cells.Item(target.Rows.Count, "A").End(xlUp).Row;
+            if (priorEnd &gt;= 2) target.Range("A2:C" + priorEnd).ClearContents();
             target.Range("A2").Resize(result.length, 3).Value2 = result;
         } else {
             alert("找不到任何「分店-」開頭的工作表資料");
@@ -113,10 +122,10 @@
     } catch (err) {
         alert("彙總失敗：" + err.message);
     } finally {
-        Application.ScreenUpdating = true;
+        Application.ScreenUpdating = oldScreen;
     }
 }</code></pre>
-<div class="callout"><strong>⚠️ 交付天坑：JS 宏檔案 Excel 打不開</strong>JS 宏存在活頁簿的 WPS 專屬區塊（JDEData.bin），Microsoft Excel 完全看不到：檔案照開、資料都在，但宏消失、按鈕沒反應——這不是壞檔，是格式邊界。交付前先問對方用什麼開檔：對方用 WPS → JS 宏沒問題；對方用 Excel → 請改交 VBA 版（P5-01～03）。同一份檔案想兩邊都能自動化，目前沒有好解法，選定主工具再開工。</div>
+<div class="callout"><strong>⚠️ 交付限制：Excel 開檔後不會執行 WPS JS 巨集</strong>JS 宏存在活頁簿的 WPS 專屬區塊（JDEData.bin），Microsoft Excel 完全看不到：檔案照開、資料都在，但宏消失、按鈕沒反應——這不是壞檔，是格式邊界。交付前先問對方用什麼開檔：對方用 WPS → JS 宏沒問題；對方用 Excel → 請改交 VBA 版（P5-01～03）。同一份檔案想兩邊都能自動化，目前沒有好解法，選定主工具再開工。</div>
 <div class="callout"><strong>macOS 提醒</strong>本課內容在 macOS 國際版免費 WPS（v12.1）實測可用。反過來說，Excel 使用者這課用不到——JS 宏是 WPS 專屬功能，用 Excel 請照 P5-01～03 的 VBA 主線走。</div>
     </article>
     <div class="checklist"><h3>✅ 本課任務</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">打開 JS 宏編輯器，跑通「第一個宏」</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">用對照表把 P5-01 的一個小巨集改寫成 JS 宏</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">跑通 try / catch / finally 設定復原樣板</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">跑通跨工作表彙總，並能說出 Excel 開檔時宏為什麼消失</span></label></div>

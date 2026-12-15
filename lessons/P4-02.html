@@ -40,7 +40,7 @@
     <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">進階函式不是炫技，而是把長公式變得可讀、可測、可重用</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
-    <p style="font-size:18px;color:var(--muted);line-height:1.7">這一課不是把冷門函數塞滿腦袋，而是學會判斷：公式太長時怎麼拆？同一段邏輯重複出現時怎麼封裝？交付給別人時哪些函數會有風險？</p><h2>先把工具分成 4 類</h2><table><caption class="lesson-caption">進階函式的使用場景</caption><thead><tr><th>需求</th><th>優先工具</th><th>一句提醒</th></tr></thead><tbody><tr><td>公式太長、重複計算太多</td><td>LET</td><td>替中間結果命名，讓公式像分段說明</td></tr><tr><td>同一段商業邏輯會重複用</td><td>LAMBDA</td><td>先測公式，再放進名稱管理員變成自訂函式</td></tr><tr><td>統計時要忽略錯誤或隱藏列</td><td>AGGREGATE</td><td>比 SUM / AVERAGE 多了錯誤處理選項</td></tr><tr><td>依代碼回傳不同結果</td><td>SWITCH</td><td>比多層 IF 更像對照表，維護成本較低</td></tr><tr><td>用文字組參照或動態範圍</td><td>INDIRECT / OFFSET</td><td>可用，但屬於 volatile 函數，檔案大時要節制</td></tr></tbody></table>
+    <p style="font-size:18px;color:var(--muted);line-height:1.7">這一課不是把冷門函數塞滿腦袋，而是學會判斷：公式太長時怎麼拆？同一段邏輯重複出現時怎麼封裝？交付給別人時哪些函數會有風險？</p><h2>先把工具分成 5 類</h2><table><caption class="lesson-caption">進階函式的使用場景</caption><thead><tr><th>需求</th><th>優先工具</th><th>一句提醒</th></tr></thead><tbody><tr><td>公式太長、重複計算太多</td><td>LET</td><td>替中間結果命名，讓公式像分段說明</td></tr><tr><td>同一段商業邏輯會重複用</td><td>LAMBDA</td><td>先在儲存格測試；Excel for Mac 可用「公式 → 定義名稱」命名，再像內建函式一樣呼叫</td></tr><tr><td>統計時要忽略錯誤或隱藏列</td><td>AGGREGATE</td><td>比 SUM / AVERAGE 多了錯誤處理選項</td></tr><tr><td>依代碼回傳不同結果</td><td>SWITCH</td><td>比多層 IF 更像對照表，維護成本較低</td></tr><tr><td>用文字組參照或動態範圍</td><td>INDIRECT / OFFSET</td><td>可用，但屬於 volatile 函數，檔案大時要節制</td></tr></tbody></table>
 <h2>語法起手式</h2><pre><code class="lang-excel"># LET：替中間結果命名，最後一段是回傳值
 =LET(total, SUM(B2:E2), bonus, IF(total&gt;=500000, total*5%, 0), total+bonus)
 
@@ -55,7 +55,7 @@
 
 # INDIRECT / OFFSET：能做動態參照，但大型檔案要小心效能
 =INDIRECT(&quot;業績表!&quot; &amp; A2)
-=OFFSET(A1, 0, 0, COUNTA(A:A), 1)</code></pre>
+=OFFSET(A1,0,0,COUNTA(A1:A100),1)  # A1 為標題、資料自 A2 連續下填，且範圍內無其他資料</code></pre>
 <h2>何時該重構成 LET？</h2><p>當同一段計算在公式裡出現兩次以上，或公式已經長到你要左右捲動才看得完，就該考慮 LET。LET 的好處不是「比較高級」，而是讓下一個維護的人能看懂 total、bonus、result 各自代表什麼。</p>
 <h2>LAMBDA 的學習順序</h2><p>先在儲存格裡用一般公式測通，再改成 LAMBDA 立即執行版本，最後才放進名稱管理員。不要一開始就把還沒測過的公式封裝起來，否則除錯會變得很痛苦。</p>
 <h2>兩個高風險函數：INDIRECT / OFFSET</h2><p>這兩個函數能做動態參照，但它們是 volatile 函數，工作表重算時容易被反覆觸發。小表可以用；大型報表或多人協作檔，請優先考慮 Table 結構化參照、XLOOKUP、FILTER 或 Power Query。</p>
@@ -66,12 +66,12 @@
   total+bonus
 )
 
-# 若這段邏輯很多地方會用，再封裝成 LAMBDA
-=LAMBDA(q1, q2, q3, q4,
-  LET(total, SUM(q1, q2, q3, q4), bonus, IF(total&gt;=500000, total*5%, 0), total+bonus)
-)</code></pre>
+# 將四季金額填入 B2:E2，再到 F2 貼入下列公式以測試 LAMBDA。
+=LAMBDA(quarter_1, quarter_2, quarter_3, quarter_4,
+  LET(total, SUM(quarter_1, quarter_2, quarter_3, quarter_4), bonus, IF(total&gt;=500000, total*5%, 0), total+bonus)
+)(B2,C2,D2,E2)</code></pre>
 <div class="callout"><strong>⚠️ 交付提醒</strong>進階函數要先確認版本。LET 需要 Microsoft 365 或 Excel 2021 以上；LAMBDA 需要 Microsoft 365 或 Excel 2024 以上；若收件者用舊版 Excel，請先準備替代方案或把結果值貼上。</div>
-<div class="callout"><strong>WPS 使用者注意</strong>承 P4-01 的提醒：LAMBDA 在 WPS 尚未支援，本課的 LAMBDA 與 BYROW / REDUCE 範例在 WPS 會回 #NAME? 錯誤。用 WPS 的話這課先當概念課讀，實作請用 Microsoft 365 的 Excel 跟著做。</div>
+<div class="callout"><strong>WPS 使用者注意</strong>WPS 對 LAMBDA、BYROW、REDUCE 的支援因版本而異，請先用小範例測試是否認得函式。用 WPS 的話這課先當概念課讀，實作請用 Microsoft 365 的 Excel 跟著做。</div>
 
 
     </article>

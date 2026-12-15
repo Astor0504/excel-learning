@@ -57,14 +57,16 @@ End Sub</code></pre>
     total = 0
     
     For i = 2 To 100
-        If Cells(i, 2).Value &gt; 0 Then
-            total = total + Cells(i, 2).Value
+        If IsNumeric(Cells(i, 2).Value) Then
+            If CDbl(Cells(i, 2).Value) &gt; 0 Then
+                total = total + CDbl(Cells(i, 2).Value)
+            End If
         End If
     Next i
     
     MsgBox &quot;加總：&quot; &amp; total
 End Sub</code></pre>
-<h2>執行巨集</h2><p>按 F5 執行；或回 Excel → 工具 → 巨集 → 選一個來執行；或建立按鈕綁定巨集。檔案要存成 `.xlsm`。比較穩的做法是先把手動流程跑順，再只自動化其中最固定的一段，不要第一天就把整份報表全交給巨集。</p>
+<h2>執行巨集</h2><p>在 VBE 把游標放在要執行的 Sub 內，再按 F5（視 Mac 鍵盤設定加 fn）；或回 Excel → 工具 → 巨集 → 選一個來執行；或建立按鈕綁定巨集。檔案要存成 `.xlsm`。比較穩的做法是先把手動流程跑順，再只自動化其中最固定的一段，不要第一天就把整份報表全交給巨集。</p>
 <h2>⌨️ 本課常用快捷鍵</h2>
 <div class="mac-kb" data-shortcuts='[{"keys": "opt,f11", "label": "⌥ F11 · 開啟 VBE 編輯器"}, {"keys": "f5", "label": "F5 · 執行巨集"}, {"keys": "f8", "label": "F8 · 單步偵錯"}, {"keys": "opt,f8", "label": "⌥ F8 · 開啟巨集清單"}]'></div>
 <script src="../keyboard.js"></script>
@@ -74,9 +76,9 @@ End Sub</code></pre>
 <span class="wps-label">WPS Office</span>
 <strong>VBA 相容性</strong>
 <ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.8">
-<li>WPS 支援 VBA（需額外安裝 VBA 運行環境）</li>
+<li>Mac 版 WPS 表格使用內建 JS 巨集，不需要安裝 VBA 執行環境；要照本課操作 VBA，請使用 Excel for Mac。</li>
 <li>如果你主要在 macOS 學習，建議把 Excel for Mac 當主路線，WPS 只視為參考環境</li>
-<li>開啟 VBA 編輯器：WPS 用「開發工具」→「Visual Basic」</li>
+<li>Mac WPS：開發工具 → 執行巨集 → 建立（進入 JS 編輯環境，不是 Visual Basic 編輯器）</li>
 </ul>
 </div>
 

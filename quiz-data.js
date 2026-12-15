@@ -19,9 +19,9 @@ export const QUIZ_CARDS = [
   },
   {
     q: "要計算 A1:A100 但只加「大於 1000」的值，要用？",
-    options: ["SUM", "SUMIF", "SUMIFS", "COUNTIF"],
+    options: ["SUM", "SUMIF", "MEDIAN", "COUNTIF"],
     answer: 1,
-    explain: "單一條件用 SUMIF；多個條件才用 SUMIFS。COUNTIF 是數個數不是加總。"
+    explain: "SUMIF 可按一個條件加總，例如 =SUMIF(A1:A100,\">1000\")。SUMIFS 也能接受一組條件。"
   },
 
   // === Phase 2：職場即戰力 ===
@@ -40,13 +40,13 @@ export const QUIZ_CARDS = [
 
   // === Phase 3：專業打磨 ===
   {
-    q: "類別超過 5 個要比較大小，最不適合用哪種圖？",
+    q: "哪種圖表用扇形代表各類別占整體的比例？",
     options: ["橫條圖", "柱狀圖", "圓餅圖", "折線圖"],
     answer: 2,
-    explain: "圓餅圖超過 5 片就難讀。改用橫條圖由大到小排序最清楚。"
+    explain: "圓餅圖用扇形表達各部分占整體的比例。若只想比較許多類別大小，通常改用排序後的橫條圖。"
   },
   {
-    q: "要把 2024-03-15 轉成「3月15日」要用？",
+    q: "若 A1 已是 Excel 日期 2024-03-15，哪個公式將它顯示為「3月15日」的文字？",
     options: ["TEXT(A1, \"m月d日\")", "DATE(A1)", "FORMAT(A1)", "MONTH(A1) & DAY(A1)"],
     answer: 0,
     explain: "TEXT 函式可以把任何數值/日期轉成文字，第二個引數是格式碼。"
@@ -68,15 +68,15 @@ export const QUIZ_CARDS = [
 
   // === Phase 5：VBA ===
   {
-    q: "在 macOS Excel 打開 VBA 編輯器的方法？",
-    options: ["Alt+F11", "⌥+F11", "⌘+F11", "工具→巨集→Visual Basic"],
+    q: "在 macOS Excel，下面哪個是開啟 VBA 編輯器的選單路徑？",
+    options: ["資料→取得資料", "公式→定義名稱", "校閱→保護工作表", "工具→巨集→Visual Basic"],
     answer: 3,
-    explain: "Mac 的 Alt+F11 有時不靈；最穩的是「工具 → 巨集 → Visual Basic 編輯器」。"
+    explain: "可用「工具 → 巨集 → Visual Basic 編輯器」。快捷鍵是 ⌥+F11，必要時加 fn。"
   },
   {
-    q: "含巨集的 Excel 檔案要存成什麼副檔名？",
+    q: "Excel 的「啟用巨集的活頁簿」格式，副檔名是？",
     options: [".xlsx", ".xlsm", ".xlsb", ".xls"],
     answer: 1,
-    explain: ".xlsm = 啟用巨集的活頁簿。存成 .xlsx 會把巨集刪掉。"
+    explain: ".xlsm = 啟用巨集的活頁簿。.xlsx 不能存 VBA 巨集。"
   }
 ];

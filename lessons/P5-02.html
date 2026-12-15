@@ -48,7 +48,7 @@ For i = 2 To 10000
     Cells(i, 2).Value = Cells(i, 1).Value * 2
 Next i
 
-&#x27; 快：先讀進陣列，運算完一次寫回（快 100 倍）
+&#x27; 快：先讀進陣列，運算完一次寫回（實際差距以同資料測量）
 Dim arr As Variant
 arr = Range(&quot;A2:A10000&quot;).Value
 For i = 1 To UBound(arr)
@@ -70,6 +70,9 @@ Next i</code></pre>
 <div class="callout"><strong>⚠️ macOS 注意</strong>Scripting.Dictionary 是 Windows 元件，Mac 版 Excel 會出現錯誤 429。Mac 上要去重可以改用 VBA 內建的 Collection，或直接用 UNIQUE 函數；要計數則用 COUNTIF 或樞紐分析表。</div>
 <h2>錯誤處理與安全收尾</h2><pre><code class="lang-vba">Sub Safe()
     Dim failed As Boolean
+    Dim savedEvents As Boolean, savedScreen As Boolean
+    savedEvents = Application.EnableEvents
+    savedScreen = Application.ScreenUpdating
     On Error GoTo ErrHandler
 
     Application.ScreenUpdating = False
@@ -79,8 +82,8 @@ Next i</code></pre>
 
 CleanUp:
     On Error GoTo 0
-    Application.EnableEvents = True
-    Application.ScreenUpdating = True
+    Application.EnableEvents = savedEvents
+    Application.ScreenUpdating = savedScreen
     If Not failed Then MsgBox &quot;完成&quot;
     Exit Sub
 
@@ -95,11 +98,11 @@ End Sub</code></pre>
 <p>Excel for Mac 可以做工作簿內資料處理、格式化、匯出 PDF、刷新查詢和基本檔案流程；但不要把 Windows 專屬的 COM / ActiveX / Outlook 自動化當成主路線。若需求是清理資料，先問 Power Query 能不能處理；若需求是按鈕化交付流程，再把 VBA 接進來。</p>
 <h2>交付前檢查</h2>
 <table><caption class="lesson-caption">進階 VBA 不是只測成功路徑</caption><thead><tr><th>檢查項目</th><th>原因</th></tr></thead><tbody><tr><td>大量資料是否一次讀寫</td><td>避免逐格操作造成卡頓</td></tr><tr><td>錯誤時設定是否復原</td><td>ScreenUpdating、EnableEvents、Calculation 不該永久被關掉</td></tr><tr><td>事件是否避免遞迴觸發</td><td>Worksheet_Change 修改儲存格時最容易出問題</td></tr><tr><td>Mac / Windows 差異是否標清楚</td><td>避免交付後使用者照著不可用的功能操作</td></tr></tbody></table>
-<div class="callout"><strong>WPS 使用者注意</strong>WPS 免費版不含 VBA 模組，這課的 VBA 範例在 WPS 裡跑不動——但不用裝任何元件：WPS 內建的「JS 宏」就是官方的自動化路線，物件模型跟 VBA 同一套，寫法平移方式見番外課 P5-05。想照本課原樣練 VBA，請用 Microsoft Excel。</div>
+<div class="callout"><strong>WPS 使用者注意</strong>WPS 免費版不含 VBA 模組，這課的 VBA 範例在 WPS 裡跑不動——但不用裝任何元件：WPS 內建的「JS 宏」就是官方的自動化路線，許多常用物件名稱與 VBA 相似，但事件、外部整合和參數支援要以 WPS 的版本與文件為準，寫法平移方式見番外課 P5-05。想照本課原樣練 VBA，請用 Microsoft Excel。</div>
 
 
     </article>
-    <div class="checklist"><h3>✅ 本課任務</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">用陣列加速一段 VBA</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">用 Dictionary 去重</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">加上 On Error 錯誤處理</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">知道事件驅動是什麼</span></label></div>
+    <div class="checklist"><h3>✅ 本課任務</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">用陣列加速一段 VBA</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Mac 有 UNIQUE 時用它去重；舊版用樞紐分析表列出分類；Scripting.Dictionary 留作 Windows 練習</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">加上 On Error 錯誤處理</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">知道事件驅動是什麼</span></label></div>
     <div class="notes">
       <h3>📝 我的筆記</h3>
       <textarea data-note placeholder="寫一兩句心得、疑問、想記住的關鍵字…（自動儲存）"></textarea>

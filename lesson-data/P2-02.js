@@ -38,7 +38,7 @@ export const CONTENT = {
     "items": [
      [
       "VLOOKUP 省略第四參數",
-      "省略時可能變成模糊比對",
+      "省略時固定採近似比對（TRUE），首欄須遞增排序，查代碼請用 0 或 FALSE",
       "職場代碼查找幾乎都要 FALSE 或 0",
       "這是很多錯誤報表的來源"
      ],
@@ -234,11 +234,11 @@ export const CONTENT = {
     "time": "2m",
     "hint": "=IFERROR(VLOOKUP(\"P999\",A6:E11,2,0),\"無此商品\")",
     "answer": "=IFERROR(VLOOKUP(\"P999\",A6:E11,2,0),\"無此商品\")",
-    "explain": "IFERROR 適合包住舊檔裡可能出錯的查找公式"
+    "explain": "此例先確定查找欄和欄位號無誤，再用 IFERROR 處理 P999；它也會遮掉 #REF! 等其他錯誤。"
    },
    {
     "numLabel": "🔴9",
-    "desc": "用 MATCH 找出「27吋螢幕」在第幾列",
+    "desc": "用 MATCH 找出「27吋螢幕」是 B6:B11 的第幾筆",
     "time": "2m",
     "hint": "=MATCH(\"27吋螢幕\",B6:B11,0)",
     "answer": "=MATCH(\"27吋螢幕\",B6:B11,0)",
@@ -377,7 +377,7 @@ export const CONTENT = {
    {
     "num": 7,
     "difficulty": "🔴",
-    "desc": "MATCH：「27吋螢幕」在第幾列",
+    "desc": "MATCH：「27吋螢幕」是 B6:B11 的第幾筆",
     "hint": "MATCH 回傳相對位置",
     "answer": "=MATCH(\"27吋螢幕\",B6:B11,0)"
    },
@@ -548,7 +548,7 @@ export const DEMOS = [
    {
     "label": "3. 回傳範圍：命中後拿哪一欄回來",
     "tone": "c3",
-    "text": "B2:B6 是產品名稱欄。P003 命中第 3 列，所以回傳同一列的 27吋螢幕。",
+    "text": "B2:B6 是產品名稱欄。P003 命中範圍內第 3 筆（工作表第 4 列），所以回傳同一列的 27吋螢幕。",
     "caption": "這就是 XLOOKUP 比 VLOOKUP 清楚的地方：回傳欄直接指定，不用數第幾欄。"
    },
    {

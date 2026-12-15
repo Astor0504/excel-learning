@@ -215,7 +215,7 @@ EXCEL_LESSONS = {
              ["轉成真日期","把 20260315 或 2026-03-15 變成 Excel 可計算日期","DATE / DATEVALUE / VALUE"],
              ["輸出顯示格式","讓日期、金額、代碼以交付格式呈現","TEXT / TEXTJOIN / &"]]},
     {"h":"文字清理起手式", "type":"code","lang":"excel",
-     "code":"=TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), \" \")))\n# 最穩的空白清理：先處理非斷行空白，再清不可見字元，最後 TRIM\n\n=LEFT(A2, FIND(\"@\", A2)-1)\n=MID(A2, FIND(\"@\", A2)+1, 100)\n# Email 取帳號與網域\n\n=MID(A2, 2, 4)\n=MID(A2, 6, 2)\n=MID(A2, 8, 2)\n# 訂單號 A2026031101：取年份、月份、日期\n\n=SUBSTITUTE(A2, \"-\", \"\")\n# 電話去掉符號"},
+     "code":"=TRIM(CLEAN(SUBSTITUTE(A2, UNICHAR(160), \" \")))\n# 最穩的空白清理：先處理非斷行空白，再清不可見字元，最後 TRIM\n\n=LEFT(A2, FIND(\"@\", A2)-1)\n=MID(A2, FIND(\"@\", A2)+1, 100)\n# Email 取帳號與網域\n\n=MID(A2, 2, 4)\n=MID(A2, 6, 2)\n=MID(A2, 8, 2)\n# 訂單號 A2026031101：取年份、月份、日期\n\n=SUBSTITUTE(A2, \"-\", \"\")\n# 電話去掉符號"},
     {"h":"日期處理起手式", "type":"code","lang":"excel",
      "code":"=DATE(MID(A2,2,4), MID(A2,6,2), MID(A2,8,2))\n# 訂單號 A2026031101 → 真正日期\n\n=DATEVALUE(A2)\n# 文字日期 → 真正日期\n\n=DATEDIF(A2, TODAY(), \"Y\")\n=WORKDAY(A2, 5)\n=EOMONTH(A2, 0)\n# 年資、工作天、月底\n\n=TEXT(A2, \"yyyy-mm-dd\")\n# 只改顯示格式，結果會變文字"},
     {"h":"TEXT 的陷阱", "type":"p",

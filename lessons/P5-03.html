@@ -40,7 +40,7 @@
     <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">VBA 實戰：把刷新、檢查、輸出、紀錄串成可交付的一鍵月報流程</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
-    <p style="font-size:18px;color:var(--muted);line-height:1.7">實戰專案不是把巨集寫越長越好，而是把「輸入、處理、輸出、驗證」四段責任切清楚。這樣流程壞掉時才知道該查哪裡，也比較能交給別人使用。</p><h2>專案流程先拆成 4 段</h2><table><caption class="lesson-caption">月報自動化的責任分工</caption><thead><tr><th>階段</th><th>誰負責</th><th>交付標準</th></tr></thead><tbody><tr><td>輸入</td><td>CSV / Excel 原始資料</td><td>檔名、欄位、資料夾位置固定</td></tr><tr><td>處理</td><td>Power Query / 公式 / 樞紐</td><td>可重新整理，不靠手動複製貼上</td></tr><tr><td>輸出</td><td>VBA</td><td>重新整理、匯出 PDF、建立交付資料夾</td></tr><tr><td>驗證</td><td>VBA + 檢查表</td><td>留下執行時間、輸出路徑、錯誤訊息</td></tr></tbody></table>
+    <p style="font-size:18px;color:var(--muted);line-height:1.7">實戰專案不是把巨集寫越長越好，而是把「輸入、處理、輸出、驗證」四段責任切清楚。這樣流程壞掉時才知道該查哪裡，也比較能交給別人使用。</p><h2>專案流程先拆成 4 段</h2><table><caption class="lesson-caption">月報自動化的責任分工</caption><thead><tr><th>階段</th><th>誰負責</th><th>交付標準</th></tr></thead><tbody><tr><td>輸入</td><td>CSV / Excel 原始資料</td><td>檔名、欄位、資料夾位置固定</td></tr><tr><td>處理</td><td>Power Query / 公式 / 樞紐</td><td>可重新整理，不靠手動複製貼上</td></tr><tr><td>輸出</td><td>VBA</td><td>重新整理、匯出 PDF、建立交付資料夾</td></tr><tr><td>驗證</td><td>VBA + 檢查表</td><td>建立執行紀錄時，要另將時間、實際輸出路徑與成功／失敗寫入指定紀錄表；下方程式只跳出提示</td></tr></tbody></table>
 <h2>自動化流程總覽</h2>
 <img class="diagram-light" src="img/vba-pipeline.svg" alt="VBA 月報自動化流程圖" style="max-width:100%;margin:12px 0;border-radius:12px" loading="lazy" decoding="async">
 <img class="diagram-dark" src="img/vba-pipeline.dark.svg" alt="VBA 月報自動化流程圖" style="max-width:100%;margin:12px 0;border-radius:12px" loading="lazy" decoding="async">
@@ -53,6 +53,7 @@
     On Error GoTo ErrHandler
 
     Dim exportPath As String
+    If Len(ThisWorkbook.Path) = 0 Then Err.Raise 5, , &quot;請先存到可寫入的本機資料夾&quot;
     exportPath = ThisWorkbook.Path &amp; Application.PathSeparator &amp; _
         &quot;月報_&quot; &amp; Format(Date, &quot;yyyymm&quot;) &amp; &quot;.pdf&quot;
 
@@ -85,7 +86,7 @@ End Sub</code></pre>
 <p style="font-size:13px;color:var(--muted)">這個結構讓 VBA 只負責觸發與交付，清資料的責任留在 Power Query。錯誤處理也很重要：即使流程失敗，也要把 ScreenUpdating / EnableEvents 復原，避免使用者的 Excel 卡在奇怪狀態。</p>
 <h2>交付前檢查表</h2><table><thead><tr><th>檢查項目</th><th>為什麼重要</th></tr></thead><tbody><tr><td>檔名規則固定</td><td>避免每月人工改檔名造成漏報</td></tr><tr><td>輸出路徑可預期</td><td>使用者知道 PDF 會去哪裡</td></tr><tr><td>錯誤訊息可讀</td><td>流程失敗時能知道是缺表、缺檔還是查詢失敗</td></tr><tr><td>設定會復原</td><td>ScreenUpdating、EnableEvents、Calculation 不該永久被關掉</td></tr></tbody></table>
 <h2>加速三件事</h2><p>① <code>Application.ScreenUpdating = False</code> 關閉畫面更新。② 大量公式重算時才暫停自動計算，並在結束時復原。③ 大量逐格處理時，先把範圍讀進陣列再一次寫回。</p>
-<h2>按鈕綁巨集</h2><p>開發人員 → 插入 → 按鈕 → 拖出來 → 指定巨集。按鈕文字請寫使用者看得懂的動作，例如「更新並輸出月報」，不要只寫「Run」。</p>
+<h2>按鈕綁巨集</h2><p>Mac：開發人員 → 按鈕（表單控制項）→ 在工作表拉出按鈕 → 指定巨集。按鈕文字請寫使用者看得懂的動作，例如「更新並輸出月報」，不要只寫「Run」。</p>
 <div class="callout"><strong>macOS 提醒</strong>Mac Excel 可以跑這種 RefreshAll、PDF 匯出、工作表按鈕流程；但不要把 Windows Outlook COM、自訂 Ribbon 或 UserForm 當成主線。這門課採用 Mac 也能交付的路線。</div>
 <div class="callout"><strong>WPS 使用者注意</strong>承前課：WPS 免費版跑不了 VBA，這個交付專案請用 Microsoft Excel 完成；用 WPS 的話，同樣的流程可以改用內建「JS 宏」實作，寫法平移方式見番外課 P5-05。</div>
 

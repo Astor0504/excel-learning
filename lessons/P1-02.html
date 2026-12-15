@@ -48,14 +48,14 @@
 <table><caption class="lesson-caption">AVERAGE / COUNT / COUNTA 的處理差異</caption><thead><tr><th>儲存格內容</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>算</td><td>算</td><td>算</td></tr><tr><td>0</td><td>算</td><td>算</td><td>算</td></tr><tr><td>空白</td><td>不算</td><td>不算</td><td>不算</td></tr><tr><td>文字「待補」</td><td>不算</td><td>算</td><td>不算</td></tr></tbody></table>
 <p>所以如果資料是 120000、0、空白、待補、95000，AVERAGE 會用 <code>(120000 + 0 + 95000) ÷ 3</code>。0 不是空白，它會真的把平均拉低。</p>
 <h3>MAX / MIN 跟 LARGE / SMALL 怎麼分工？</h3>
-<p>MAX / MIN 只回答「最大值」和「最小值」；LARGE / SMALL 回答的是「第幾名」。問「最高業績多少」用 MAX，問「第 3 名業績多少」才用 LARGE。倒數第 2 名、倒數第 3 名，就換 SMALL。</p>
+<p>MAX / MIN 只回答「最大值」和「最小值」；LARGE / SMALL 用已知名次找對應的數值，不是給定一筆業績反查名次。問「最高業績多少」用 MAX，問「第 3 名業績多少」才用 LARGE。倒數第 2 名、倒數第 3 名，就換 SMALL。</p>
 <h2>實戰範例：同一張業績表能練熟的基本動作</h2><pre><code class="lang-excel"># 業績統計（A欄=業務員，B欄=金額）
 =SUM(B:B)              # 全部業績
 =AVERAGE(B2:B100)      # 平均單筆
 =COUNT(B:B)            # 有幾筆業績
-=COUNTA(A:A) - 1       # 業務員人數（扣標題）
+=COUNTA(A:A) - 1       # 非空白格數扣標題；每人一列時才等於人數
 =MAX(B:B)              # 最高一筆
-=LARGE(B:B, 3)         # 第 3 高（找前三名）</code></pre>
+=LARGE(B:B, 3)         # 第 3 高的金額（只回傳這一個值）</code></pre>
 <div class="callout"><strong>⚠️ 本課真正要記住</strong>先問自己：你要的是總和、平均、筆數、還是名次？這個問題問對了，函數就不容易選錯。平均值怪怪的時，第一件事先檢查資料裡是不是有 0、空白或文字。</div>
 <h2>⌨️ 本課常用快捷鍵</h2>
 <div class="mac-kb" data-shortcuts='[{"keys": "cmd,shift,t", "label": "⌘ ⇧ T · 自動加總 SUM"}, {"keys": "=", "label": "= · 開始輸入公式"}, {"keys": "cmd,enter", "label": "⌘ ↩ · 多格同時輸入"}, {"keys": "ctrl,d", "label": "⌃ D · 填滿向下"}]'></div>
@@ -66,9 +66,9 @@
 <span class="wps-label">WPS Office</span>
 <strong>本課快捷鍵差異</strong>
 <ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.8">
-<li><b>自動加總</b>：Excel 用 ⌘ ⇧ T，WPS 無對應快捷鍵（需手動輸入 =SUM）</li>
-<li><b>填滿向下</b>：Excel 用 ⌃ D，WPS 用 ⌘ D</li>
-<li><b>多格同時輸入</b>：Excel 用 ⌘ ↩，WPS 用 Ctrl + Enter</li>
+<li><b>自動加總</b>：Excel 用 ⌘ ⇧ T，WPS 可手動輸入 =SUM(B2:B100)</li>
+<li><b>填滿向下</b>：Excel 可用 ⌃ D 或 ⌘ D，WPS 用 ⌘ D</li>
+<li><b>多格同時輸入</b>：Excel 可用 ⌘ ↩ 或 ⌃ ↩，WPS 可試 Ctrl + Enter</li>
 </ul>
 </div>
 

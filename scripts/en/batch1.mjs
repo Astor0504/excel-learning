@@ -73,7 +73,7 @@ export const COUNTIF = {
   sections: [
     { id: 'conditions', h: 'Conditions beyond “equals”', code: `=COUNTIF(B:B,"S*")             # starts with S
 =COUNTIF(D:D,"*phone*")        # contains phone
-=COUNTIF(F:F,"<>Paid")         # anything except Paid
+=COUNTIF(F2:F11,"<>Paid")      # anything except Paid
 =COUNTIF(E:E,">="&H2)          # the cut-off is in cell H2
 =SUMIFS(E:E,A:A,">="&DATE(2026,2,1),A:A,"<"&DATE(2026,3,1))   # February only`, html: '<p>An asterisk stands for any number of characters and a question mark stands for one. Put comparison signs in quotation marks. If the cut-off lives in a cell, join the two with <code>&amp;</code>.</p>' },
     { id: 'or', h: 'What about “or”?', code: `# North or South

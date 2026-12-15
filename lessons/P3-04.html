@@ -42,7 +42,7 @@
     <article class="md-body">
     <p style="font-size:18px;color:var(--muted);line-height:1.7"><code>=SUMIFS(C2:C500, A2:A500, &quot;電子&quot;)</code> 能算，但 <code>=SUMIFS(業績表[金額], 業績表[部門], &quot;電子&quot;)</code> 半年後回來看也懂。命名範圍與表格的核心價值，就是讓公式可讀、可維護、會自動延伸。</p>
 <h2>命名範圍：替重要範圍取名字</h2><p>選範圍 → 左上角「名稱方塊」輸入名字 → Enter。之後公式可以直接寫名字，例如把 B2:B100 取名為「業績」，公式變成 <code>=SUM(業績)</code>。適合匯率、稅率、參數區、固定查表範圍這類會被反覆引用的資料。</p>
-<h2>表格：讓資料區會自動長大</h2><pre><code class="lang-excel"># 選資料 → ⌃+T 或 ⌃+L → 勾選「我的表格有標題」
+<h2>表格：讓資料區會自動長大</h2><pre><code class="lang-excel"># 選資料 → ⌃+T 或 ⌘+T → 勾選「我的表格有標題」→ 確認有「金額」與「部門」欄 → 在 Mac 的「表格」頁籤將表格名稱改為「業績表」
 # 表格會自動：
 # 1. 加標題排序篩選按鈕
 # 2. 新增列時公式自動套用
@@ -51,7 +51,8 @@
 # 結構化參照（公式裡用欄位名）
 =SUM(業績表[金額])
 =SUMIFS(業績表[金額], 業績表[部門], &quot;電子&quot;)
-=業績表[@金額] * 0.05  # @ 代表本列</code></pre>
+# 在業績表的新計算欄輸入，@ 代表本列
+=業績表[@金額] * 0.05</code></pre>
 <h2>普通範圍 vs 表格</h2><table><caption class="lesson-caption">維護差異比較</caption><thead><tr><th>項目</th><th>普通範圍</th><th>表格</th></tr></thead><tbody><tr><td>新增資料列</td><td>公式可能沒有涵蓋</td><td>自動納入表格範圍</td></tr><tr><td>公式可讀性</td><td>C2:C500、A2:A500</td><td>業績表[金額]、業績表[部門]</td></tr><tr><td>樞紐/圖表來源</td><td>常要手動改範圍</td><td>重新整理即可吃到新列</td></tr><tr><td>維護風險</td><td>容易漏列或選錯欄</td><td>欄名清楚，較不容易誤接</td></tr></tbody></table>
 <h2>命名規則與維護邏輯</h2>
 <p>好的名稱要讓人知道資料的角色，而不是只知道位置。建議表格用名詞，例如 <code>銷售表</code>、<code>商品表</code>、<code>客戶表</code>；參數用明確用途，例如 <code>稅率</code>、<code>匯率</code>、<code>目標毛利率</code>。不要用 <code>Table1</code>、<code>資料2</code> 這類名稱，因為它們在公式裡沒有任何商業意義。</p>
@@ -62,7 +63,7 @@
 
 
     </article>
-    <div class="checklist"><h3>✅ 本課任務</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">建立一個命名範圍</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">用 ⌃+T 或 ⌃+L 把資料轉成表格</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">用結構化參照寫一個 SUMIFS</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">知道 [@欄位] 是什麼</span></label></div>
+    <div class="checklist"><h3>✅ 本課任務</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">建立一個命名範圍</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">用 ⌃+T 或 ⌘+T 把資料轉成表格</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">用結構化參照寫一個 SUMIFS</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">知道 [@欄位] 是什麼</span></label></div>
     <div class="notes">
       <h3>📝 我的筆記</h3>
       <textarea data-note placeholder="寫一兩句心得、疑問、想記住的關鍵字…（自動儲存）"></textarea>

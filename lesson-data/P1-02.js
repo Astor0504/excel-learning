@@ -52,7 +52,7 @@ export const CONTENT = {
       "AVERAGE 對 0 / 空白 / 文字",
       "0 = 會算進平均",
       "空白 / 文字 = 忽略",
-      "所以 0 不是空值，真的會把平均拉低"
+      "所以 0 不是空值，會把原本的平均值往 0 拉近（原本為 0 則不變）"
      ],
      [
       "MAX / MIN vs LARGE / SMALL",
@@ -78,7 +78,7 @@ export const CONTENT = {
      [
       "同時看最值與名次",
       "MAX 告訴你冠軍是多少",
-      "LARGE 則能告訴你第 2 名、第 3 名差多少"
+      "要算第 2 與第 3 高的差額，用 =LARGE(B6:B10,2)-LARGE(B6:B10,3)"
      ]
     ]
    }
@@ -87,7 +87,7 @@ export const CONTENT = {
    {
     "num": 1,
     "difficulty": "🟢 暖身",
-    "desc": "在本課資料表先各寫一次 =COUNT(B6:B10) 與 =COUNTA(A6:A10)，說出兩者為什麼答案不同"
+    "desc": "先算 =COUNT(B6:B10) 與 =COUNTA(A6:A10)，解釋為何都是 5。再在副本把 B6 改成「待補」，比較哪些結果改變。"
    },
    {
     "num": 2,
@@ -228,7 +228,7 @@ export const CONTENT = {
     "time": "2m",
     "hint": "=MEDIAN(B6:B10)",
     "answer": "=MEDIAN(B6:B10)",
-    "explain": "MEDIAN 排序後取中間值，不受極端值影響"
+    "explain": "MEDIAN 在奇數筆取中間那筆，偶數筆取中間兩筆的平均，通常比平均數不易受極端值影響"
    }
   ]
  },
@@ -367,7 +367,7 @@ export const DEMOS = [
   "badge": "概念拆解",
   "title": "AVERAGE：0 會算進去，空白和文字會略過",
   "subtitle": "這是本課最容易誤會的地方。平均值看起來怪怪的，先不要怪公式，先檢查資料內容。",
-  "outcome": "結果：(120,000 + 0 + 95,000) ÷ 3 = 71,667",
+  "outcome": "結果：(120,000 + 0 + 95,000) ÷ 3 ≈ 71,667（四捨五入顯示到整數）",
   "formulaParts": [
    {
     "text": "=AVERAGE("
@@ -545,7 +545,7 @@ export const DEMOS = [
     "label": "3. AVERAGE 只拿數字做平均，但 0 不會被排除",
     "tone": "c3",
     "text": "AVERAGE 會忽略空白和文字，但 0 會當成真正的數字算進去。所以這組資料是用 120,000、0、95,000 三個值去平均。",
-    "caption": "只要格子裡是 0，它就會把平均拉低；想排除 0，要改用 AVERAGEIF。"
+    "caption": "這組正數加進 0 後，平均由 107,500 降到約 71,667。若原平均是負數，加 0 反會拉高；要排除 0 可用 AVERAGEIF。"
    }
   ]
  },

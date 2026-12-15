@@ -35,12 +35,12 @@ export const CONTENT = {
      [
       "SORT + FILTER",
       "先篩選，再排序",
-      "=SORT(FILTER(A:E,B:B=\"業務\"),3,-1)"
+      "=IF(COUNTIF(B2:B100,\"業務\")=0,\"查無資料\",SORT(FILTER(A2:E100,B2:B100=\"業務\"),3,-1))"
      ],
      [
       "SORT + UNIQUE",
       "建立會自動更新的不重複清單",
-      "=SORT(UNIQUE(B:B))"
+      "=SORT(UNIQUE(FILTER(B2:B100,B2:B100<>\"\",\"\")))"
      ]
     ]
    },
@@ -217,7 +217,7 @@ export const CONTENT = {
    },
    {
     "numLabel": "🔴8",
-    "desc": "依績效排序後只取前 3 名",
+    "desc": "依績效排序後只取前 3 名（TAKE 請用支援該函式的 Microsoft 365 或 Excel 2024；Excel 2021 可改用 INDEX 搭配 SEQUENCE）",
     "time": "3m",
     "hint": "=TAKE(SORT(A6:E13,5,-1),3)",
     "answer": "=TAKE(SORT(A6:E13,5,-1),3)",
@@ -315,21 +315,21 @@ export const CONTENT = {
     "difficulty": "🟢",
     "desc": "用 SORT 依單價由高到低排序",
     "hint": "=SORT(資料範圍,第3欄,-1)",
-    "answer": "=SORT(A6:E13,3,-1)"
+    "answer": "=SORT(A6:E11,3,-1)"
    },
    {
     "num": 3,
     "difficulty": "🔵",
     "desc": "列出不重複的類別清單",
     "hint": "=UNIQUE(類別欄)",
-    "answer": "=UNIQUE(B6:B13)"
+    "answer": "=UNIQUE(B6:B11)"
    },
    {
     "num": 4,
     "difficulty": "🔵",
     "desc": "把不重複類別清單排序",
     "hint": "=SORT(UNIQUE(類別欄))",
-    "answer": "=SORT(UNIQUE(B6:B13))"
+    "answer": "=SORT(UNIQUE(B6:B11))"
    },
    {
     "num": 5,
@@ -355,7 +355,7 @@ export const CONTENT = {
    {
     "num": 8,
     "difficulty": "🔴",
-    "desc": "依銷量排序後取前 3 名產品",
+    "desc": "依銷量排序後取前 3 名產品（TAKE 需 Microsoft 365 或 Excel 2024 等支援版本）",
     "hint": "=TAKE(SORT(A6:E13,4,-1),3)",
     "answer": "=TAKE(SORT(A6:E13,4,-1),3)"
    }

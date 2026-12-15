@@ -179,15 +179,15 @@ export const CONTENT = {
     "time": "⏱ 3 分鐘",
     "code": [
      "Sub DeleteEmptyRows()",
-     "Dim i As Long",
-     "For i = ActiveSheet.UsedRange.Rows.Count To 1 Step -1",
+     "Dim i As Long, lastRow As Long",
+     "lastRow = ActiveSheet.UsedRange.Row + ActiveSheet.UsedRange.Rows.Count - 1",
+     "For i = lastRow To 1 Step -1",
      "If WorksheetFunction.CountA(Rows(i)) = 0 Then",
      "Rows(i).Delete",
      "End If",
-     "Next i",
+     "Next i,
      "MsgBox \"空白列已清除\"",
-     "End Sub",
-     "🎯 動手練習（做完打 ✓，難度漸進！）"
+     "End Sub
     ],
     "tip": "💡 從最後一列往上刪，避免索引錯亂"
    }
@@ -276,17 +276,17 @@ export const DEMOS = [
     "stage": 1,
     "label": "1. 先把手動流程說清楚",
     "tone": "c1",
-    "text": "先不要寫程式，先列出這段工作每次都固定做什麼：清空輸出區、寫標題、填入公式、提示完成。",
+    "text": "先不要寫程式，先列出這段工作每次都固定做什麼：寫標題、算出加 5% 的金額、提示完成。注意別清掉來源的 A2。",
     "result": "巨集範圍先收斂成一段固定、可描述的流程。",
     "caption": "說不清楚的手動流程，寫成巨集後只會更難查錯。",
     "panels": [
      {
       "title": "手動流程",
       "lines": [
-       "清空 A1:C10",
+       "A2 放本月業績 100000（巨集不動它）",
        "A1 寫入報表標題",
-       "A2 寫入本月業績",
-       "A3 寫入成長率公式"
+       "A3 寫入加 5% 後的金額（=A2*1.05）",
+       "（不清空來源格）
       ]
      }
     ]
@@ -303,10 +303,9 @@ export const DEMOS = [
       "title": "巨集片段",
       "lines": [
        "Sub 建立月報()",
-       "Range(\"A1:C10\").ClearContents",
        "Range(\"A1\").Value = \"本月業績摘要\"",
        "Range(\"A3\").Formula = \"=A2*1.05\"",
-       "End Sub"
+       "End Sub
       ]
      }
     ]
@@ -317,7 +316,7 @@ export const DEMOS = [
     "tone": "c3",
     "text": "第一次執行請用測試檔或備份檔，確認它只改預期範圍，沒有清掉原始資料。",
     "result": "執行前後可對照，確認只有指定區域被改。",
-    "caption": "VBA 的 Undo 通常不可靠，測試檔是基本保護。",
+    "caption": "不能依賴 Undo 復原 VBA 已做的變更，先用測試檔或備份。",
     "panels": [
      {
       "title": "執行前/後",

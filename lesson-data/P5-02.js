@@ -68,6 +68,9 @@ export const CONTENT = {
     "code": [
      "Sub SafeRun()",
      "Dim failed As Boolean",
+     "Dim savedEvents As Boolean, savedScreen As Boolean",
+     "savedEvents = Application.EnableEvents",
+     "savedScreen = Application.ScreenUpdating",
      "On Error GoTo ErrHandler",
      "Application.ScreenUpdating = False",
      "Application.EnableEvents = False",
@@ -75,8 +78,8 @@ export const CONTENT = {
      "",
      "CleanUp:",
      "On Error GoTo 0",
-     "Application.EnableEvents = True",
-     "Application.ScreenUpdating = True",
+     "Application.EnableEvents = savedEvents",
+     "Application.ScreenUpdating = savedScreen",
      "If Not failed Then MsgBox \"完成\"",
      "Exit Sub",
      "",
@@ -111,12 +114,19 @@ export const CONTENT = {
     "code": [
      "' ⚠️ 這段放在「工作表」模組，不是一般模組",
      "Private Sub Worksheet_Change(ByVal Target As Range)",
-     "' 當 A 欄被修改時，自動在 B 欄記錄時間",
-     "If Target.Column = 1 Then",
+     "Dim changed As Range, c As Range",
+     "Dim priorEvents As Boolean",
+     "Set changed = Intersect(Target, Me.Columns(1))",
+     "If changed Is Nothing Then Exit Sub",
+     "priorEvents = Application.EnableEvents",
+     "On Error GoTo CleanUp",
      "Application.EnableEvents = False",
-     "Target.Offset(0, 1).Value = Now()",
-     "Application.EnableEvents = True",
-     "End If",
+     "For Each c In changed.Cells",
+     "Me.Cells(c.Row, 2).Value = Now",
+     "Next c",
+     "CleanUp:",
+     "Application.EnableEvents = priorEvents",
+     "If Err.Number <> 0 Then MsgBox Err.Description",
      "End Sub"
     ],
     "tip": "💡 事件程式碼放在工作表模組；事件裡改格子時要暫停 EnableEvents，避免自己觸發自己"
@@ -162,17 +172,25 @@ export const CONTENT = {
     "title": "微任務 8：定時執行巨集",
     "time": "⏱ 2 分鐘",
     "code": [
+     "' 貼到標準模組；Private 宣告要放在模組最上方",
+     "Private nextRun As Date",
+     "Private timerActive As Boolean",
      "Sub StartTimer()",
-     "Application.OnTime Now + TimeValue(\"00:01:00\"), \"MyTask\"",
+     "If timerActive Then Exit Sub",
+     "nextRun = Now + TimeSerial(0, 1, 0)",
+     "Application.OnTime nextRun, \"MyTask\"",
+     "timerActive = True",
      "End Sub",
      "Sub MyTask()",
-     "' 每分鐘執行的工作",
-     "Range(\"A1\").Value = Now()",
-     "StartTimer  ' 再次設定下次執行",
+     "timerActive = False",
+     "Range(\"A1\").Value = Now",
+     "StartTimer",
      "End Sub",
      "Sub StopTimer()",
-     "Application.OnTime Now + TimeValue(\"00:01:00\"), \"MyTask\", , False",
-     "End Sub"
+     "If Not timerActive Then Exit Sub",
+     "Application.OnTime nextRun, \"MyTask\", , False",
+     "timerActive = False",
+     "End Sub
     ],
     "tip": "💡 Application.OnTime 可以排程定時執行。StopTimer 停止"
    }
@@ -181,7 +199,7 @@ export const CONTENT = {
    {
     "num": 1,
     "difficulty": "🟢 暖身",
-    "desc": "建立 Dictionary：用 CreateObject(\"Scripting.Dictionary\") → 把 A 欄的值當 Key 計數 → 結果寫到 D:E 欄"
+    "desc": "Mac：用 VBA Collection（或 UNIQUE 函式）取得 A 欄不重複的值 → 用 COUNTIF 計數 → 結果寫到 D:E 欄；Windows 可改練 Scripting.Dictionary"
    },
    {
     "num": 2,
@@ -201,7 +219,7 @@ export const CONTENT = {
    {
     "num": 5,
     "difficulty": "🟡 變化",
-    "desc": "用 Dictionary 做去重：讀取 A 欄 → 只保留不重複的值 → 寫到新工作表"
+    "desc": "Mac 用 UNIQUE 或 VBA Collection：讀取 A 欄的實際資料範圍 → 在新表輸出不重複的值。Windows 可另練字典。"
    },
    {
     "num": 6,
@@ -341,9 +359,9 @@ export const DEMOS = [
         "1"
        ],
        [
-        "行政",
-        "76000",
-        "1"
+        "（其他部門）",
+        "…",
+        "…
        ]
       ]
      }

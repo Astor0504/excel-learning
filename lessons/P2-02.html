@@ -40,7 +40,7 @@
     <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">XLOOKUP / VLOOKUP / INDEX+MATCH：跨表查資料的命脈函數</p></div>
     <div id="cheatInline"></div>
     <article class="md-body">
-    <p style="font-size:18px;color:var(--muted);line-height:1.7">查找比對不是先背 VLOOKUP，而是先搞清楚：你拿什麼值去找？去哪一欄找？要回傳哪一欄？找不到時怎麼顯示？</p><h2>先分 4 種查找情境</h2><table><caption class="lesson-caption">先判斷環境與資料方向，再選工具</caption><thead><tr><th>你的情境</th><th>優先用</th><th>一句提醒</th></tr></thead><tbody><tr><td>Microsoft 365 / Excel 2021 以上</td><td>XLOOKUP</td><td>查找欄和回傳欄分開寫，不用數第幾欄</td></tr><tr><td>舊版 Excel 或要相容舊檔</td><td>INDEX + MATCH</td><td>穩、可往左查，是舊版環境的專業備案</td></tr><tr><td>維護既有 VLOOKUP 公式</td><td>VLOOKUP</td><td>確認第四參數是 FALSE / 0，且查找欄在表格最左邊</td></tr><tr><td>找不到資料時不能出錯</td><td>XLOOKUP 第 4 參數 / IFERROR</td><td>不要讓 #N/A 直接出現在要交付的報表裡</td></tr></tbody></table>
+    <p style="font-size:18px;color:var(--muted);line-height:1.7">查找比對不是先背 VLOOKUP，而是先搞清楚：你拿什麼值去找？去哪一欄找？要回傳哪一欄？找不到時怎麼顯示？</p><h2>先分 4 種查找情境</h2><table><caption class="lesson-caption">先判斷環境與資料方向，再選工具</caption><thead><tr><th>你的情境</th><th>優先用</th><th>一句提醒</th></tr></thead><tbody><tr><td>Microsoft 365 / Excel 2021 以上</td><td>XLOOKUP</td><td>查找欄和回傳欄分開寫，不用數第幾欄</td></tr><tr><td>舊版 Excel 或要相容舊檔</td><td>INDEX + MATCH</td><td>穩、可往左查，是舊版環境的專業備案</td></tr><tr><td>維護既有 VLOOKUP 公式</td><td>VLOOKUP</td><td>確認第四參數是 FALSE / 0，且查找欄在表格最左邊</td></tr><tr><td>找不到資料時不能出錯</td><td>XLOOKUP 第 4 參數 / IFERROR</td><td>若只想處理查無資料，優先用 XLOOKUP 的第 4 參數；舊檔用 IFERROR 前先檢查公式，避免遮掉 #REF! 等錯誤</td></tr></tbody></table>
 <h2>語法起手式</h2><pre><code class="lang-excel"># 新版主路線：用產品代碼查產品名稱
 =XLOOKUP(A2, 商品表!A:A, 商品表!B:B, &quot;查無此商品&quot;)
 
@@ -53,7 +53,7 @@
 # 找不到時不要直接露出 #N/A
 =IFERROR(VLOOKUP(A2, 商品表!A:E, 2, FALSE), &quot;查無此商品&quot;)</code></pre>
 <h2>3 個最容易搞混的地方</h2>
-<h3>VLOOKUP 的第四參數不要省略</h3><p>職場查商品、員工、客戶代碼時，幾乎都要精確比對。第四參數請填 FALSE 或 0；省略時會變成模糊比對，資料沒排序時很容易回傳錯人。</p>
+<h3>VLOOKUP 的第四參數不要省略</h3><p>職場查商品、員工、客戶代碼時，幾乎都要精確比對。第四參數請填 FALSE 或 0；省略時預設為 TRUE（近似比對），要求第一欄遞增排序。即使已排序，代碼不存在時仍可能取到其他人的資料。</p>
 <h3>VLOOKUP 的欄位號會被插欄弄壞</h3><p>=VLOOKUP(A2, A:E, 4, FALSE) 的 4 是手動數出來的。中間插入或刪除欄位後，公式可能還能算，但回傳的欄位已經錯了。</p>
 <h3>INDEX + MATCH 不是舊工具，而是備援思路</h3><p>MATCH 先找相對位置，INDEX 再依位置取值。這個拆法讓你可以往左查，也更容易理解查找公式到底在做什麼。</p>
 <h2>實戰範例：同一張商品表的 4 種任務</h2><pre><code class="lang-excel"># A欄=產品代碼，B欄=產品名稱，D欄=單價，E欄=庫存
@@ -76,7 +76,7 @@
 <ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.8">
 <li><b>切換絕對/相對參照</b>：Excel 用 ⌘ T，WPS 用 F4</li>
 <li><b>陣列公式</b>：Excel 用 ⌘ ⇧ ↩，WPS 用 Ctrl + Shift + Enter</li>
-<li>WPS 也支援 VLOOKUP/XLOOKUP（需 WPS 2022+）</li>
+<li>WPS 可用 VLOOKUP；XLOOKUP 視版本而定，找不到時改用 INDEX + MATCH</li>
 </ul>
 </div>
 
