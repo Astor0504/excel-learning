@@ -2755,7 +2755,6 @@ function a11yTrapTab(container, e){
         headers: { 'Content-Type': 'application/json' },
         signal: ctrl.signal,
         body: JSON.stringify({
-          model: 'claude-haiku-4-5',
           max_tokens: 1024,
           system: sysPrompt,
           messages: messages
