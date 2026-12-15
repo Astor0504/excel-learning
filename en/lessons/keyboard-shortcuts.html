@@ -38,16 +38,16 @@
 <h2 id="choose">Shortcuts to learn first</h2>
 <div class="table-scroll"><table><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>Save</td><td>Ctrl + S</td><td>⌘ + S</td></tr><tr><td>Undo</td><td>Ctrl + Z</td><td>⌘ + Z</td></tr><tr><td>Redo</td><td>Ctrl + Y</td><td>⌘ + Y or ⌘ + Shift + Z</td></tr><tr><td>Find</td><td>Ctrl + F</td><td>⌘ + F</td></tr><tr><td>Jump to the edge of the data</td><td>Ctrl + arrow key</td><td>⌘ + arrow key</td></tr><tr><td>Select to the edge of the data</td><td>Ctrl + Shift + arrow key</td><td>⌘ + Shift + arrow key</td></tr><tr><td>Select the whole column</td><td>Ctrl + Space</td><td>Control + Space</td></tr><tr><td>Select the whole row</td><td>Shift + Space</td><td>Shift + Space</td></tr><tr><td>Insert cells, rows or columns</td><td>Ctrl + Shift + =</td><td>Control + Shift + =</td></tr><tr><td>Delete cells, rows or columns</td><td>Ctrl + −</td><td>⌘ + − or Control + −</td></tr><tr><td>Edit the active cell</td><td>F2</td><td>F2 (Fn + F2 on many laptops)</td></tr><tr><td>Fill down</td><td>Ctrl + D</td><td>⌘ + D or Control + D</td></tr><tr><td>Format cells</td><td>Ctrl + 1</td><td>⌘ + 1 or Control + 1</td></tr></tbody></table></div>
 <h2 id="drill">A 10-minute drill</h2>
-<p>Open any list with at least 20 rows and try to keep your hands off the mouse.</p><ol>
+<p>Use a blank practice sheet: put a header in A1 and at least 20 names in A2 downward, with no gaps or other data. Try to keep your hands off the mouse.</p><ol>
 <li>Click the first cell, then jump to the bottom of the list and back to the top.</li>
 <li>Select the whole first column of data with Shift and the jump shortcut.</li>
-<li>Select a row with Shift + Space, then insert a new row above it.</li>
-<li>Type a value in the new row, press F2 and change part of it.</li>
-<li>Type a simple formula such as <code>=A2</code> in the first empty column, select it with the cells below, then fill down.</li>
-<li>Search for a name with Find to confirm that your new row is there.</li></ol>
+<li>Click A2, press Shift + Space to select row 2, then insert a new row above it.</li>
+<li>In the new A2, type a unique practice name and press Enter. Select A2 again, press F2, change one letter and press Enter.</li>
+<li>In B2, type <code>=A2</code>. Select B2 down to the row beside the last name, then fill down. Each result should match the name on its left.</li>
+<li>Use Find to locate the name you edited in A2. Then select only row 2 and use the delete shortcut to remove the test row.</li></ol>
 <h2 id="mistakes">When a shortcut doesn’t work</h2>
 <h3>F2 changes the brightness instead of editing the cell</h3><p>Many laptops use the top row for brightness and volume. Hold <kbd>Fn</kbd> while you press <kbd>F2</kbd>, or change the function-key setting in your system settings.</p>
-<h3>The arrow keys scroll the sheet</h3><p>Scroll Lock is probably on. Press <kbd>Scroll Lock</kbd> on a Windows keyboard, or turn it off in the On-Screen Keyboard if your laptop doesn’t have the key. On a Mac, Microsoft lists <kbd>Shift</kbd> + <kbd>F14</kbd> as the toggle.</p>
+<h3>The arrow keys scroll the sheet</h3><p>Scroll Lock is probably on. Press <kbd>Scroll Lock</kbd> on a Windows keyboard, or turn it off in the On-Screen Keyboard if your laptop doesn’t have the key. On a Mac, Microsoft lists <kbd>Shift</kbd> + <kbd>F14</kbd> as the toggle. A MacBook keyboard has no F14, so you may need an external keyboard.</p>
 <h3>The shortcut opens something else</h3><p>On a Mac, the system or another app may already use the same keys. <kbd>Control</kbd> + <kbd>Space</kbd>, for example, can switch the keyboard language. Change the conflicting shortcut in System Settings, under Keyboard.</p>
 
 <h2 id="versions">Which versions work?</h2>
@@ -58,7 +58,7 @@
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 6 correct</p>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
-<p class="xc-task-desc" id="q1">You are at the top of a 5,000-row list and need the last row.</p>
+<p class="xc-task-desc" id="q1">You are in the first cell of a column with 5,000 filled cells and nothing blank below it. You need the last one.</p>
 <form class="en-choices"><fieldset aria-labelledby="q1"><label><input type="radio" name="q1" value="0"><span>Ctrl + ↓  /  ⌘ + ↓</span></label><label><input type="radio" name="q1" value="1"><span>Shift + ↓</span></label><label><input type="radio" name="q1" value="2"><span>Ctrl + D  /  ⌘ + D</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>You want to jump, not select or fill.</p></details>
@@ -66,7 +66,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
-<p class="xc-task-desc" id="q2">A list has a blank cell halfway down. You press Ctrl + ↓ (⌘ + ↓ on a Mac) from the top. Where do you land?</p>
+<p class="xc-task-desc" id="q2">A1:A20 contains names except for a blank in A10. You start in A1 and press Ctrl + ↓ (⌘ + ↓ on a Mac). Where do you land?</p>
 <form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>On the last row of the list</span></label><label><input type="radio" name="q2" value="1"><span>On the last filled cell before the gap</span></label><label><input type="radio" name="q2" value="2"><span>On the last row of the worksheet</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>The shortcut stops at an edge.</p></details>

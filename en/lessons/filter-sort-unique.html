@@ -45,19 +45,19 @@
 =FILTER(A2:E9,(B2:B9=&quot;Sales&quot;)*(E2:E9&gt;=90),&quot;No results&quot;)
 
 # Sort by column 5, largest first (1 = ascending, -1 = descending)
-=SORT(FILTER(A2:E9,B2:B9=&quot;Sales&quot;,&quot;No results&quot;),5,-1)
+=IF(COUNTIF(B2:B9,&quot;Sales&quot;)=0,&quot;No results&quot;,SORT(FILTER(A2:E9,B2:B9=&quot;Sales&quot;),5,-1))
 
 # Departments, each listed once, in alphabetical order
 =SORT(UNIQUE(B2:B9))
 
-# Everything that spills from H2
-=COUNTA(H2#)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+# Enter the sorted department formula above in H2. In J2, count its entries:
+=COUNTA(H2#)</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="hash">Use the whole list with #</h2>
 <p><code>H2#</code> means “the list that starts in H2, however long it is”. Use it in another formula, or as the source of a drop-down list: choose List in Data Validation and type <code>=H2#</code>. The drop-down then grows and shrinks with your data.</p>
 <h2 id="mistakes">What the errors mean</h2>
-<h3>#SPILL!</h3><p>Something is in the way. Click the formula and Excel outlines the cells it needs; clear them and the list appears. You also get this error inside a table, because tables can’t hold formulas that spill. Put the formula next to the table.</p>
+<h3>#SPILL!</h3><p>Something is in the way. Click the formula and Excel outlines the cells it needs. If existing data is in the way, move the formula to a clear area or move that data somewhere safe. Merged cells also cause this error. You also get this error inside a table, because tables can’t hold formulas that spill. Put the formula next to the table.</p>
 <h3>#CALC!</h3><p><code>FILTER</code> found nothing and you didn’t say what to show. Add a third argument such as <code>"No results"</code>.</p>
-<h3>#NAME?</h3><p>This version of Excel doesn’t have the function. Someone with Excel 2019 can open the file, but the formula won’t recalculate there.</p>
+<h3>#NAME?</h3><p>Check the spelling of the function and of any names first. Another cause is a function your version of Excel doesn’t have. Someone with Excel 2019 can open the file, but the formula won’t recalculate there.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>FILTER, SORT, UNIQUE and SEQUENCE need Excel 2021 or later, or Microsoft 365. TAKE needs Excel 2024 or Microsoft 365. Google Sheets has FILTER and SORT as well, but the arguments are different, so these formulas need small changes there.</p>
@@ -75,13 +75,13 @@
 </section>
 <section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,C2:C9&gt;=60000,\&quot;No results\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
-<p class="xc-task-desc" id="q2">List everyone who earns 60000 or more. Show “No results” if there is nobody.</p>
+<p class="xc-task-desc" id="q2">Return all five columns for everyone who earns 60000 or more. Show “No results” if there is nobody.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Only the condition changes.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,C2:C9&gt;=60000,&quot;No results&quot;)</code> lists Sofia, Maya, Zoe and Ivan.</p><p>FILTER keeps the original order.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=SORT(A2:E9,3,-1)&quot;]">
+<section class="xc-task" data-answers="[&quot;=SORT(A2:E9,3,-1)&quot;,&quot;=SORTBY(A2:E9,C2:C9,-1)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
 <p class="xc-task-desc" id="q3">Sort the whole list by salary, highest first.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -89,7 +89,7 @@
 <details class="en-more"><summary>Hint</summary><p>Salary is column 3 of the range.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=SORT(A2:E9,3,-1)</code> lists Zoe, Maya, Sofia, Ivan, Emma, Owen, Liam and Noah.</p><p>The number is the position inside the range, not the worksheet column.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=SORT(UNIQUE(B2:B9))&quot;]">
+<section class="xc-task" data-answers="[&quot;=SORT(UNIQUE(B2:B9))&quot;,&quot;=UNIQUE(SORT(B2:B9))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
 <p class="xc-task-desc" id="q4">List each department once, in alphabetical order.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -99,7 +99,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,(B2:B9=\&quot;Sales\&quot;)*(E2:E9&gt;=90),\&quot;No results\&quot;)&quot;,&quot;=FILTER(A2:E9,(E2:E9&gt;=90)*(B2:B9=\&quot;Sales\&quot;),\&quot;No results\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
-<p class="xc-task-desc" id="q5">List the people in Sales with a score of 90 or more. Show “No results” if there is nobody.</p>
+<p class="xc-task-desc" id="q5">Return all five columns for the people in Sales with a score of 90 or more. Show “No results” if there is nobody.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Put each test in parentheses and multiply them.</p></details>
@@ -107,15 +107,15 @@
 </section>
 <section class="xc-task" data-answers="[&quot;=FILTER(A2:E9,(B2:B9=\&quot;Sales\&quot;)+(E2:E9&gt;=90),\&quot;No results\&quot;)&quot;,&quot;=FILTER(A2:E9,(E2:E9&gt;=90)+(B2:B9=\&quot;Sales\&quot;),\&quot;No results\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
-<p class="xc-task-desc" id="q6">List the people who are in Sales or have a score of 90 or more. Show “No results” if there is nobody.</p>
+<p class="xc-task-desc" id="q6">Return all five columns for the people who are in Sales or have a score of 90 or more. Show “No results” if there is nobody.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Add the tests instead.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=FILTER(A2:E9,(B2:B9=&quot;Sales&quot;)+(E2:E9&gt;=90),&quot;No results&quot;)</code> lists Emma, Sofia, Maya and Zoe.</p><p>FILTER keeps any row where the sum isn’t zero, so nobody is listed twice.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=TAKE(SORT(A2:E9,5,-1),3)&quot;]">
+<section class="xc-task" data-answers="[&quot;=TAKE(SORT(A2:E9,5,-1),3)&quot;,&quot;=TAKE(SORTBY(A2:E9,E2:E9,-1),3)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>
-<p class="xc-task-desc" id="q7">Show the three people with the highest scores, best first.</p>
+<p class="xc-task-desc" id="q7">In Excel 2024 or Microsoft 365, return all five columns for the three people with the highest scores, best first.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Sort by column 5, then keep 3 rows.</p></details>

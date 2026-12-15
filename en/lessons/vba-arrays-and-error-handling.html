@@ -39,10 +39,18 @@
 <div class="table-scroll"><table><thead><tr><th>The problem</th><th>The technique</th></tr></thead><tbody><tr><td>The macro takes minutes</td><td>Read and write whole ranges with an array</td></tr><tr><td>You need each value once</td><td>A Collection, or a Dictionary on Windows</td></tr><tr><td>Excel stays frozen or silent after an error</td><td>Error handling with a clean-up section</td></tr><tr><td>Something should happen when a cell changes</td><td>A worksheet event</td></tr></tbody></table></div>
 <h2 id="arrays">Use an array for speed</h2>
 <pre tabindex="0"><code>Sub DoubleAmounts()
+    ' Needs a sheet named Practice in this workbook, with B2:B10000 empty
+    Dim ws As Worksheet
     Dim data As Variant
     Dim i As Long
 
-    data = Range(&quot;A2:A10000&quot;).Value      ' read everything once
+    Set ws = ThisWorkbook.Worksheets(&quot;Practice&quot;)
+    If Application.CountA(ws.Range(&quot;B2:B10000&quot;)) &gt; 0 Then
+        MsgBox &quot;Output cells are not empty. No changes made.&quot;
+        Exit Sub
+    End If
+
+    data = ws.Range(&quot;A2:A10000&quot;).Value   ' read everything once
 
     For i = 1 To UBound(data, 1)
         If IsNumeric(data(i, 1)) And Not IsEmpty(data(i, 1)) Then
@@ -50,18 +58,28 @@
         End If
     Next i
 
-    Range(&quot;B2:B10000&quot;).Value = data      ' write everything once
-End Sub</code></pre><p>Try it on a copy. The macro overwrites B2:B10000 on the active sheet, and Undo won’t bring the old values back.</p><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range of two or more cells has two dimensions and starts at 1, even if the range is one column wide. A single cell gives you a plain value instead.</p>
+    ws.Range(&quot;B2:B10000&quot;).Value = data   ' write everything once
+End Sub</code></pre><p>Try it in a new .xlsm workbook: name a blank sheet Practice, type test amounts in A2:A10 and leave column B empty. The macro writes to B2:B10000 on that sheet and stops if column B already has data, because Undo won’t bring old values back. Numbers are doubled, and anything else is copied unchanged.</p><p>Reading or writing a cell is slow compared with a calculation. An array moves the entire range into memory in one step. An array that comes from a range of two or more cells has two dimensions and starts at 1, even if the range is one column wide. A single cell gives you a plain value instead.</p>
 <h2 id="unique">List unique values on Windows and Mac</h2>
 <pre tabindex="0"><code>Function UniqueValues(source As Range) As Collection
     Dim result As New Collection
     Dim cell As Range
 
-    On Error Resume Next                 ' a repeated key causes an error we can ignore
+    Dim errCode As Long
+    Dim errText As String
+
     For Each cell In source.Cells
-        If Len(cell.Value) &gt; 0 Then result.Add cell.Value, CStr(cell.Value)
+        If IsError(cell.Value) Then Err.Raise vbObjectError + 1, , &quot;Error value in &quot; &amp; cell.Address
+        If Len(cell.Value) &gt; 0 Then
+            On Error Resume Next         ' only a repeated key (error 457) is safe to ignore
+            Err.Clear
+            result.Add cell.Value, CStr(cell.Value)
+            errCode = Err.Number
+            errText = Err.Description
+            On Error GoTo 0              ' normal error handling again
+            If errCode &lt;&gt; 0 And errCode &lt;&gt; 457 Then Err.Raise errCode, , errText
+        End If
     Next cell
-    On Error GoTo 0                      ' normal error handling from here on
 
     Set UniqueValues = result
 End Function
@@ -72,7 +90,12 @@ End Sub</code></pre><p>You will often see <code>CreateObject("Scripting.Dictiona
 <h2 id="errors">Restore the settings when something fails</h2>
 <pre tabindex="0"><code>Sub SafeMacro()
     Dim failed As Boolean
+    Dim restoreFailed As Boolean
+    Dim prevEvents As Boolean
+    Dim prevScreen As Boolean
 
+    prevEvents = Application.EnableEvents
+    prevScreen = Application.ScreenUpdating
     On Error GoTo HandleError
     Application.ScreenUpdating = False
     Application.EnableEvents = False
@@ -80,9 +103,13 @@ End Sub</code></pre><p>You will often see <code>CreateObject("Scripting.Dictiona
     ' your main code goes here
 
 CleanUp:
+    On Error Resume Next                 ' try every restore, even if one fails
+    Application.EnableEvents = prevEvents
+    If Err.Number &lt;&gt; 0 Then restoreFailed = True: Err.Clear
+    Application.ScreenUpdating = prevScreen
+    If Err.Number &lt;&gt; 0 Then restoreFailed = True: Err.Clear
     On Error GoTo 0                      ' an error from here on must not jump back
-    Application.EnableEvents = True
-    Application.ScreenUpdating = True
+    If restoreFailed Then MsgBox &quot;Check the event and display settings.&quot;
     If Not failed Then MsgBox &quot;Finished&quot;
     Exit Sub
 
@@ -90,19 +117,26 @@ HandleError:
     failed = True
     MsgBox &quot;Something went wrong: &quot; &amp; Err.Description
     Resume CleanUp
-End Sub</code></pre><p>The clean-up section runs after success and after failure. <code>On Error GoTo 0</code> at its start prevents an endless loop if the clean-up itself fails. The <code>failed</code> variable is there for a reason: <code>Resume</code> resets <code>Err</code>, so a test such as <code>If Err.Number = 0</code> in the clean-up section would report success after every error.</p>
+End Sub</code></pre><p>The clean-up section runs after success and after failure. It saves the settings first and puts each one back separately, so one failure doesn’t skip the other. Then <code>On Error GoTo 0</code> turns local error handling off, which prevents an endless loop. The <code>failed</code> variable is there for a reason: <code>Resume</code> resets <code>Err</code>, so a test such as <code>If Err.Number = 0</code> in the clean-up section would report success after every error.</p>
 <h2 id="events">React when a cell changes</h2>
 <pre tabindex="0"><code>' Goes in the sheet's own module, not in a normal module
 Private Sub Worksheet_Change(ByVal Target As Range)
     If Intersect(Target, Me.Range(&quot;A2:A500&quot;)) Is Nothing Then Exit Sub
     If Target.CountLarge &gt; 1 Then Exit Sub
 
-    On Error GoTo Done
+    If IsEmpty(Target.Value) Then Exit Sub                       ' the cell was cleared
+    If Not IsEmpty(Target.Offset(0, 1).Value) Then Exit Sub      ' keep an existing value or formula
+
+    On Error GoTo WriteFailed
     Application.EnableEvents = False
     Target.Offset(0, 1).Value = Now
-Done:
     Application.EnableEvents = True
-End Sub</code></pre><p>This adds the date and time next to a cell when someone edits column A. Save the workbook as .xlsm, and turn events off before a macro changes a cell. Otherwise its own change starts the event again.</p>
+    Exit Sub
+
+WriteFailed:
+    Application.EnableEvents = True
+    MsgBox &quot;Check the timestamp cell: &quot; &amp; Err.Description
+End Sub</code></pre><p>On a practice sheet, enter one value at a time in A2:A500. The macro writes the date and time in the empty cell to its right, the first time only. It does nothing if you clear a cell, edit several cells at once or the right-hand cell already has something in it, and it doesn’t run when formulas recalculate. Save the workbook as .xlsm, and turn events off before a macro changes a cell. Otherwise its own change starts the event again.</p>
 <h2 id="mistakes">Before you give it to someone else</h2>
 <h3>Test the cases that fail</h3><p>Run it on an empty sheet, with a missing sheet and with text where a number should be. Then check that Excel still responds normally.</p>
 <h3>Events have stopped working</h3><p>A macro probably stopped while <code>EnableEvents</code> was False. Open the Immediate window in the editor, type <code>Application.EnableEvents = True</code> and press Enter.</p>
@@ -132,7 +166,7 @@ End Sub</code></pre><p>This adds the date and time next to a cell when someone e
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
-<p class="xc-task-desc" id="q3">Why does the clean-up section turn EnableEvents back on?</p>
+<p class="xc-task-desc" id="q3">Events were on before the macro started. Why must the clean-up section turn them back on?</p>
 <form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>It makes the macro run twice</span></label><label><input type="radio" name="q3" value="1"><span>Otherwise events stay off after the macro ends</span></label><label><input type="radio" name="q3" value="2"><span>It saves the file</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Does Excel reset it for you?</p></details>

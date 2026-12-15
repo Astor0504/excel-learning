@@ -36,22 +36,23 @@
 <article class="md-body">
 <p class="en-intro">Logic functions let each row decide what it should show. Before you type anything, work out which kind of decision you are making.</p>
 <h2 id="choose">Four kinds of decisions</h2>
-<div class="table-scroll"><table><thead><tr><th>What you are checking</th><th>Function</th><th>Remember</th></tr></thead><tbody><tr><td>One condition that is true or false</td><td>IF</td><td>If this, then that, otherwise something else</td></tr><tr><td>Several cut-offs for the same value</td><td>IFS</td><td>Checks from left to right and stops at the first match</td></tr><tr><td>More than one condition at once</td><td>AND / OR</td><td>AND needs every test to pass; OR needs at least one</td></tr><tr><td>A fixed value that maps to a fixed result</td><td>SWITCH</td><td>Good for department codes, status codes and month numbers</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>What you are checking</th><th>Function</th><th>Remember</th></tr></thead><tbody><tr><td>One condition that is true or false</td><td>IF</td><td>If this, then that, otherwise something else</td></tr><tr><td>Several cut-offs for the same value</td><td>IFS</td><td>Tests in order and uses the result of the first TRUE test</td></tr><tr><td>More than one condition at once</td><td>AND / OR</td><td>AND needs every test to pass; OR needs at least one</td></tr><tr><td>A fixed value that maps to a fixed result</td><td>SWITCH</td><td>Good for department codes, status codes and month numbers</td></tr></tbody></table></div>
 <h2 id="syntax">The syntax</h2>
-<pre tabindex="0"><code># One condition
+<pre tabindex="0"><code># One condition (here B2 is a score)
 =IF(B2&gt;=60,&quot;Pass&quot;,&quot;Fail&quot;)
 
 # Several cut-offs, highest first
 =IFS(B2&gt;=90,&quot;A&quot;,B2&gt;=80,&quot;B&quot;,B2&gt;=70,&quot;C&quot;,TRUE,&quot;F&quot;)
 
 # Combined conditions, wrapped in IF
+# For AND, B2 and C2 are scores. For OR, D2 is a member status and E2 is spending.
 =IF(AND(B2&gt;=60,C2&gt;=60),&quot;Passed both&quot;,&quot;Retake&quot;)
 =IF(OR(D2=&quot;VIP&quot;,E2&gt;10000),&quot;Discount&quot;,&quot;Full price&quot;)
 
-# Fixed values
-=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;IT&quot;,&quot;IT&quot;,&quot;Other&quot;)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+# Fixed values (here B2 is a department name)
+=SWITCH(B2,&quot;Sales&quot;,&quot;SLS&quot;,&quot;Finance&quot;,&quot;FIN&quot;,&quot;IT&quot;,&quot;IT&quot;,&quot;Other&quot;)</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="mistakes">Three things people mix up</h2>
-<h3>The order of conditions in IFS</h3><p><code>IFS</code> returns the first match and ignores the rest. If you test <code>B2&gt;=70</code> before <code>B2&gt;=90</code>, a score of 95 gets a C. Start with the strictest cut-off.</p><p>Take a score of 85 with the formula above. <code>85&gt;=90</code> is FALSE, so Excel moves on. <code>85&gt;=80</code> is TRUE, so it returns B and never checks the 70 cut-off.</p>
+<h3>The order of conditions in IFS</h3><p><code>IFS</code> uses the first TRUE condition to choose the result. If you test <code>B2&gt;=70</code> before <code>B2&gt;=90</code>, a score of 95 gets a C. Start with the strictest cut-off.</p><p>Take a score of 85 with the formula above. <code>85&gt;=90</code> is FALSE, so Excel moves on. <code>85&gt;=80</code> is TRUE, so the result is B, even though 85 also meets the 70 cut-off.</p>
 <h3>What TRUE does at the end of IFS</h3><p>The final <code>TRUE</code> means “everything else”. Without it, a value that matches none of the conditions returns <code>#N/A</code>. In <code>SWITCH</code>, a last value on its own does the same job.</p>
 <h3>SWITCH matches exact values</h3><p><code>SWITCH</code> is tidy for “Sales becomes SLS”. For ranges such as “90 or more”, use <code>IFS</code>.</p>
 
@@ -61,7 +62,7 @@
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employee reviews</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Salary</strong></td><td><strong>Score</strong></td><td><strong>Days present</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>Sales</td><td>55000</td><td>88</td><td>22</td></tr><tr><th scope="row">3</th><td>Liam</td><td>Finance</td><td>48000</td><td>72</td><td>20</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>Sales</td><td>68000</td><td>95</td><td>23</td></tr><tr><th scope="row">5</th><td>Noah</td><td>HR</td><td>42000</td><td>65</td><td>18</td></tr><tr><th scope="row">6</th><td>Maya</td><td>IT</td><td>75000</td><td>91</td><td>22</td></tr><tr><th scope="row">7</th><td>Owen</td><td>Finance</td><td>52000</td><td>79</td><td>21</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
-<section class="xc-task" data-answers="[&quot;=IF(D2&gt;=80,\&quot;Good\&quot;,\&quot;Needs work\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=IF(D2&gt;=80,\&quot;Good\&quot;,\&quot;Needs work\&quot;)&quot;,&quot;=IF(D2&lt;80,\&quot;Needs work\&quot;,\&quot;Good\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
 <p class="xc-task-desc" id="q1">For Emma (row 2), show “Good” if the score is 80 or more, otherwise “Needs work”.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -69,7 +70,7 @@
 <details class="en-more"><summary>Hint</summary><p>IF(test, value if true, value if false)</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=IF(D2&gt;=80,&quot;Good&quot;,&quot;Needs work&quot;)</code> returns <strong>Good</strong></p><p>Emma scored 88, so the test is TRUE and IF returns the first result.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=IF(C2&gt;=60000,\&quot;High\&quot;,\&quot;Standard\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=IF(C2&gt;=60000,\&quot;High\&quot;,\&quot;Standard\&quot;)&quot;,&quot;=IF(C2&lt;60000,\&quot;Standard\&quot;,\&quot;High\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
 <p class="xc-task-desc" id="q2">For Emma, show “High” if the salary is 60000 or more, otherwise “Standard”.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -77,9 +78,9 @@
 <details class="en-more"><summary>Hint</summary><p>Same shape as before, using column C.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=IF(C2&gt;=60000,&quot;High&quot;,&quot;Standard&quot;)</code> returns <strong>Standard</strong></p><p>55,000 is below the cut-off, so IF returns the second result.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,\&quot;A\&quot;,D2&gt;=75,\&quot;B\&quot;,TRUE,\&quot;C\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,\&quot;A\&quot;,D2&gt;=75,\&quot;B\&quot;,TRUE,\&quot;C\&quot;)&quot;,&quot;=IFS(D2&lt;75,\&quot;C\&quot;,D2&lt;90,\&quot;B\&quot;,TRUE,\&quot;A\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
-<p class="xc-task-desc" id="q3">Grade Emma’s score with IFS: 90 or more is “A”, 75 or more is “B”, anything else is “C”.</p>
+<p class="xc-task-desc" id="q3">Grade Emma’s score with IFS: 90 or more is “A”, at least 75 but below 90 is “B”, and below 75 is “C”.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Put the highest cut-off first and finish with TRUE.</p></details>
@@ -109,15 +110,15 @@
 <details class="en-more"><summary>Hint</summary><p>One passing test is enough.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=IF(OR(B6=&quot;Sales&quot;,D6&gt;=90),&quot;Review&quot;,&quot;Standard&quot;)</code> returns <strong>Review</strong></p><p>Maya isn’t in Sales, but a score of 91 is enough for OR.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,C2*10%,D2&gt;=75,C2*5%,TRUE,0)&quot;,&quot;=IFS(D2&gt;=90,C2*0.1,D2&gt;=75,C2*0.05,TRUE,0)&quot;]">
+<section class="xc-task" data-answers="[&quot;=IFS(D2&gt;=90,C2*10%,D2&gt;=75,C2*5%,TRUE,0)&quot;,&quot;=IFS(D2&gt;=90,C2*0.1,D2&gt;=75,C2*0.05,TRUE,0)&quot;,&quot;=C2*IFS(D2&gt;=90,10%,D2&gt;=75,5%,TRUE,0)&quot;,&quot;=IFS(D2&gt;=90,10%,D2&gt;=75,5%,TRUE,0)*C2&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>
-<p class="xc-task-desc" id="q7">Use IFS to calculate Emma’s bonus: 10% of salary for a score of 90 or more, 5% for 75 or more, otherwise 0.</p>
+<p class="xc-task-desc" id="q7">Use IFS to calculate Emma’s bonus: 10% of salary for a score of 90 or more, 5% for a score of at least 75 but below 90, and 0 otherwise.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>The results can be calculations such as C2*10%.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=IFS(D2&gt;=90,C2*10%,D2&gt;=75,C2*5%,TRUE,0)</code> returns <strong>2,750</strong></p><p>88 falls in the second band, so the result is 55,000 × 5%.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=SWITCH(B2,\&quot;Sales\&quot;,\&quot;SLS\&quot;,\&quot;Finance\&quot;,\&quot;FIN\&quot;,\&quot;Other\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=SWITCH(B2,\&quot;Sales\&quot;,\&quot;SLS\&quot;,\&quot;Finance\&quot;,\&quot;FIN\&quot;,\&quot;Other\&quot;)&quot;,&quot;=SWITCH(B2,\&quot;Finance\&quot;,\&quot;FIN\&quot;,\&quot;Sales\&quot;,\&quot;SLS\&quot;,\&quot;Other\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">8</span></div>
 <p class="xc-task-desc" id="q8">Use SWITCH to turn Emma’s department into a code: Sales is “SLS”, Finance is “FIN”, anything else is “Other”.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>

@@ -38,11 +38,12 @@
 <h2 id="choose">Common cleaning jobs</h2>
 <div class="table-scroll"><table><thead><tr><th>The job</th><th>In Power Query</th><th>Similar to</th></tr></thead><tbody><tr><td>Remove columns or rows you don’t need</td><td>Remove Columns, filters</td><td>Deleting by hand</td></tr><tr><td>Split “Emma Reed, Sales” into two columns</td><td>Split Column</td><td>LEFT, MID and FIND</td></tr><tr><td>Turn month columns into rows</td><td>Unpivot Columns</td><td>Copying and pasting each month</td></tr><tr><td>Stack files that have the same columns</td><td>Append Queries</td><td>Pasting below the last row</td></tr><tr><td>Add columns from another list</td><td>Merge Queries</td><td>XLOOKUP</td></tr></tbody></table></div>
 <h2 id="first">Your first query</h2>
-<ol><li>On the <strong>Data</strong> tab, choose <strong>Get Data</strong> and select a CSV file or workbook.</li><li>Check the preview and choose <strong>Transform Data</strong> to open the editor.</li><li>Remove a column, filter out the blank rows and set the type of each column. Each action appears in the list of applied steps.</li><li>Choose <strong>Close &amp; Load</strong>. The result lands in a new sheet as a table.</li><li>Next month, save the new file under the same name in the same folder, then choose <strong>Data &gt; Refresh All</strong>.</li></ol><p>Don’t type inside the loaded table, because a refresh replaces its contents. Put your own notes and formulas next to it.</p><p>Your source file never changes. Power Query reads it and keeps the cleaned copy in your workbook.</p>
+<ol><li>On the <strong>Data</strong> tab, choose <strong>Get Data</strong> and select a CSV file or workbook.</li><li>Check the preview and choose <strong>Transform Data</strong> to open the editor.</li><li>Check the <strong>Applied Steps</strong> list. If an automatic Changed Type step stripped leading zeros from an ID, remove that step on a practice copy and set the ID column to Text. Then remove a column, filter out the blank rows and set the other types. Each action appears in the list.</li><li>Choose <strong>Close &amp; Load</strong>. The result lands in a new sheet as a table.</li><li>Next month, save the new file under the same name in the same folder, then choose <strong>Data &gt; Refresh All</strong>.</li></ol><p>Don’t type inside the loaded table, because a refresh replaces its contents. Keep your own notes in a separate table with an order ID, and match them by ID, not by row position.</p><p>Your source file never changes. Power Query reads it and keeps the cleaned copy in your workbook.</p>
 <h2 id="folder">Combine a whole folder</h2>
-<p>In Excel for Windows, choose <strong>Get Data &gt; From File &gt; From Folder</strong>. Power Query applies the same steps to every file and stacks the results. When you add a file to the folder, the next refresh includes it.</p><p>Give the folder only the files you want to combine, with the same column names in each one.</p>
+<p>In Excel for Windows, choose <strong>Get Data &gt; From File &gt; From Folder</strong>. Excel lists the files in the folder and its subfolders. Check the list for backups or unrelated files. If you need to remove some, choose <strong>Transform Data</strong> and filter the list. If all the files belong together and have the same columns, choose <strong>Combine &gt; Combine &amp; Transform</strong>, check the sample file and preview, and select OK. Power Query then applies the same steps to every file and stacks the results. Check the rows before you load them. When you add a file to the folder, the next refresh includes it.</p><p>Give the folder only the files you want to combine, with the same column names in each one.</p>
 <h2 id="syntax">What the steps look like as code</h2>
-<pre tabindex="0"><code>let
+<pre tabindex="0"><code>// A separate example. It assumes a workbook table named Orders with a numeric Amount column.
+let
     Source = Excel.CurrentWorkbook(){[Name=&quot;Orders&quot;]}[Content],
     LargeOrders = Table.SelectRows(Source, each [Amount] &gt; 1000),
     Sorted = Table.Sort(LargeOrders, {{&quot;Amount&quot;, Order.Descending}})
@@ -56,7 +57,7 @@ in
 <h3>Dates are read the wrong way around</h3><p>03/04 can be March or April. When you change a column to a date, choose <strong>Using Locale</strong> and pick the country the file comes from.</p>
 
 <h2 id="versions">Which versions work?</h2>
-<p>Power Query is built into Excel 2016 and later for Windows. On a Mac you need Microsoft 365, and fewer sources are available. According to Microsoft’s list, text, CSV and workbook files work on both, but a query on a local folder has to be created in Excel for Windows. Google Sheets doesn’t have Power Query.</p>
+<p>Power Query is built into Excel 2016 and later for Windows. On a Mac you need Microsoft 365, and fewer sources are available. According to Microsoft’s list, text, CSV and workbook files work on both, but Microsoft’s list shows Local Folder only for refresh on a Mac, not for importing. The From Folder steps on this page are for Windows. Google Sheets doesn’t have Power Query.</p>
 <h2 id="practice">Practice</h2>
 <p>Choose the best answer for each situation.</p>
 
@@ -83,7 +84,7 @@ in
 <form class="en-choices"><fieldset aria-labelledby="q3"><label><input type="radio" name="q3" value="0"><span>Append</span></label><label><input type="radio" name="q3" value="1"><span>Merge</span></label><label><input type="radio" name="q3" value="2"><span>Split Column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>You are adding columns by matching an ID.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>Merge</strong></p><p>Merge matches rows on a shared column, much like XLOOKUP.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Merge</strong></p><p>Merge matches rows on a shared column, much like XLOOKUP. If the second list repeats an ID, expanding the result can add rows, so check that each ID appears once first.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>

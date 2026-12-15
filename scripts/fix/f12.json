@@ -1,0 +1,174 @@
+{
+  "id": 12,
+  "slug": "circular-reference",
+  "title": "修琴工時算到自己：找到 Excel 迴圈參照的起點",
+  "seo_title": "Excel 迴圈參照警告怎麼解除？追查合計與跨表公式",
+  "description": "修琴工時加總後為什麼突然出現警告，甚至停在舊數字？從合計框多了一格、兩欄互相引用，到跨表繞回原點，逐步查出並拆開迴圈。",
+  "quick": "先另存副本，選「公式」→「錯誤檢查」旁的箭頭 →「迴圈參照」，點列出的位址。最常見的是合計範圍框到合計格本身。先找出哪個值應該由人填寫，不要靠開啟反覆運算消掉警告。",
+  "causes": [
+    {
+      "h": "合計範圍把自己也算進去了",
+      "check": "修琴紀錄的 B2 到 B4 是各道工序，B5 放總分鐘。若在 B5 寫 =SUM(B2:B5)，Excel 要先知道合計才能求合計。這種情況即使顯示零或之前的值，也不是可信的答案。",
+      "steps": [
+        "只在另開的空白練習檔測試：確認未啟用反覆運算，在 B2、B3、B4 分別填 26、17、9，再到 B5 輸入 =SUM(B2:B5)。如果已跳過警告，改看狀態列；不要在正式資料上製造這個錯誤。",
+        "點 B5 查看公式列，確認合計所用的最後一列。不必重打所有工時；把範圍改成只含三筆明細的 =SUM(B2:B4)。",
+        "若合計也在 B 欄，別換成 =SUM(B:B)，整欄仍包含 B5。下方示範把公式放在表外核對，沒有把迴圈的結果假設成固定數字。"
+      ],
+      "cases": [
+        {
+          "caption": "先確認總分鐘",
+          "head": [
+            "修琴工序",
+            "分鐘"
+          ],
+          "rows": [
+            [
+              "換弦",
+              26
+            ],
+            [
+              "調音",
+              17
+            ],
+            [
+              "試奏",
+              9
+            ]
+          ],
+          "formula": "=SUM(B2:B4)",
+          "expect": 52,
+          "explain": "三道工序共五十二分鐘，和手算相同。把相同公式放在 B5，也沒有讀到 B5。"
+        },
+        {
+          "caption": "移出合計格，卻把小計再加一次",
+          "head": [
+            "修琴工序",
+            "分鐘"
+          ],
+          "rows": [
+            [
+              "換弦",
+              26
+            ],
+            [
+              "調音",
+              17
+            ],
+            [
+              "試奏",
+              9
+            ],
+            [
+              "已記錄的合計",
+              52
+            ]
+          ],
+          "formula": "=SUM(B2:B5)",
+          "expect": 104,
+          "explain": "這個例子在別欄計算，B5 是已知數值，不會形成迴圈；但工時算了兩次。沒有警告也不表示範圍對了。"
+        }
+      ]
+    },
+    {
+      "h": "工資和工時都靠對方算出來",
+      "check": "如果 B2 的分鐘數寫成 =D2/C2，D2 的工資又寫成 =B2*C2，兩條公式單讀都很合理，合在一起卻沒有任何人提供實際工時。",
+      "steps": [
+        "在「公式」選「追蹤前導參照」（Trace Precedents），看目前儲存格需要哪些值。再選「追蹤相依性」（Trace Dependents），找哪些格依賴它。對照紙本工單，決定可以直接輸入的那一欄。",
+        "若按實際分鐘收費，B2 應填計時紀錄，C2 填每分鐘單價，只讓 D2 計算工資。若本來是按件計價，就先和負責人確認規則，不能為了消警告把工時改成零。"
+      ],
+      "cases": [
+        {
+          "caption": "有獨立的計時紀錄，才算得出工資",
+          "head": [
+            "工序",
+            "實測分鐘",
+            "每分鐘單價"
+          ],
+          "rows": [
+            [
+              "校正弦距",
+              34,
+              13
+            ]
+          ],
+          "formula": "=B2*C2",
+          "expect": 442,
+          "explain": "分鐘與費率都來自工單，計算工資不必等工資先出現。"
+        }
+      ]
+    },
+    {
+      "h": "從報價表繞回工單，狀態列卻沒寫格號",
+      "check": "視窗下方只看到「迴圈參照」而沒有位址時，問題可能在另一張工作表。請逐張切換，再從錯誤檢查清單定位。",
+      "steps": [
+        "在副本寫下查到的路徑，例如工單合計讀報價總額，報價總額又讀工單合計。每走一步，就看公式列的工作表名稱與儲存格位址，直到找到重複的一格。",
+        "改成工單只加總明細，報價表只讀工單合計。每修一處都重新檢查清單與狀態列，再改一筆工時試算，確認合計只增加一次。"
+      ],
+      "cases": [],
+      "note": "若是刻意設計、必須反覆試算才能收斂的模型，先確認原作者設定的停止條件。本例只是一般加總，不需要啟用反覆運算。"
+    }
+  ],
+  "prevent": [
+    "輸入欄與合計欄使用不同底色，避免把合計又貼回明細。",
+    "新增工序時，檢查最後一筆是否有納入，合計格本身是否排除。"
+  ],
+  "wps": "",
+  "practice": [
+    {
+      "q": "合計放 B5，明細在 B2 到 B4，哪個範圍正確？",
+      "choices": [
+        "B2:B5",
+        "B2:B4",
+        "B:B"
+      ],
+      "correct": 1,
+      "why": "前後兩個錯誤選項都會把 B5 算進去。"
+    },
+    {
+      "q": "B2 要先看 D2，D2 又先看 B2，該怎麼改？",
+      "choices": [
+        "輸入可靠的實測分鐘，只用公式算工資",
+        "調整小數位數",
+        "把兩條公式搬到不同工作表"
+      ],
+      "correct": 0,
+      "why": "需要獨立來源，換工作表不會切斷依賴。"
+    },
+    {
+      "q": "另一欄把三筆明細和原合計一起相加，怎麼沒有警告？",
+      "choices": [
+        "所有加總都不會迴圈",
+        "零值被忽略",
+        "是重複計算，不一定參照自己"
+      ],
+      "correct": 2,
+      "why": "結果錯誤和存在迴圈是兩件不同的事。"
+    }
+  ],
+  "related": [
+    "P1-02",
+    "P4-03"
+  ],
+  "sources": [
+    {
+      "title": "Remove or allow a circular reference in Excel",
+      "url": "https://support.microsoft.com/en-us/excel/remove-or-allow-a-circular-reference-in-excel"
+    },
+    {
+      "title": "How to fix formula errors in Excel for Mac",
+      "url": "https://support.microsoft.com/en-us/excel/how-to-fix-formula-errors-in-excel-for-mac"
+    },
+    {
+      "title": "Display the relationships between formulas and cells",
+      "url": "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells?ad=us&rs=en-us&ui=en-us"
+    },
+    {
+      "title": "Change formula recalculation, iteration, or precision in Excel",
+      "url": "https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel"
+    },
+    {
+      "title": "在 Excel 中移除或允許迴圈參照",
+      "url": "https://support.microsoft.com/zh-tw/excel/remove-or-allow-a-circular-reference-in-excel"
+    }
+  ]
+}

@@ -39,15 +39,16 @@
 <div class="table-scroll"><table><thead><tr><th>What you want to know</th><th>Function</th><th>Watch out for</th></tr></thead><tbody><tr><td>The total</td><td>SUM</td><td>Ignores text and blank cells in a range</td></tr><tr><td>The average</td><td>AVERAGE</td><td>Skips blanks and text, but includes zeros</td></tr><tr><td>How many entries there are</td><td>COUNT / COUNTA</td><td>COUNT counts numbers only; COUNTA counts every non-empty cell</td></tr><tr><td>The highest, lowest or Nth value</td><td>MAX / MIN / LARGE / SMALL</td><td>Use LARGE or SMALL as soon as the question is about rank</td></tr><tr><td>A typical value when there are outliers</td><td>MEDIAN</td><td>Often fairer than an average for salaries, house prices and bonuses</td></tr></tbody></table></div>
 <h2 id="syntax">The formulas side by side</h2>
 <pre tabindex="0"><code># Column A = sales rep, column B = amount, headers in row 1
+# Enter these formulas in D2:D7, not in A or B, so they don’t count themselves
 =SUM(B:B)              # total sales
 =AVERAGE(B2:B100)      # average sale
 =COUNT(B:B)            # number of sales amounts
 =COUNTA(A:A)-1         # number of names, minus the header
 =MAX(B:B)              # largest sale
-=LARGE(B:B,3)          # third-largest sale</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=LARGE(B:B,3)          # third-largest sale</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="mistakes">Three things people mix up</h2>
-<h3>COUNT or COUNTA?</h3><p><code>COUNT</code> only counts numbers (dates are numbers too). <code>COUNTA</code> counts any cell that isn’t empty, including text and formulas that return an empty string. Use <code>COUNT</code> for “how many amounts were entered?” and <code>COUNTA</code> for “how many people are on the list?”</p>
-<h3>How AVERAGE treats zeros, blanks and text</h3><div class="table-scroll"><table><thead><tr><th>Cell contains</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>0</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>(blank)</td><td>Skipped</td><td>Skipped</td><td>Skipped</td></tr><tr><td>TBD</td><td>Skipped</td><td>Counted</td><td>Skipped</td></tr></tbody></table></div><p>For the values 120000, 0, blank, TBD and 95000, <code>AVERAGE</code> calculates (120000 + 0 + 95000) ÷ 3 = 71,667. A zero is a real value, so it pulls the average down. A blank doesn’t.</p>
+<h3>COUNT or COUNTA?</h3><p><code>COUNT</code> only counts numbers (dates are numbers too). <code>COUNTA</code> counts any cell that isn’t empty, including text and formulas that return an empty string. Use <code>COUNT</code> for “how many amounts were entered?” and <code>COUNTA</code> for “how many entries are on the list?” It equals the number of people only if each person appears once.</p>
+<h3>How AVERAGE treats zeros, blanks and text</h3><div class="table-scroll"><table><thead><tr><th>Cell contains</th><th>COUNT</th><th>COUNTA</th><th>AVERAGE</th></tr></thead><tbody><tr><td>120000</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>0</td><td>Counted</td><td>Counted</td><td>Included</td></tr><tr><td>(blank)</td><td>Skipped</td><td>Skipped</td><td>Skipped</td></tr><tr><td>TBD</td><td>Skipped</td><td>Counted</td><td>Skipped</td></tr></tbody></table></div><p>For the values 120000, 0, blank, TBD and 95000, <code>AVERAGE</code> calculates (120000 + 0 + 95000) ÷ 3, or about 71,667 when shown with no decimal places. A zero is a real value, so it pulls the average down. A blank doesn’t.</p>
 <h3>MAX or LARGE?</h3><p><code>MAX</code> gives you first place and nothing else. <code>LARGE(range, 3)</code> gives you third place. <code>MIN</code> and <code>SMALL</code> work the same way from the bottom.</p>
 <h2 id="shortcuts">Keyboard shortcuts</h2>
 <div class="table-scroll"><table><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>AutoSum</td><td>Alt + =</td><td>⌘ + Shift + T</td></tr><tr><td>Fill down</td><td>Ctrl + D</td><td>⌘ + D or Control + D</td></tr><tr><td>Enter the same thing in all selected cells</td><td>Ctrl + Enter</td><td>⌘ + Return or Control + Return</td></tr></tbody></table></div>
@@ -57,7 +58,7 @@
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Monthly sales by rep</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Rep</strong></td><td><strong>Jan</strong></td><td><strong>Feb</strong></td><td><strong>Mar</strong></td><td><strong>Apr</strong></td><td><strong>May</strong></td><td><strong>Jun</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>42000</td><td>38000</td><td>51000</td><td>47000</td><td>55000</td><td>60000</td></tr><tr><th scope="row">3</th><td>Liam</td><td>35000</td><td>41000</td><td>39000</td><td>43000</td><td>40000</td><td>38000</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>58000</td><td>62000</td><td>57000</td><td>65000</td><td>70000</td><td>68000</td></tr><tr><th scope="row">5</th><td>Noah</td><td>29000</td><td>33000</td><td>31000</td><td>28000</td><td>35000</td><td>37000</td></tr><tr><th scope="row">6</th><td>Maya</td><td>47000</td><td>45000</td><td>50000</td><td>52000</td><td>49000</td><td>53000</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
-<section class="xc-task" data-answers="[&quot;=SUM(B2:B6)&quot;]">
+<section class="xc-task" data-answers="[&quot;=SUM(B2:B6)&quot;,&quot;=SUM(B1:B6)&quot;,&quot;=SUM(B:B)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
 <p class="xc-task-desc" id="q1">Find the total sales for January.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -65,7 +66,7 @@
 <details class="en-more"><summary>Hint</summary><p>You want everything in column B added up.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=SUM(B2:B6)</code> returns <strong>211,000</strong></p><p>SUM adds every number in the range.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=AVERAGE(B2:B6)&quot;]">
+<section class="xc-task" data-answers="[&quot;=AVERAGE(B2:B6)&quot;,&quot;=AVERAGE(B1:B6)&quot;,&quot;=AVERAGE(B:B)&quot;,&quot;=SUM(B2:B6)/COUNT(B2:B6)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
 <p class="xc-task-desc" id="q2">Find the average January sales per rep.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -73,7 +74,7 @@
 <details class="en-more"><summary>Hint</summary><p>Same range, different question.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=AVERAGE(B2:B6)</code> returns <strong>42,200</strong></p><p>AVERAGE is the total divided by the number of numeric cells: 211,000 ÷ 5.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=MAX(B2:B6)&quot;,&quot;=LARGE(B2:B6,1)&quot;]">
+<section class="xc-task" data-answers="[&quot;=MAX(B2:B6)&quot;,&quot;=LARGE(B2:B6,1)&quot;,&quot;=MAX(B:B)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
 <p class="xc-task-desc" id="q3">Find the highest January figure.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -81,7 +82,7 @@
 <details class="en-more"><summary>Hint</summary><p>You only need first place.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=MAX(B2:B6)</code> returns <strong>58,000</strong></p><p>MAX returns the largest value in the range.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=MIN(B2:B6)&quot;,&quot;=SMALL(B2:B6,1)&quot;]">
+<section class="xc-task" data-answers="[&quot;=MIN(B2:B6)&quot;,&quot;=SMALL(B2:B6,1)&quot;,&quot;=MIN(B:B)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
 <p class="xc-task-desc" id="q4">Find the lowest January figure.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -89,7 +90,7 @@
 <details class="en-more"><summary>Hint</summary><p>The opposite of the last one.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=MIN(B2:B6)</code> returns <strong>29,000</strong></p><p>MIN returns the smallest value in the range.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNTA(A2:A6)&quot;,&quot;=COUNTA(A:A)-1&quot;]">
+<section class="xc-task" data-answers="[&quot;=COUNTA(A2:A6)&quot;,&quot;=COUNTA(A:A)-1&quot;,&quot;=COUNTA(A1:A6)-1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">Count the reps by using the names in column A.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -97,7 +98,7 @@
 <details class="en-more"><summary>Hint</summary><p>Names are text, so COUNT would return 0.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=COUNTA(A2:A6)</code> returns <strong>5</strong></p><p>COUNTA counts every cell that isn’t empty, including text.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNT(B2:B6)&quot;]">
+<section class="xc-task" data-answers="[&quot;=COUNT(B2:B6)&quot;,&quot;=COUNT(B:B)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">Count how many January amounts are numbers.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -105,7 +106,7 @@
 <details class="en-more"><summary>Hint</summary><p>This should ignore text such as “TBD”.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=COUNT(B2:B6)</code> returns <strong>5</strong></p><p>COUNT looks at numbers only. Change one amount to “TBD” and the result drops to 4.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=LARGE(B2:B6,2)&quot;]">
+<section class="xc-task" data-answers="[&quot;=LARGE(B2:B6,2)&quot;,&quot;=LARGE(B:B,2)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>
 <p class="xc-task-desc" id="q7">Find the second-highest January figure.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -113,13 +114,13 @@
 <details class="en-more"><summary>Hint</summary><p>The second argument is the rank.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=LARGE(B2:B6,2)</code> returns <strong>47,000</strong></p><p>LARGE(range, 2) returns second place. MAX can’t do that.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=MEDIAN(B2:B6)&quot;]">
+<section class="xc-task" data-answers="[&quot;=MEDIAN(B2:B6)&quot;,&quot;=MEDIAN(B:B)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">8</span></div>
 <p class="xc-task-desc" id="q8">Find the median January figure.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Sort the values and take the middle one.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=MEDIAN(B2:B6)</code> returns <strong>42,000</strong></p><p>MEDIAN returns the middle value, so one exceptional result has little effect on it.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MEDIAN(B2:B6)</code> returns <strong>42,000</strong></p><p>MEDIAN returns the middle value after sorting (with an even count, the average of the two middle values), so one exceptional result has little effect on it.</p></details>
 </section>
 </article>
 <div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Explain the difference between COUNT and COUNTA</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Predict how AVERAGE treats zeros, blanks and text</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between MAX and LARGE</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Say when MEDIAN is a better choice than AVERAGE</span></label></div>

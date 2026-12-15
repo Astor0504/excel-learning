@@ -39,17 +39,17 @@
 <div class="table-scroll"><table><thead><tr><th>The question is about</th><th>Start with</th></tr></thead><tbody><tr><td>A value for each row</td><td>A formula</td></tr><tr><td>Finding one matching value</td><td>XLOOKUP, or INDEX + MATCH</td></tr><tr><td>Totals for many groups</td><td>A PivotTable</td></tr><tr><td>The same cleaning every month</td><td>Power Query</td></tr><tr><td>A list that updates itself</td><td>FILTER, SORT, UNIQUE</td></tr><tr><td>Steps you repeat by clicking</td><td>VBA</td></tr><tr><td>Several related tables with shared measures</td><td>The Data Model or Power BI</td></tr></tbody></table></div>
 <h2 id="projects">Three projects to build</h2>
 <h3>1. Order list with prices</h3><p>Create an Orders table with a product code and a quantity, and a Products table with the code, name and price. Use <code>XLOOKUP</code> to bring in the name and price, then calculate the total per order. <strong>Done when:</strong> a new product in the Products table is found without changing a formula.</p>
-<h3>2. Live sales overview</h3><p>From a Sales table, list each rep once with <code>UNIQUE</code>, add their total with <code>SUMIFS</code> and rank them with <code>RANK</code>. Highlight the top rep with conditional formatting. <strong>Done when:</strong> a new sale changes the totals, the ranking and the highlight.</p>
-<h3>3. Monthly report</h3><p>Import a CSV with Power Query, summarize it in a PivotTable and export the result with the macro from the previous lesson. <strong>Done when:</strong> you can replace the file, press one button and get a correct PDF.</p>
+<h3>2. Live sales overview</h3><p>From a Sales table, list each rep once with <code>UNIQUE</code>, add their total with <code>SUMIFS</code> and rank them with <code>RANK</code>. Highlight the top rep with conditional formatting. <strong>Done when:</strong> a small sale updates that rep’s total, and a sale big enough to put another rep first moves the rank and the highlight together.</p>
+<h3>3. Monthly report</h3><p>Import a CSV with Power Query, summarize it in a PivotTable and export the result with the macro from the previous lesson. <strong>Done when:</strong> you can replace the CSV with next month’s, check the period and total yourself, and press one button to export a PDF under a new name.</p>
 <h2 id="mistakes">How to check your own work</h2>
-<h3>Recalculate one row by hand</h3><p>Pick a row with an unusual value and work it out on paper. If it matches, the rest of the column is probably right too.</p>
-<h3>Compare two totals</h3><p>The total of a PivotTable should equal the <code>SUM</code> of its source column. If it doesn’t, rows are missing or stored as text.</p>
-<h3>Change something</h3><p>Add a row, delete a row and change a date. A good workbook adapts without any repair.</p>
+<h3>Recalculate one row by hand</h3><p>Pick a row with an unusual value and work it out on paper. If it matches, that row is right. Also check the first and last rows and each cut-off.</p>
+<h3>Compare two totals</h3><p>After a refresh, an unfiltered PivotTable grand total (set to Sum) should equal the <code>SUM</code> of the same source column. If it doesn’t, check filters, the source range, the refresh and the summary function. Matching totals can still hide numbers stored as text.</p>
+<h3>Change something</h3><p>On a copy, add a test row with a known amount, change its date, then delete only that row. Refresh if needed and check each total.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>The last formula question uses FILTER, which needs Excel 2021 or later, or Microsoft 365. The others work in Excel 2019 and later. Projects 1 and 2 use XLOOKUP and UNIQUE, which also need Excel 2021 or later, or Microsoft 365.</p>
 <h2 id="practice">Practice</h2>
-<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<p>Paste the table into A1 of a blank sheet. Check that =COUNT(D2:D9) returns 8; if not, convert the text dates to real dates before you try the formulas. You can also type your answers below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Employees</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>ID</strong></td><td><strong>Name</strong></td><td><strong>Department</strong></td><td><strong>Start date</strong></td><td><strong>Salary</strong></td><td><strong>Score</strong></td></tr><tr><th scope="row">2</th><td>E001</td><td>Emma</td><td>Sales</td><td>2019-03-15</td><td>55000</td><td>88</td></tr><tr><th scope="row">3</th><td>E002</td><td>Liam</td><td>Finance</td><td>2021-07-01</td><td>48000</td><td>72</td></tr><tr><th scope="row">4</th><td>E003</td><td>Sofia</td><td>Sales</td><td>2016-11-20</td><td>68000</td><td>95</td></tr><tr><th scope="row">5</th><td>E004</td><td>Noah</td><td>HR</td><td>2023-01-10</td><td>42000</td><td>65</td></tr><tr><th scope="row">6</th><td>E005</td><td>Maya</td><td>IT</td><td>2018-05-28</td><td>75000</td><td>91</td></tr><tr><th scope="row">7</th><td>E006</td><td>Owen</td><td>Finance</td><td>2020-09-01</td><td>52000</td><td>79</td></tr><tr><th scope="row">8</th><td>E007</td><td>Zoe</td><td>Sales</td><td>2015-04-12</td><td>82000</td><td>98</td></tr><tr><th scope="row">9</th><td>E008</td><td>Ivan</td><td>IT</td><td>2022-08-15</td><td>63000</td><td>84</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
 <section class="xc-task" data-answers="[&quot;=DATEDIF(D2,DATE(2026,3,31),\&quot;Y\&quot;)&quot;]">
@@ -60,7 +60,7 @@
 <details class="en-more"><summary>Hint</summary><p>DATEDIF with DATE for the end date.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=DATEDIF(D2,DATE(2026,3,31),&quot;Y&quot;)</code> returns <strong>7</strong></p><p>She started on March 15, 2019, so her seventh anniversary was two weeks earlier.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=IFS(E2&gt;=70000,\&quot;Senior\&quot;,E2&gt;=50000,\&quot;Mid\&quot;,TRUE,\&quot;Junior\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=IFS(E2&gt;=70000,\&quot;Senior\&quot;,E2&gt;=50000,\&quot;Mid\&quot;,TRUE,\&quot;Junior\&quot;)&quot;,&quot;=IFS(E2&lt;50000,\&quot;Junior\&quot;,E2&lt;70000,\&quot;Mid\&quot;,TRUE,\&quot;Senior\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
 <p class="xc-task-desc" id="q2">Show Emma’s salary band: “Senior” for 70000 or more, “Mid” for 50000 or more, otherwise “Junior”. Use IFS.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -110,7 +110,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">8</span></div>
-<p class="xc-task-desc" id="q8">Your manager wants total salary by department and by start year, and may change the layout.</p>
+<p class="xc-task-desc" id="q8">Which tool lets your manager see total salary by department and start year, then rearrange the groups by dragging fields, without rewriting formulas or code?</p>
 <form class="en-choices"><fieldset aria-labelledby="q8"><label><input type="radio" name="q8" value="0"><span>SUMIFS formulas</span></label><label><input type="radio" name="q8" value="1"><span>A PivotTable</span></label><label><input type="radio" name="q8" value="2"><span>VBA</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Two groupings, and the question may change.</p></details>
@@ -118,7 +118,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">9</span></div>
-<p class="xc-task-desc" id="q9">Ten branches send a CSV with the same columns every month.</p>
+<p class="xc-task-desc" id="q9">Each month, ten branches send separate CSV files with the same columns. Which tool can combine the files from one folder and repeat the same cleaning when you refresh?</p>
 <form class="en-choices"><fieldset aria-labelledby="q9"><label><input type="radio" name="q9" value="0"><span>Copy and paste</span></label><label><input type="radio" name="q9" value="1"><span>Power Query</span></label><label><input type="radio" name="q9" value="2"><span>XLOOKUP</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>It repeats.</p></details>
@@ -126,7 +126,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">10</span></div>
-<p class="xc-task-desc" id="q10">After everything is updated, you export the same three sheets to PDF each Friday.</p>
+<p class="xc-task-desc" id="q10">Which tool can automate exporting the same three updated sheets to PDF each Friday?</p>
 <form class="en-choices"><fieldset aria-labelledby="q10"><label><input type="radio" name="q10" value="0"><span>VBA</span></label><label><input type="radio" name="q10" value="1"><span>Data validation</span></label><label><input type="radio" name="q10" value="2"><span>Goal Seek</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>You are repeating clicks, not calculations.</p></details>

@@ -40,21 +40,21 @@
 <h2 id="table">Create and name a table</h2>
 <ol><li>Click any cell in the list and choose <strong>Insert &gt; Table</strong>. On Windows you can press Ctrl + T.</li><li>Confirm that the table has headers and select <strong>OK</strong>.</li><li>Open the table tab that appears in the ribbon and replace the name Table1 with something useful, such as <code>Sales</code>.</li></ol><p>From now on, new rows below the table become part of it, and a formula you enter in one row fills the whole column.</p>
 <h2 id="name">Name a cell or range</h2>
-<ol><li>Select the cell that holds the value.</li><li>Click the Name Box to the left of the formula bar.</li><li>Type a name such as <code>TaxRate</code> and press Enter.</li></ol><p>A name must start with a letter, an underscore or a backslash, and it can’t contain spaces or look like a cell address, such as TAX1. To change or delete names later, open the <strong>Formulas</strong> tab and choose <strong>Name Manager</strong> (Define Name on a Mac).</p>
+<ol><li>Select the cell that holds the value.</li><li>Click the Name Box to the left of the formula bar.</li><li>Type a name such as <code>TaxRate</code> and press Enter.</li></ol><p>A name must start with a letter, an underscore or a backslash, and it can’t contain spaces or look like a cell address, such as TAX1. To change or delete names later, open the <strong>Formulas</strong> tab and choose <strong>Name Manager</strong> (on a Mac, look in the Defined Names group of the Formulas tab; older versions use Define Name).</p>
 <h2 id="syntax">How structured references work</h2>
-<pre tabindex="0"><code>=SUM(Sales[Amount])                                    # the whole column
+<pre tabindex="0"><code>=SUM(Sales[Amount])                                    # the data cells in the column
 =SUMIFS(Sales[Amount],Sales[Department],&quot;Electronics&quot;)  # works like a range
 =[@Amount]*TaxRate                                     # this row, times a named value
-=COUNTA(Sales[Rep])                                    # entries in a column</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=COUNTA(Sales[Rep])                                    # entries in a column</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="mistakes">Things to know before you rely on tables</h2>
-<h3>The @ means “this row”</h3><p>Inside the table, <code>[@Amount]</code> is the amount on the same row. <code>Sales[Amount]</code> is the entire column. If you get the same total in every row, you probably left out the @.</p>
+<h3>The @ means “this row”</h3><p>Inside the table, <code>[@Amount]</code> is the amount on the same row. <code>Sales[Amount]</code> refers to the data cells in that column, without the header or totals row. If every row shows the same total, your formula probably uses the whole column where it needs <code>[@Amount]</code>.</p>
 <h3>Renaming is safe, deleting isn’t</h3><p>If you rename a column, Excel updates the formulas that use it. If you delete the column, those formulas show <code>#REF!</code>.</p>
 <h3>Formulas that spill don’t work inside a table</h3><p>Functions such as <code>FILTER</code> and <code>UNIQUE</code> return several cells. Put them outside the table and leave an empty column in between.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>Tables and named ranges work in every current version of Excel. XLOOKUP, used in one practice question, needs Excel 2021 or later, or Microsoft 365. Google Sheets has both features too, but it creates and names them from different menus.</p>
 <h2 id="practice">Practice</h2>
-<p>Copy the table into cell A1 of a blank sheet, turn it into a table and name it Sales. Then put 8% in cell G1 and name that cell TaxRate. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<p>Copy the table into cell A1 of a blank sheet, turn it into a table and name it Sales. Then put 8% in cell G1 and name that cell TaxRate. For questions 3 and 4, add two new columns, Margin and Tax, inside the table (E and F) and enter those formulas in E2 and F2. Try the other formulas outside the table. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Sales</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Rep</strong></td><td><strong>Department</strong></td><td><strong>Amount</strong></td><td><strong>Cost</strong></td></tr><tr><th scope="row">2</th><td>Emma</td><td>Electronics</td><td>1200</td><td>800</td></tr><tr><th scope="row">3</th><td>Liam</td><td>Appliances</td><td>950</td><td>600</td></tr><tr><th scope="row">4</th><td>Sofia</td><td>Electronics</td><td>2100</td><td>1500</td></tr><tr><th scope="row">5</th><td>Noah</td><td>Furniture</td><td>640</td><td>400</td></tr><tr><th scope="row">6</th><td>Maya</td><td>Appliances</td><td>1780</td><td>1100</td></tr><tr><th scope="row">7</th><td>Owen</td><td>Electronics</td><td>860</td><td>520</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
 <section class="xc-task" data-answers="[&quot;=SUM(Sales[Amount])&quot;]">
@@ -81,7 +81,7 @@
 <details class="en-more"><summary>Hint</summary><p>Use @ for “this row”.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=[@Amount]-[@Cost]</code> returns <strong>400</strong></p><p>Enter it once and Excel fills the column.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=[@Amount]*TaxRate&quot;,&quot;=TaxRate*[@Amount]&quot;,&quot;=Sales[@Amount]*TaxRate&quot;]">
+<section class="xc-task" data-answers="[&quot;=[@Amount]*TaxRate&quot;,&quot;=TaxRate*[@Amount]&quot;,&quot;=Sales[@Amount]*TaxRate&quot;,&quot;=C2*TaxRate&quot;,&quot;=TaxRate*C2&quot;,&quot;=TaxRate*Sales[@Amount]&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
 <p class="xc-task-desc" id="q4">Calculate the tax for the current row, using the named value. Show the formula for Emma’s row.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -89,7 +89,7 @@
 <details class="en-more"><summary>Hint</summary><p>Multiply this row’s amount by the name.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=[@Amount]*TaxRate</code> returns <strong>96</strong></p><p>When the rate changes, you edit one cell.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNTIF(Sales[Department],\&quot;Appliances\&quot;)&quot;,&quot;=COUNTIFS(Sales[Department],\&quot;Appliances\&quot;)&quot;]">
+<section class="xc-task" data-answers="[&quot;=COUNTIF(Sales[Department],\&quot;Appliances\&quot;)&quot;,&quot;=COUNTIFS(Sales[Department],\&quot;Appliances\&quot;)&quot;,&quot;=COUNTIF(B2:B7,\&quot;Appliances\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">Count the orders from Appliances.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -97,7 +97,7 @@
 <details class="en-more"><summary>Hint</summary><p>COUNTIF with a table column.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=COUNTIF(Sales[Department],&quot;Appliances&quot;)</code> returns <strong>2</strong></p><p>Any function that accepts a range accepts a table column.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;Noah\&quot;,Sales[Rep],Sales[Amount])&quot;]">
+<section class="xc-task" data-answers="[&quot;=XLOOKUP(\&quot;Noah\&quot;,Sales[Rep],Sales[Amount])&quot;,&quot;=XLOOKUP(\&quot;Noah\&quot;,A2:A7,C2:C7)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">Use XLOOKUP to find Noah’s amount.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>

@@ -32,7 +32,7 @@
 <main class="lesson" id="main">
 <div class="lesson-crumb"><a href="../index.html">All lessons</a></div>
 <h1>Conditional formatting: highlight the rows that need attention</h1>
-<div class="tldr"><strong>In short</strong><p>Select the whole area you want to color, write the formula for its first row, and put a $ before the column letter only.</p></div>
+<div class="tldr"><strong>In short</strong><p>Select the whole area you want to color, write the formula for its first row, and put a $ before the column letter. Lock fixed ranges fully, as in $D$2:$D$9.</p></div>
 <article class="md-body">
 <p class="en-intro">Color helps when it answers a question, such as which orders are late or which values are missing. Decide what the color means first, then choose the rule. Don’t rely on color alone, because some readers can’t tell red from green and many reports are printed in black and white.</p>
 <h2 id="choose">Choose a rule for the job</h2>
@@ -44,13 +44,13 @@
 =$E2=&quot;Overdue&quot;                        # status is Overdue
 =$D2&gt;AVERAGE($D$2:$D$9)               # above average
 =COUNTIF($A$2:$A$9,$A2)&gt;1             # repeated order number
-=AND($C2&lt;&gt;&quot;&quot;,$C2-TODAY()&lt;7)           # due within 7 days, or already past
-=WEEKDAY($C2,2)&gt;=6                    # falls on a weekend
-=MOD(ROW(),2)=0                       # every other row</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=AND($C2&lt;&gt;&quot;&quot;,$C2-TODAY()&lt;7)           # due today, in the next 6 days, or earlier
+=AND(ISNUMBER($C2),WEEKDAY($C2,2)&gt;=6) # a real date on a weekend
+=MOD(ROW(),2)=0                       # every other row</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="mistakes">Why a rule colors the wrong cells</h2>
 <h3>The $ is in the wrong place</h3><p><code>$E2</code> checks column E of each row. <code>$E$2</code> checks one cell for the entire selection, so either everything is colored or nothing is. <code>E2</code> moves sideways, so column B checks column F.</p>
 <h3>The formula starts on a different row than the selection</h3><p>Excel reads the formula from the active cell, the one that stays white in the selection. Start dragging at the top-left cell and write the formula for that row. A formula written for row 1 colors the row below the one you meant.</p>
-<h3>Two rules apply to the same cell</h3><p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the important one up, or tick <strong>Stop If True</strong> on the rule above.</p>
+<h3>Two rules apply to the same cell</h3><p>Open <strong>Conditional Formatting &gt; Manage Rules</strong>. Rules higher in the list win when they conflict. Move the rule you want to win above the other one. Select <strong>Stop If True</strong> on the higher rule only if you want to skip every rule below it. It isn’t available for data bars, color scales or icon sets.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>Data bars, color scales, icon sets and formula rules all work in Excel for Windows and Mac. Google Sheets supports formula rules and color scales, but not data bars or icon sets as conditional formats.</p>
@@ -82,7 +82,7 @@
 <details class="en-more"><summary>Hint</summary><p>Put both tests inside AND.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=AND($E2=&quot;Overdue&quot;,$D2&gt;1000)</code> is TRUE for row 4.</p><p>The order for 850 is overdue, but it is too small to match.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=$E2=\&quot;\&quot;&quot;,&quot;=ISBLANK($E2)&quot;]" data-abs="1">
+<section class="xc-task" data-answers="[&quot;=$E2=\&quot;\&quot;&quot;,&quot;=ISBLANK($E2)&quot;,&quot;=LEN($E2)=0&quot;]" data-abs="1">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
 <p class="xc-task-desc" id="q4">Color the row when the status is missing.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -98,7 +98,7 @@
 <details class="en-more"><summary>Hint</summary><p>Use MOD with ROW().</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=MOD(ROW(),2)=0</code> is TRUE for rows 2, 4, 6 and 8.</p><p>ROW() returns the row number, and MOD returns the remainder after dividing by 2.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNTIF($A$2:$A$9,$A2)&gt;1&quot;]" data-abs="1">
+<section class="xc-task" data-answers="[&quot;=COUNTIF($A$2:$A$9,$A2)&gt;1&quot;,&quot;=COUNTIF($A$2:$A$9,$A2)&gt;=2&quot;]" data-abs="1">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">Color the rows whose order number appears more than once.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>

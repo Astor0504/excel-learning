@@ -43,7 +43,7 @@
 
 # Split an email address
 =LEFT(A2,FIND(&quot;@&quot;,A2)-1)
-=MID(A2,FIND(&quot;@&quot;,A2)+1,100)
+=MID(A2,FIND(&quot;@&quot;,A2)+1,LEN(A2))
 
 # Turn A2026031101 into a real date
 =DATE(MID(A2,2,4),MID(A2,6,2),MID(A2,8,2))
@@ -52,9 +52,9 @@
 =B2-A2                         # days between two dates
 =DATEDIF(A2,B2,&quot;M&quot;)            # complete months
 =WORKDAY(A2,10)                # 10 working days later
-=EOMONTH(A2,0)                 # last day of the month</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=EOMONTH(A2,0)                 # last day of the month</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="real">Is it a real date?</h2>
-<p>Excel stores a real date as a number, so <code>=ISNUMBER(A2)</code> returns TRUE for a date and FALSE for text that only looks like one. There is also a quick visual check: in a cell with no alignment set, dates sit on the right and text sits on the left.</p><p><code>DATEVALUE</code> converts text to a date, but it reads the text with your computer’s regional settings. “03/04/2026” is March 4 on one computer and April 3 on another. If you know where the year, month and day are, <code>DATE</code> is safer.</p>
+<p>Excel stores a real date as a number, so <code>=ISNUMBER(A2)</code> returns TRUE for a date and FALSE for text that only looks like one. Alignment is only a clue: in a cell with no alignment set, numbers (and dates) sit on the right and text sits on the left. A number could also be an amount, so check that it falls in the date range you expect.</p><p><code>DATEVALUE</code> converts text to a date, but it reads the text with your computer’s regional settings. “03/04/2026” is March 4 on one computer and April 3 on another. If you know where the year, month and day are, <code>DATE</code> is safer. It doesn’t check that the date exists, though: February 30 rolls over into March, so compare the result with the original text.</p>
 <h2 id="mistakes">Three things that catch people out</h2>
 <h3>TRIM leaves a space behind</h3><p>Text copied from a web page often contains a non-breaking space, which is character 160. <code>TRIM</code> only handles the normal space, so replace character 160 first. Replace it with a space, not with nothing, or “Emma Reed” becomes “EmmaReed”.</p>
 <h3>TEXT returns text</h3><p><code>=TEXT(A2,"yyyy-mm")</code> looks like a date, but you can’t add days to it or put it on a date axis. Keep the real date in its own column, or change the number format and leave the value alone.</p>
@@ -63,10 +63,10 @@
 <h2 id="versions">Which versions work?</h2>
 <p>Every function used on this page works in Excel 2016 and later and in Google Sheets. In Excel 2024 and Microsoft 365, TEXTSPLIT can replace some of the LEFT and MID formulas.</p>
 <h2 id="practice">Practice</h2>
-<p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<p>Paste the table into A1 of a blank sheet. Check that =COUNT(D2:F2) returns 3. If the dates are text, retype E2 and F2 as real dates (1/15/2026 and 3/31/2026 with U.S. settings). Then try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Exported orders</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Name</strong></td><td><strong>Order ID</strong></td><td><strong>Email</strong></td><td><strong>Amount</strong></td><td><strong>Start</strong></td><td><strong>End</strong></td></tr><tr><th scope="row">2</th><td>  Emma   Reed </td><td>A2026031101</td><td>emma@example.com</td><td>1234.5</td><td>2026-01-15</td><td>2026-03-31</td></tr><tr><th scope="row">3</th><td>Liam Stone</td><td>A2026040207</td><td>liam.stone@example.org</td><td>980</td><td>2025-11-03</td><td>2026-02-14</td></tr><tr><th scope="row">4</th><td> Maya  Ortiz</td><td>A2026052213</td><td>maya@example.net</td><td>15250</td><td>2026-02-09</td><td>2026-05-30</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 10 correct</p>
-<section class="xc-task" data-answers="[&quot;=TRIM(A2)&quot;,&quot;=TRIM(CLEAN(A2))&quot;,&quot;=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160),\&quot; \&quot;)))&quot;]">
+<section class="xc-task" data-answers="[&quot;=TRIM(A2)&quot;,&quot;=TRIM(CLEAN(A2))&quot;,&quot;=TRIM(CLEAN(SUBSTITUTE(A2,UNICHAR(160),\&quot; \&quot;)))&quot;,&quot;=CLEAN(TRIM(A2))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
 <p class="xc-task-desc" id="q1">Remove the extra spaces from the name in A2.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -82,7 +82,7 @@
 <details class="en-more"><summary>Hint</summary><p>MID(text, start, number of characters)</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=MID(B2,2,4)</code> returns <strong>2026</strong></p><p>MID counts from 1, and the result is text.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))&quot;]">
+<section class="xc-task" data-answers="[&quot;=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))&quot;,&quot;=DATE(VALUE(MID(B2,2,4)),VALUE(MID(B2,6,2)),VALUE(MID(B2,8,2)))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
 <p class="xc-task-desc" id="q3">Turn the order ID in B2 into a real date. The ID is a letter, then year, month, day and a two-digit counter.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -90,7 +90,7 @@
 <details class="en-more"><summary>Hint</summary><p>Use MID three times inside DATE.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=DATE(MID(B2,2,4),MID(B2,6,2),MID(B2,8,2))</code> returns <strong>March 11, 2026</strong></p><p>DATE accepts the pieces and returns a real date. If you see 46092, apply a date format.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=LEFT(C2,FIND(\&quot;@\&quot;,C2)-1)&quot;]">
+<section class="xc-task" data-answers="[&quot;=LEFT(C2,FIND(\&quot;@\&quot;,C2)-1)&quot;,&quot;=LEFT(C2,SEARCH(\&quot;@\&quot;,C2)-1)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
 <p class="xc-task-desc" id="q4">Extract the part of the email in C2 before the @.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -98,13 +98,13 @@
 <details class="en-more"><summary>Hint</summary><p>Find the position of @, then go one step back.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=LEFT(C2,FIND(&quot;@&quot;,C2)-1)</code> returns <strong>emma</strong></p><p>FIND returns 5, so LEFT takes the first 4 characters.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,100)&quot;,&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,LEN(C2))&quot;,&quot;=RIGHT(C2,LEN(C2)-FIND(\&quot;@\&quot;,C2))&quot;]">
+<section class="xc-task" data-answers="[&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,100)&quot;,&quot;=MID(C2,FIND(\&quot;@\&quot;,C2)+1,LEN(C2))&quot;,&quot;=RIGHT(C2,LEN(C2)-FIND(\&quot;@\&quot;,C2))&quot;,&quot;=RIGHT(C2,LEN(C2)-SEARCH(\&quot;@\&quot;,C2))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">Extract the domain from the email in C2.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Start one character after the @.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=MID(C2,FIND(&quot;@&quot;,C2)+1,100)</code> returns <strong>example.com</strong></p><p>MID stops at the end of the text, so a generous length such as 100 is fine.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=MID(C2,FIND(&quot;@&quot;,C2)+1,100)</code> returns <strong>example.com</strong></p><p>MID stops at the end of the text. The formulas use a length of 100 or LEN(C2), so a longer domain isn’t cut off.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;=TEXT(D2,\&quot;#,##0.00\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
@@ -138,7 +138,7 @@
 <details class="en-more"><summary>Hint</summary><p>WORKDAY skips weekends.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=WORKDAY(E2,10)</code> returns <strong>January 29, 2026</strong></p><p>Add a list of holidays as the third argument if you want to skip those too.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=EOMONTH(E2,0)&quot;]">
+<section class="xc-task" data-answers="[&quot;=EOMONTH(E2,0)&quot;,&quot;=DATE(YEAR(E2),MONTH(E2)+1,0)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">10</span></div>
 <p class="xc-task-desc" id="q10">What is the last day of the month in E2?</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q10" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>

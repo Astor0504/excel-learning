@@ -1,0 +1,185 @@
+{
+  "id": 9,
+  "slug": "dates-not-recognized",
+  "title": "裱框順序亂了：Excel 日期怎麼排都不對",
+  "seo_title": "Excel 日期不能排序或相減？先分清文字和日期",
+  "description": "裱框訂單按交件日排序，十二日卻跑到九日前面？用數值檢查找出文字日期，再確認月日順序、重建日期與驗算天數，避免排錯工期。",
+  "quick": "先另存副本，在空白格輸入 =ISNUMBER(B2)，把 B2 換成排錯的日期格。傳來的日期常只是文字；結果若是 FALSE，先別反覆改顯示格式。若是 TRUE，也要對照原單確認年月日。",
+  "causes": [
+    {
+      "h": "一欄混著文字與日期",
+      "check": "裝裱師把訊息裡的交件日貼到舊表。挑排在最前、最後和中間的三筆分別檢查，看看是不是只有新貼的資料出問題。",
+      "steps": [
+        "在旁邊空白欄輸入 =ISTEXT(B2)，向下填滿。若是 TRUE，記下這些列。ISNUMBER 回傳 FALSE 的格也可能是真的空格，別一律當作文字轉換。",
+        "先試一個來源明確、符合電腦日期順序的文字日期，在另一欄輸入 =DATEVALUE(B2)。若顯示一串數字，在「常用」的數值格式改選日期。這串數字是 Excel 用來計算的日期序號。",
+        "如果得到 #VALUE!，不要用零代替。把這筆移到待核對清單，先看原本是怎樣分隔年、月、日的。"
+      ],
+      "cases": [
+        {
+          "caption": "點號分隔的交件日以文字存入",
+          "head": [
+            "裱框單",
+            "交件日"
+          ],
+          "rows": [
+            [
+              "烏木框",
+              "2026.4.9"
+            ],
+            [
+              "藏青框",
+              "2026.4.12"
+            ]
+          ],
+          "formula": "=ISNUMBER(B2)",
+          "expect": false,
+          "explain": "這筆是字串，不能靠變更儲存格格式讓它自動變成日期。手動重現時先把輸入區設為文字，以免 Excel 自動辨識。"
+        },
+        {
+          "caption": "先找出這兩筆中的數字筆數",
+          "head": [
+            "裱框單",
+            "交件日"
+          ],
+          "rows": [
+            [
+              "烏木框",
+              "2026.4.9"
+            ],
+            [
+              "藏青框",
+              "2026.4.12"
+            ]
+          ],
+          "formula": "=COUNT(B2:B3)",
+          "expect": 0,
+          "explain": "表格有兩筆交件紀錄，但兩格都不是數值。這個零表示數值筆數，不是兩件同日交貨。"
+        }
+      ]
+    },
+    {
+      "h": "日期能算，月份卻顛倒了",
+      "check": "同一張單若只寫 04/09，可能是四月九日，也可能是九月四日。挑一筆日數大於十二的同批紀錄詢問來源，別只看電腦顯示。",
+      "steps": [
+        "若來源確定是年、月、日，少量異常資料可在另一張空白表分三欄輸入四位數年份、月份及日期中的日數。",
+        "在 D2 輸入 =DATE(A2,B2,C2)，向下填滿，把結果設成日期。核對原單後再決定是否取代舊欄。欄位順序變動時要調整公式，不能只換日期外觀。"
+      ],
+      "cases": [
+        {
+          "caption": "先確認工期，再安排交件",
+          "head": [
+            "年",
+            "月",
+            "日"
+          ],
+          "rows": [
+            [
+              2026,
+              4,
+              9
+            ],
+            [
+              2026,
+              4,
+              12
+            ]
+          ],
+          "formula": "=DATE(A3,B3,C3)-DATE(A2,B2,C2)",
+          "expect": 3,
+          "explain": "把相減結果設為一般格式。這裡算的是兩個日期相隔幾天，不是含首尾兩天的工作天數。"
+        }
+      ]
+    },
+    {
+      "h": "不存在的日期被順延",
+      "check": "若原始單的月份與重建結果不同，先看有沒有把月底多寫一天。DATE 會將超出範圍的日數往下個月推，不一定顯示錯誤。",
+      "steps": [
+        "用 =DAY(D2) 比對原本 C2 的日數，也用 YEAR 和 MONTH 比對年與月。任一項不同就先確認原單。",
+        "確認日期都合理後，選取整張清單含所有訂單欄位，到「資料」→「排序」，以整理後的日期欄從舊到新排列。抽查單號與日期仍為同一筆。"
+      ],
+      "cases": [
+        {
+          "caption": "四月沒有三十一日",
+          "head": [
+            "年",
+            "月",
+            "日"
+          ],
+          "rows": [
+            [
+              2026,
+              4,
+              31
+            ]
+          ],
+          "formula": "=DAY(DATE(A2,B2,C2))",
+          "expect": 1,
+          "explain": "結果是五月一日的日數，不是三十一。能算出值與輸入正確是兩回事。"
+        }
+      ]
+    }
+  ],
+  "prevent": [
+    "保留沒改過的原始欄，另建日期欄及待確認欄。",
+    "交接給不同地區的同事時，附一筆寫完整年月日的例子，避免月日對調。"
+  ],
+  "wps": "",
+  "practice": [
+    {
+      "q": "看到日期序號，該先做什麼？",
+      "choices": [
+        "直接除以三十",
+        "改成日期格式再核對",
+        "當成錯誤刪除"
+      ],
+      "correct": 1,
+      "why": "序號本來就能代表日期，先確認內容。"
+    },
+    {
+      "q": "看到 04/09 能直接推定是四月嗎？",
+      "choices": [
+        "要先確認來源順序",
+        "看左對齊就知道",
+        "改為粗體就能分辨"
+      ],
+      "correct": 0,
+      "why": "月和日都小於十三，兩種解讀都可能成立。"
+    },
+    {
+      "q": "交件日輸入四月三十一日，DATE 回傳五月一日，該怎麼辦？",
+      "choices": [
+        "按五月一日出貨",
+        "直接減一天",
+        "回頭核對原單"
+      ],
+      "correct": 2,
+      "why": "順延不代表客戶同意改期。"
+    }
+  ],
+  "related": [
+    "P3-02",
+    "P3-01"
+  ],
+  "sources": [
+    {
+      "title": "DATEVALUE function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/datevalue-function"
+    },
+    {
+      "title": "DATE function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/date-function"
+    },
+    {
+      "title": "Add or subtract dates in Excel for Mac",
+      "url": "https://support.microsoft.com/en-us/excel/add-or-subtract-dates-in-excel-for-mac"
+    },
+    {
+      "title": "IS functions",
+      "url": "https://support.microsoft.com/en-us/excel/functions/is-functions"
+    },
+    {
+      "title": "DAY function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/day-function"
+    }
+  ]
+}

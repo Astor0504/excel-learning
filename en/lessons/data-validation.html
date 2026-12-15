@@ -36,20 +36,21 @@
 <article class="md-body">
 <p class="en-intro">It is easier to stop “Slaes” at the keyboard than to find it at the end of the month. Start with the mistake you want to prevent.</p>
 <h2 id="choose">Match the mistake to a rule</h2>
-<div class="table-scroll"><table><thead><tr><th>The mistake</th><th>Validation type</th><th>Example</th></tr></thead><tbody><tr><td>Typos and different names for the same thing</td><td>List</td><td>Department is Sales, Finance or IT</td></tr><tr><td>Numbers outside a sensible range</td><td>Whole number or Decimal</td><td>Discount between 0% and 30%</td></tr><tr><td>Dates outside a period</td><td>Date</td><td>Only dates in this quarter</td></tr><tr><td>Codes that are too long or too short</td><td>Text length</td><td>Exactly 4 characters</td></tr><tr><td>Anything that depends on another cell</td><td>Custom</td><td>End date can’t be before the start date</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>The mistake</th><th>Validation type</th><th>Example</th></tr></thead><tbody><tr><td>Typos and different names for the same thing</td><td>List</td><td>Department is Sales, Finance or IT</td></tr><tr><td>Numbers outside a sensible range</td><td>Whole number or Decimal</td><td>Age 18 to 65 (whole number), or a discount of 0 to 0.3 (decimal)</td></tr><tr><td>Dates outside a period</td><td>Date</td><td>Only dates in this quarter</td></tr><tr><td>Codes that are too long or too short</td><td>Text length</td><td>Exactly 4 characters</td></tr><tr><td>Anything that depends on another cell</td><td>Custom</td><td>End date can’t be before the start date</td></tr></tbody></table></div>
 <h2 id="list">Create a drop-down list</h2>
-<ol><li>Type the options in a column on a separate sheet and turn them into a table, so the list can grow later.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select the options. After you add an option to the table, check that the drop-down shows it.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>
+<ol><li>Type the options in a column on a separate sheet and turn them into a table, so the list can grow later.</li><li>Select the cells that need the drop-down.</li><li>Choose <strong>Data &gt; Data Validation</strong>, then <strong>List</strong> under Allow.</li><li>Click in Source and select only the cells with options, not the table header. After you add an option to the table, check that the drop-down shows it.</li></ol><p>For two or three options that never change, you can type them in Source instead, separated by commas: <code>Yes,No</code></p>
 <h2 id="messages">Tell people what went wrong</h2>
 <p>The Data Validation window has two more tabs. <strong>Input Message</strong> shows a note when someone selects the cell. <strong>Error Alert</strong> controls what happens after an invalid entry.</p><ul><li><strong>Stop</strong> rejects the value.</li><li><strong>Warning</strong> asks whether to keep it.</li><li><strong>Information</strong> shows a message and lets it through.</li></ul><p>Write a message that says what to do, such as “Enter a discount between 0% and 30%.”</p>
 <h2 id="syntax">Custom formulas</h2>
-<pre tabindex="0"><code># Select the cells first, then write the formula for the first one
+<pre tabindex="0"><code># Select the range with its first cell active. Choose Data &gt; Data Validation,
+# set Allow to Custom and type one rule in Formula. A new rule replaces the old one.
 =D2&gt;=C2                          # end date is not before the start date
 =COUNTIF($A$2:$A$100,A2)=1       # no repeated IDs
 =LEN(A2)=4                       # exactly 4 characters
 =WEEKDAY(C2,2)&lt;=5                # Monday to Friday
-=ISNUMBER(E2)                    # numbers only</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=ISNUMBER(E2)                    # numbers only</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="dependent">A drop-down that depends on another</h2>
-<p>Say column A holds a department and column B should offer only that department’s teams.</p><ol><li>List the teams for each department in its own range.</li><li>Name each range after its department, for example <code>Sales</code>.</li><li>Set the validation in column B to List with the source <code>=INDIRECT(A2)</code>.</li></ol><p>The range name has to match the text in A2 exactly. Names can’t contain spaces, so a department called “Human Resources” needs a different label. If someone changes the department later, the old team stays until it is replaced.</p>
+<p>Say column A holds a department and column B should offer only that department’s teams.</p><ol><li>List the teams for each department in its own range.</li><li>Name each range after its department, for example <code>Sales</code>.</li><li>Select the team cells starting at B2, with B2 active. Choose List and enter <code>=INDIRECT($A2)</code> in Source.</li></ol><p>The range name has to match the text in A2 exactly. Names can’t contain spaces, so a department called “Human Resources” needs a different label. If someone changes the department later, the old team stays until it is replaced.</p>
 <h2 id="mistakes">What data validation can’t do</h2>
 <h3>It doesn’t check pasted or filled values</h3><p>The rule runs when someone types in the cell. Pasting or filling can put an invalid value there, and pasting can replace the rule as well.</p>
 <h3>It doesn’t fix existing data</h3><p>Values that were already there stay as they are. Choose <strong>Data &gt; Data Validation &gt; Circle Invalid Data</strong> in the desktop app to mark the ones that break the rule.</p>
@@ -58,18 +59,18 @@
 <h2 id="versions">Which versions work?</h2>
 <p>Data validation works in Excel for Windows, Mac and the web. Circle Invalid Data is a desktop feature. Google Sheets has drop-downs and custom formulas under Data &gt; Data validation.</p>
 <h2 id="practice">Practice</h2>
-<p>Copy the table into cell A1 of a blank sheet. Some rows contain mistakes on purpose. For the formula questions, write the custom rule for row 2. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
+<p>Copy the table into cell A1 of a blank sheet. Check that &lt;code&gt;=COUNT(C2:D6)&lt;/code&gt; returns 10; if not, convert text dates to real dates. Some rows contain mistakes on purpose. Treat each formula question separately, because a new rule on the same cells replaces the old one. Write each rule for row 2. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Requests with a few mistakes</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>ID</strong></td><td><strong>Department</strong></td><td><strong>Start</strong></td><td><strong>End</strong></td><td><strong>Discount</strong></td></tr><tr><th scope="row">2</th><td>E001</td><td>Sales</td><td>2026-01-05</td><td>2026-01-09</td><td>0.1</td></tr><tr><th scope="row">3</th><td>E002</td><td>Finance</td><td>2026-01-12</td><td>2026-01-10</td><td>0.05</td></tr><tr><th scope="row">4</th><td>E003</td><td>Slaes</td><td>2026-01-15</td><td>2026-01-20</td><td>0.45</td></tr><tr><th scope="row">5</th><td>E002</td><td>IT</td><td>2026-02-02</td><td>2026-02-02</td><td>0.2</td></tr><tr><th scope="row">6</th><td>E05</td><td>Sales</td><td>2026-02-14</td><td>2026-02-18</td><td>0.15</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 8 correct</p>
 <section class="xc-task" data-answers="[&quot;=D2&gt;=C2&quot;,&quot;=C2&lt;=D2&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
-<p class="xc-task-desc" id="q1">For D2:D6, allow only an end date that is the same as or later than the start date.</p>
+<p class="xc-task-desc" id="q1">Assume C2:D6 contain real dates. For D2:D6, check only that the end date is the same as or later than the start date.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Compare D2 with C2.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=D2&gt;=C2</code> is TRUE for rows 2, 4, 5 and 6.</p><p>Row 3 ends two days before it starts, so it would be rejected.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=COUNTIF($A$2:$A$6,A2)=1&quot;,&quot;=COUNTIF($A$2:$A$6,$A2)=1&quot;,&quot;=COUNTIF(A$2:A$6,A2)=1&quot;]" data-abs="1">
+<section class="xc-task" data-answers="[&quot;=COUNTIF($A$2:$A$6,A2)=1&quot;,&quot;=COUNTIF($A$2:$A$6,$A2)=1&quot;,&quot;=COUNTIF(A$2:A$6,A2)=1&quot;,&quot;=COUNTIF($A$2:$A$6,A2)&lt;2&quot;]" data-abs="1">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
 <p class="xc-task-desc" id="q2">For A2:A6, reject an ID that is already in A2:A6.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -85,9 +86,9 @@
 <details class="en-more"><summary>Hint</summary><p>LEN returns the number of characters.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=LEN(A2)=4</code> is TRUE for rows 2, 3, 4 and 5.</p><p>E05 has three characters. The built-in Text length type can do this as well.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=AND(LEFT(A2,1)=\&quot;E\&quot;,LEN(A2)=4)&quot;,&quot;=AND(LEN(A2)=4,LEFT(A2,1)=\&quot;E\&quot;)&quot;,&quot;=AND(LEFT(A2)=\&quot;E\&quot;,LEN(A2)=4)&quot;]">
+<section class="xc-task" data-answers="[&quot;=AND(LEFT(A2,1)=\&quot;E\&quot;,LEN(A2)=4)&quot;,&quot;=AND(LEN(A2)=4,LEFT(A2,1)=\&quot;E\&quot;)&quot;,&quot;=AND(LEFT(A2)=\&quot;E\&quot;,LEN(A2)=4)&quot;,&quot;=AND(LEN(A2)=4,LEFT(A2)=\&quot;E\&quot;)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">4</span></div>
-<p class="xc-task-desc" id="q4">For A2:A6, allow only IDs that start with “E” and have exactly 4 characters.</p>
+<p class="xc-task-desc" id="q4">For A2:A6, allow only IDs that start with “E” (upper or lower case) and have exactly 4 characters.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Combine LEFT and LEN inside AND.</p></details>
@@ -101,7 +102,7 @@
 <details class="en-more"><summary>Hint</summary><p>WEEKDAY(date, 2) returns 1 for Monday and 7 for Sunday.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=WEEKDAY(C2,2)&lt;=5</code> is TRUE for rows 2, 3, 4 and 5.</p><p>February 14, 2026 is a Saturday, so row 6 would be rejected.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=AND(E2&gt;=0,E2&lt;=30%)&quot;,&quot;=AND(E2&gt;=0,E2&lt;=0.3)&quot;,&quot;=AND(E2&lt;=30%,E2&gt;=0)&quot;,&quot;=AND(E2&lt;=0.3,E2&gt;=0)&quot;]">
+<section class="xc-task" data-answers="[&quot;=AND(E2&gt;=0,E2&lt;=30%)&quot;,&quot;=AND(E2&gt;=0,E2&lt;=0.3)&quot;,&quot;=AND(E2&lt;=30%,E2&gt;=0)&quot;,&quot;=AND(E2&lt;=0.3,E2&gt;=0)&quot;,&quot;=AND(ISNUMBER(E2),E2&gt;=0,E2&lt;=30%)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
 <p class="xc-task-desc" id="q6">For E2:E6, allow only discounts from 0 to 30%.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -115,7 +116,7 @@
 <form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Excel rejects it and shows the error alert</span></label><label><input type="radio" name="q7" value="1"><span>The value goes in without a warning</span></label><label><input type="radio" name="q7" value="2"><span>Excel corrects it to “Sales”</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>When does the rule run?</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>The value goes in without a warning</strong></p><p>Validation checks typed entries. Use Circle Invalid Data after someone pastes a batch of values.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>The value goes in without a warning</strong></p><p>Validation checks typed entries. After a paste, check that the rule is still on the cells, restore it if needed, then use Circle Invalid Data.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">8</span></div>

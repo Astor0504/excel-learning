@@ -47,14 +47,14 @@
      total+bonus)
 
 # A LAMBDA, tested in a cell with sample values at the end
-=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code></pre><p class="en-note">Text after # is a note. Don’t type it into Excel.</p>
+=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code></pre><p class="en-note">Skip lines that start with #, and don’t type text after a space and # on a formula line. A # that is part of a formula, such as H2#, stays.</p>
 <h2 id="let">How to read LET</h2>
 <p>The arguments come in pairs: a name, then its value. The last argument has no name. It is the result. Later steps can use earlier names, so <code>bonus</code> can refer to <code>total</code>.</p>
 <h2 id="lambda">Turn a formula into a function</h2>
 <ol><li>Get the formula working in a normal cell.</li><li>Wrap it in <code>LAMBDA</code>, with a name for each input, and test it with values in parentheses at the end.</li><li>Copy the LAMBDA without the test values.</li><li>On Windows, open <strong>Formulas &gt; Name Manager</strong> and choose New. On a Mac, choose <strong>Formulas &gt; Define Name</strong>.</li><li>Type a name such as <code>AddTax</code> and paste the LAMBDA under “Refers to”.</li></ol><p>Now <code>=AddTax(B2,8%)</code> works anywhere in that workbook.</p>
 <h2 id="mistakes">Use these with care</h2>
 <h3>INDIRECT and OFFSET recalculate a lot</h3><p>Both are volatile, which means Excel recalculates them whenever it recalculates anything. A few are harmless. Thousands can make a workbook slow. A table reference, <code>XLOOKUP</code> or <code>INDEX</code> usually does the same job.</p>
-<h3>INDIRECT doesn’t follow changes</h3><p>The address is text. If someone renames the sheet or inserts a row, the text stays the same and the formula points to the wrong place or returns <code>#REF!</code>.</p>
+<h3>INDIRECT doesn’t follow changes</h3><p>The address is text. With <code>=INDIRECT("A5")</code>, inserting a row above row 5 moves the old value to A6, but the formula still points at A5. A sheet name stored as text can also stop working after the sheet is renamed.</p>
 <h3>Don’t package a formula you haven’t tested</h3><p>An error is easier to find in a cell than inside the Name Manager. Test with normal values, zero and an empty cell first.</p>
 
 <h2 id="versions">Which versions work?</h2>
@@ -63,7 +63,7 @@
 <p>Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below. The checker compares your formula with the model answers, so a different formula that also works may not be recognized.</p>
 <div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>Sales by quarter</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td><strong>Year</strong></td><td><strong>Q1</strong></td><td><strong>Q2</strong></td><td><strong>Q3</strong></td><td><strong>Q4</strong></td></tr><tr><th scope="row">2</th><td>2024</td><td>120000</td><td>135000</td><td>128000</td><td>145000</td></tr><tr><th scope="row">3</th><td>2025</td><td>150000</td><td>162000</td><td>158000</td><td>175000</td></tr><tr><th scope="row">4</th><td>2026</td><td>168000</td><td>180000</td><td>171000</td><td>190000</td></tr></tbody></table></div></div>
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of 7 correct</p>
-<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B2:E2),total/4)&quot;]">
+<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B2:E2),total/4)&quot;,&quot;=LET(total,SUM(B2:E2),total*0.25)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">1</span></div>
 <p class="xc-task-desc" id="q1">For 2024 (row 2), use LET to name the sum of the four quarters “total” and return total divided by 4.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q1" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -71,7 +71,7 @@
 <details class="en-more"><summary>Hint</summary><p>=LET(name, value, result)</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=LET(total,SUM(B2:E2),total/4)</code> returns <strong>132,000</strong></p><p>The last argument is the result. Everything before it is a name and its value.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B3:E3),bonus,IF(total&gt;=600000,total*5%,0),total+bonus)&quot;,&quot;=LET(total,SUM(B3:E3),bonus,IF(total&gt;=600000,total*0.05,0),total+bonus)&quot;]">
+<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B3:E3),bonus,IF(total&gt;=600000,total*5%,0),total+bonus)&quot;,&quot;=LET(total,SUM(B3:E3),bonus,IF(total&gt;=600000,total*0.05,0),total+bonus)&quot;,&quot;=LET(total,SUM(B3:E3),bonus,IF(total&lt;600000,0,total*5%),total+bonus)&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
 <p class="xc-task-desc" id="q2">For 2025 (row 3), name the sum “total” and the bonus “bonus”. The bonus is 5% of the total if the total is 600000 or more, otherwise 0. Return total plus bonus.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -79,7 +79,7 @@
 <details class="en-more"><summary>Hint</summary><p>Two pairs, then the result.</p></details>
 <details class="en-more"><summary>Answer</summary><p><code>=LET(total,SUM(B3:E3),bonus,IF(total&gt;=600000,total*5%,0),total+bonus)</code> returns <strong>677,250</strong></p><p>The total is 645,000 and the bonus is 32,250.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B2:E2),IF(total&gt;=600000,\&quot;High\&quot;,\&quot;Standard\&quot;))&quot;]">
+<section class="xc-task" data-answers="[&quot;=LET(total,SUM(B2:E2),IF(total&gt;=600000,\&quot;High\&quot;,\&quot;Standard\&quot;))&quot;,&quot;=LET(total,SUM(B2:E2),IF(total&lt;600000,\&quot;Standard\&quot;,\&quot;High\&quot;))&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
 <p class="xc-task-desc" id="q3">For 2024, name the sum “total” and return “High” if it is 600000 or more, otherwise “Standard”.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q3" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
@@ -93,14 +93,14 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q4" placeholder="Type a formula" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Put the test values in a second pair of parentheses.</p></details>
-<details class="en-more"><summary>Answer</summary><p><code>=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code> returns <strong>126,000</strong></p><p>Without the test values, the cell shows #CALC! because the function has no input.</p></details>
+<details class="en-more"><summary>Answer</summary><p><code>=LAMBDA(amount,rate,amount*(1+rate))(120000,5%)</code> returns <strong>126,000</strong></p><p>A cell that defines a LAMBDA without calling it shows #CALC!. Calling it with the wrong number of values gives #VALUE!.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">What does =AGGREGATE(1,6,B2:B100) return?</p>
 <form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>The average, ignoring errors</span></label><label><input type="radio" name="q5" value="1"><span>The sum, ignoring hidden rows</span></label><label><input type="radio" name="q5" value="2"><span>The sixth value</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
-<details class="en-more"><summary>Hint</summary><p>The first number picks the calculation and the second picks what to ignore.</p></details>
+<details class="en-more"><summary>Hint</summary><p>In AGGREGATE, function 1 is average and 9 is sum. Option 6 skips errors and option 5 skips hidden rows.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>The average, ignoring errors</strong></p><p>1 means AVERAGE and 6 means ignore error values.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">

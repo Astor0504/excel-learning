@@ -1,0 +1,229 @@
+{
+  "id": 11,
+  "slug": "formula-not-calculating",
+  "title": "排練時數改了，租金還沒變：先看 Excel 顯示的是什麼",
+  "seo_title": "Excel 公式不會更新，或儲存格只顯示公式文字",
+  "description": "排練廳多借了一個時段，租金卻停在原來的金額？依照整張表顯示公式、只有一格是文字、數字不更新三種症狀，逐一檢查並驗算。",
+  "quick": "先另存副本，點選租金那格，對照儲存格與上面的公式列。整張表突然露出算式，先查「顯示公式」；只有一格露出算式，先查是不是文字。仍顯示舊金額，就查計算模式與參照範圍。",
+  "causes": [
+    {
+      "h": "整張工作表都看得到算式",
+      "check": "多個原本顯示金額的儲存格，同時顯示以等號開頭的內容，但隔壁工作表仍正常。",
+      "steps": [
+        "在目前工作表選「公式」→「顯示公式」（Show Formulas）。按一下切回計算結果，先不要逐格刪除等號。",
+        "檢查表內兩筆不同費率的試算結果。點選任何一格時，上方公式列仍然顯示算式是正常的，這和整張表顯示算式不一樣。"
+      ],
+      "cases": []
+    },
+    {
+      "h": "只有一格看起來像公式，其實是文字",
+      "check": "在空白格輸入 =ISFORMULA(D2)，D2 換成該格。若回傳 FALSE，代表它不是公式；再看公式列是只有一個固定金額，還是少了等號的文字。",
+      "steps": [
+        "想保留作為說明的文字不要改。確定是自己要算的那一格時，選「常用」→ 數值格式 →「一般」，再點入公式列。",
+        "核對內容，拿掉等號前誤加的單引號或空格。若少了等號就補上，再按 Return，Windows 按 Enter。只改顯示格式不一定會重新解析舊字串。不要把不明來源的整欄文字都轉成可執行的公式。"
+      ],
+      "cases": [
+        {
+          "caption": "沒有等號，算式只是備忘",
+          "head": [
+            "排練廳",
+            "半小時段數",
+            "每段租金",
+            "試算備忘"
+          ],
+          "rows": [
+            [
+              "樟木廳",
+              7,
+              360,
+              "B2*C2"
+            ]
+          ],
+          "formula": "=ISTEXT(D2)",
+          "expect": true,
+          "explain": "這格存放的是文字。ISTEXT 檢查值的型別，若要判斷儲存格內是否真的有公式，應用 ISFORMULA。"
+        },
+        {
+          "caption": "在表格外輸入真正的算式",
+          "head": [
+            "排練廳",
+            "半小時段數",
+            "每段租金"
+          ],
+          "rows": [
+            [
+              "樟木廳",
+              7,
+              360
+            ],
+            [
+              "泉水廳",
+              4,
+              415
+            ]
+          ],
+          "formula": "=B2*C2",
+          "expect": 2520,
+          "explain": "每段三百六十元，七段是二千五百二十元。每段已經是半小時，不必再除以二。"
+        }
+      ]
+    },
+    {
+      "h": "公式還在，但改了時段也沒更新",
+      "check": "先把同時開啟的其他工作存檔並關閉，記下原本的計算模式。桌面版計算選項的變更也會影響其他開啟中的活頁簿。",
+      "steps": [
+        "在 Mac 選「Excel」→「偏好設定」→「計算」，確認是「自動」。Windows 選「公式」→「計算選項」→「自動」。如果原檔是刻意手動計算，先在副本試驗，別直接改共享檔。",
+        "把副本 B2 的七段改成八段，預期租金增加三百六十元。若沒有變動，按兩下租金格檢查彩色參照框，確認有用到 B2，再按 Esc 離開。",
+        "測完關閉副本，依先前記錄還原計算模式，再開其他活頁簿。要永久改動共用檔的設定，先和負責人確認。"
+      ],
+      "cases": [
+        {
+          "caption": "同一間廳多借一段",
+          "head": [
+            "排練廳",
+            "半小時段數",
+            "每段租金"
+          ],
+          "rows": [
+            [
+              "樟木廳",
+              8,
+              360
+            ],
+            [
+              "泉水廳",
+              4,
+              415
+            ]
+          ],
+          "formula": "=B2*C2",
+          "expect": 2880,
+          "explain": "這是重新計算後應看到的數字。即使結果碰巧正確，也要確認並非貼上的固定值。"
+        }
+      ]
+    },
+    {
+      "h": "複製到下一列，時段卻固定在第一列",
+      "check": "比較兩列的公式，看看時段欄前後是否都帶著錢號。若費率跟著列走，時段也應取自同一列。",
+      "steps": [
+        "泉水廳在第三列，先用 =B3*C3 試算。若兩欄都該隨列改變，再從第一筆的相對參照公式往下填滿。",
+        "改變第三列時段，確認只有該列與合計連動；共用稅率等刻意固定的參照則應保留。"
+      ],
+      "cases": [
+        {
+          "caption": "錯把樟木廳的時段套給泉水廳",
+          "head": [
+            "排練廳",
+            "半小時段數",
+            "每段租金"
+          ],
+          "rows": [
+            [
+              "樟木廳",
+              7,
+              360
+            ],
+            [
+              "泉水廳",
+              4,
+              415
+            ]
+          ],
+          "formula": "=$B$2*C3",
+          "expect": 2905,
+          "explain": "這個數字雖能正常更新，卻把七段當成泉水廳用量。"
+        },
+        {
+          "caption": "讓兩個欄位都指向第三列",
+          "head": [
+            "排練廳",
+            "半小時段數",
+            "每段租金"
+          ],
+          "rows": [
+            [
+              "樟木廳",
+              7,
+              360
+            ],
+            [
+              "泉水廳",
+              4,
+              415
+            ]
+          ],
+          "formula": "=B3*C3",
+          "expect": 1660,
+          "explain": "泉水廳四段，每段四百一十五元。"
+        }
+      ]
+    }
+  ],
+  "prevent": [
+    "交檔前改一筆測試值，確認連動的欄位和變動幅度，再把測試值還原。",
+    "把單位寫在欄名裡，避免誤把半小時段數當成小時。"
+  ],
+  "wps": "",
+  "practice": [
+    {
+      "q": "整張表忽然露出算式，先試什麼？",
+      "choices": [
+        "切換顯示公式",
+        "改用文字格式",
+        "移除所有等號"
+      ],
+      "correct": 0,
+      "why": "先排除檢視模式改變。"
+    },
+    {
+      "q": "改成一般格式後仍顯示自己的算式，下一步？",
+      "choices": [
+        "把檔案改名",
+        "只調整欄寬",
+        "進入公式列核對後重新確認"
+      ],
+      "correct": 2,
+      "why": "需要讓 Excel 重新解讀輸入內容。"
+    },
+    {
+      "q": "第三列用了 $B$2 當作時段，應先查什麼？",
+      "choices": [
+        "印表機設定",
+        "是否應改為第三列的 B3",
+        "工作表顏色"
+      ],
+      "correct": 1,
+      "why": "錯誤的固定參照不能靠重新計算修好。"
+    }
+  ],
+  "related": [
+    "P1-01",
+    "P1-02"
+  ],
+  "sources": [
+    {
+      "title": "Show and print formulas in Excel for Mac",
+      "url": "https://support.microsoft.com/en-us/excel/show-and-print-formulas-in-excel-for-mac"
+    },
+    {
+      "title": "Change formula recalculation, iteration, or precision in Excel",
+      "url": "https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel"
+    },
+    {
+      "title": "How to avoid broken formulas in Excel",
+      "url": "https://support.microsoft.com/en-us/excel/how-to-avoid-broken-formulas-in-excel"
+    },
+    {
+      "title": "ISFORMULA function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/isformula-function"
+    },
+    {
+      "title": "Copy a formula by dragging the fill handle in Excel for Mac",
+      "url": "https://support.microsoft.com/en-us/excel/copy-a-formula-by-dragging-the-fill-handle-in-excel-for-mac"
+    },
+    {
+      "title": "IS functions",
+      "url": "https://support.microsoft.com/en-us/excel/functions/is-functions"
+    }
+  ]
+}

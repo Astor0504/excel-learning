@@ -1,0 +1,163 @@
+{
+  "id": 10,
+  "slug": "csv-garbled-or-missing-zeros",
+  "title": "染缸籤號少了零，色名還變亂碼：CSV 要怎麼匯入？",
+  "seo_title": "Excel CSV 亂碼、開頭的 0 不見，如何重新匯入",
+  "description": "染布工坊收到的色卡清單，中文變成怪字，五位籤號開頭又少了零。學會分開處理編碼與欄位型別，從原始檔重匯，逐列核對代碼。",
+  "quick": "先保留原始 CSV，另存副本，別把打開後的錯誤內容存回去。中文亂掉多半要查編碼，籤號少零則要查欄位型別。請從空白活頁簿匯入，不要反覆按兩下檔案。",
+  "causes": [
+    {
+      "h": "中文一整欄變成奇怪的字",
+      "check": "用純文字編輯器唯讀查看副本，不要儲存。若能看到正確色名，Excel 預覽卻讀不出來，先向提供檔案的人確認編碼。",
+      "steps": [
+        "使用較新的 Microsoft 365 Mac 版，在空白活頁簿選「資料」→「取得資料（Power Query）」，選文字或 CSV 來源，再挑檔案。Windows 可從「資料」→「從文字/CSV」進入。",
+        "如果預覽提供「檔案原始格式」（File origin），依來源指定編碼。來源是 UTF-8 才選 UTF-8。挑幾個有繁體中文字的色名，逐字對照原單。",
+        "找不到編碼選項時，請來源端重新匯出加上 BOM 的 UTF-8 檔。BOM 是放在開頭協助辨認編碼的記號；它不會替已變成問號的字找回原文，也不會保住編號前面的零。"
+      ],
+      "cases": []
+    },
+    {
+      "h": "五位籤號變成三位數",
+      "check": "先在原檔查同一筆是否仍是 00873。再看預覽第一列與最後一列，不能只看色名恢復就載入。",
+      "steps": [
+        "選「轉換資料」開啟編輯器，查看「套用的步驟」。若自動變更類型那一步把零拿掉，先回到前一步確認原字串還在。在副本移除錯誤的轉型步驟，再重新指定各欄型別。",
+        "選籤號欄，按欄名旁的類型圖示選「文字」。色名也用文字，數量才選數值。確認預覽後，選「常用」→「關閉並載入」。",
+        "把結果另存為 Excel 活頁簿。若原檔只剩 873，且不確定籤號的固定位數，就向工坊要原始清單，不要自行猜補。"
+      ],
+      "cases": [
+        {
+          "caption": "已被當作數量匯入",
+          "head": [
+            "染缸籤號",
+            "染色名"
+          ],
+          "rows": [
+            [
+              873,
+              "桂皮棕"
+            ],
+            [
+              8736,
+              "薄荷綠"
+            ]
+          ],
+          "formula": "=LEN(A2)",
+          "expect": 3,
+          "explain": "顯示格式補出來的零不是原值。檢查底層編號長度，仍然只有三個字元。"
+        },
+        {
+          "caption": "重匯時將籤號指定為文字",
+          "head": [
+            "染缸籤號",
+            "染色名"
+          ],
+          "rows": [
+            [
+              "00873",
+              "桂皮棕"
+            ],
+            [
+              "08736",
+              "薄荷綠"
+            ]
+          ],
+          "formula": "=LEN(A2)",
+          "expect": 5,
+          "explain": "原始籤號有五個字元，前面的兩個零都保留了。"
+        },
+        {
+          "caption": "核對時同時檢查籤號與色名",
+          "head": [
+            "染缸籤號",
+            "染色名"
+          ],
+          "rows": [
+            [
+              "00873",
+              "桂皮棕"
+            ],
+            [
+              "08736",
+              "薄荷綠"
+            ]
+          ],
+          "formula": "=A3&\" / \"&B3",
+          "expect": "08736 / 薄荷綠",
+          "explain": "把這段核對文字跟原始清單同一列比較。整理或重新排序前，先確認沒有對錯列。"
+        }
+      ]
+    },
+    {
+      "h": "字看得懂，卻全擠在同一欄",
+      "check": "打開預覽檢查欄名。若籤號與色名仍黏在一起，或色名中的逗號把一筆拆成三欄，問題可能是分隔方式。",
+      "steps": [
+        "依原檔設定分隔符號，例如逗號或分號。若色名內也有逗號，請來源端用正確的引號包住該欄。",
+        "先比對欄名、欄數及總筆數，再找一筆有標點的色名和一筆前導零的籤號逐欄核對。別對整份檔案取代所有逗號。"
+      ],
+      "cases": []
+    }
+  ],
+  "prevent": [
+    "把「籤號五碼，文字」與編碼寫進交接說明，換月份也沿用。",
+    "長編號即使沒有前導零也用文字保留。已經轉成數值的長編號可能失去精度，改回文字也救不回末位。"
+  ],
+  "wps": "",
+  "practice": [
+    {
+      "q": "色名正常但籤號少零，先查什麼？",
+      "choices": [
+        "檔案字型",
+        "螢幕比例",
+        "籤號欄型別"
+      ],
+      "correct": 2,
+      "why": "編碼解決字元辨識，欄位型別才決定是否當數字。"
+    },
+    {
+      "q": "來源只有三位數，長度規則不明，怎麼辦？",
+      "choices": [
+        "索取未轉換清單",
+        "全部補成五位",
+        "套用日期格式"
+      ],
+      "correct": 0,
+      "why": "沒有規格就不能知道原來有幾個零。"
+    },
+    {
+      "q": "所有欄名都擠在同一格，先調哪裡？",
+      "choices": [
+        "資料列高度",
+        "匯入分隔符號",
+        "金額小數位數"
+      ],
+      "correct": 1,
+      "why": "先核對原檔是用哪個符號分欄。"
+    }
+  ],
+  "related": [
+    "P4-04",
+    "P3-02"
+  ],
+  "sources": [
+    {
+      "title": "Opening CSV UTF-8 files correctly in Excel",
+      "url": "https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel"
+    },
+    {
+      "title": "Keeping leading zeros and large numbers",
+      "url": "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"
+    },
+    {
+      "title": "Import and shape data in Excel for Mac (Power Query)",
+      "url": "https://support.microsoft.com/en-us/excel/import-and-shape-data-in-excel-for-mac-power-query"
+    },
+    {
+      "title": "Import data from a CSV, HTML, or text file",
+      "url": "https://support.microsoft.com/en-us/excel/import-data-from-a-csv-html-or-text-file"
+    },
+    {
+      "title": "LEN function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/len-function"
+    }
+  ]
+}

@@ -42,11 +42,11 @@
 <h2 id="choose">What the four areas do</h2>
 <div class="table-scroll"><table><thead><tr><th>Area</th><th>What it does</th><th>Good candidates</th></tr></thead><tbody><tr><td>Rows</td><td>Creates one line per group</td><td>Region, product, department</td></tr><tr><td>Columns</td><td>Spreads a second grouping across the top</td><td>Month, year, status</td></tr><tr><td>Values</td><td>Holds the number to calculate</td><td>Amount, quantity</td></tr><tr><td>Filters</td><td>Limits the whole PivotTable</td><td>Year, country</td></tr></tbody></table></div>
 <h2 id="next">Three features to try next</h2>
-<h3>Group dates by month</h3><p>Put a date field in Rows, right-click one of the dates and choose <strong>Group</strong>. Select Months, and Years too if your data covers more than one year. Some versions of Excel group dates for you when you add the field.</p><h3>Show percentages</h3><p>Right-click a value, choose <strong>Show Values As</strong> and then <strong>% of Column Total</strong>. The calculation stays the same; only the display changes.</p><h3>Add a slicer</h3><p>Click inside the PivotTable and choose <strong>Insert &gt; Slicer</strong>. A slicer is a set of filter buttons, which is easier for other people to use than a drop-down filter.</p>
+<h3>Group dates by month</h3><p>Put a date field in Rows, right-click one of the dates and choose <strong>Group</strong>. Select Months, and Years too if your data covers more than one year. Some versions of Excel group dates for you when you add the field.</p><h3>Show percentages</h3><p>Right-click a value, choose <strong>Show Values As</strong> and then <strong>% of Column Total</strong>. Excel keeps the summary function, then divides each result by its column total. A percentage number format alone doesn’t do this.</p><h3>Add a slicer</h3><p>Click inside the PivotTable and choose <strong>Insert &gt; Slicer</strong>. A slicer is a set of filter buttons, which is easier for other people to use than a drop-down filter.</p>
 <h2 id="mistakes">Why the numbers can look wrong</h2>
 <h3>The source changed but the PivotTable didn’t</h3><p>In most versions of Excel, a PivotTable doesn’t update by itself the way a formula does. Right-click it and choose <strong>Refresh</strong>.</p>
 <h3>You see a count instead of a total</h3><p>The column probably contains text or blanks, so Excel chose Count. Clean the column, then right-click a value and choose <strong>Summarize Values By &gt; Sum</strong>.</p>
-<h3>New rows are missing</h3><p>If the source is a fixed range, rows added below it are left out. Turn the list into a table, or update the range with <strong>Change Data Source</strong>.</p>
+<h3>New rows are missing</h3><p>If the source is a fixed range, rows added below it are left out. Turn the list into a table. Then open <strong>Change Data Source</strong> and check that the source is the table name, not the old fixed range.</p>
 
 <h2 id="versions">Which versions work?</h2>
 <p>PivotTables and slicers work in all current versions of Excel for Windows and Mac. Excel for the web supports them too, with fewer options. Google Sheets has pivot tables too, but the menus are different.</p>
@@ -68,7 +68,7 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q2" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Look at the bottom row.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>16,400</strong></p><p>It should match the sum of the source column. This is a quick way to confirm that no rows are missing.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>16,400</strong></p><p>It should match the sum of the source column. This checks the total, not every order, so also compare the row count: errors can cancel each other out.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;3100&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">3</span></div>
@@ -92,11 +92,11 @@
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q5" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Status in Rows, then summarize the values by Count.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>7</strong></p><p>Count tells you how many rows are in a group, not how much they add up to.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>7</strong></p><p>Count counts the nonblank entries in the field you chose. Status works here because each order has one status.</p></details>
 </section>
-<section class="xc-task" data-answers="[&quot;1042.5&quot;,&quot;1043&quot;,&quot;1042.50&quot;]">
+<section class="xc-task" data-answers="[&quot;1042.5&quot;,&quot;1042.50&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
-<p class="xc-task-desc" id="q6">What is the average amount of a Clothing order?</p>
+<p class="xc-task-desc" id="q6">What is the average amount of a Clothing order? Show a decimal place and enter the unrounded amount.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q6" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Category in Rows, then summarize by Average.</p></details>
@@ -107,7 +107,7 @@
 <p class="xc-task-desc" id="q7">What is the total for February?</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q7" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
-<details class="en-more"><summary>Hint</summary><p>Date in Rows, then group by month. If Group is grayed out, the dates are text.</p></details>
+<details class="en-more"><summary>Hint</summary><p>Put Date in Rows and set Amount back to Sum. Select a date, then group by month. If grouping fails, check for text dates and blanks in the source.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>5,280</strong></p><p>Three orders fall in February: 1,200, 980 and 3,100.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;57&quot;]">
@@ -115,7 +115,7 @@
 <p class="xc-task-desc" id="q8">What percentage of the total comes from the North? Round to a whole number.</p>
 <form class="xc-input-row"><input class="xc-input" aria-labelledby="q8" placeholder="Type the number" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
-<details class="en-more"><summary>Hint</summary><p>Show the values as % of Column Total.</p></details>
+<details class="en-more"><summary>Hint</summary><p>Replace Date with Region in Rows and remove any other fields. Show Sum of Amount as % of Column Total, and enter the number without the % sign.</p></details>
 <details class="en-more"><summary>Answer</summary><p><strong>57</strong></p><p>9,350 ÷ 16,400 is about 57%.</p></details>
 </section>
 </article>

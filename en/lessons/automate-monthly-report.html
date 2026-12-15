@@ -38,7 +38,7 @@
 <h2 id="choose">Divide the work</h2>
 <div class="table-scroll"><table><thead><tr><th>Stage</th><th>Tool</th><th>Finished when</th></tr></thead><tbody><tr><td>Input</td><td>A fixed folder and file name</td><td>Anyone can find and replace the file</td></tr><tr><td>Clean</td><td>Power Query</td><td>A refresh needs no manual steps</td></tr><tr><td>Summarize</td><td>PivotTable or formulas</td><td>The Report sheet updates by itself</td></tr><tr><td>Check and deliver</td><td>VBA</td><td>There is a PDF and a line in the log</td></tr></tbody></table></div>
 <h2 id="setup">Set up the workbook</h2>
-<ol><li>Create a sheet called <code>Report</code> with the summary you want to export.</li><li>In the Report sheet, put the grand total in a cell and name that cell <code>ReportTotal</code>.</li><li>Create a sheet called <code>Log</code> with the headers Time, Result and File.</li><li>For each query, open its properties and turn off <strong>Enable background refresh</strong> if the option is there. The macro then waits for the data before it continues.</li><li>Save the workbook as .xlsm.</li></ol>
+<ol><li>Create a sheet called <code>Report</code> with the summary you want to export.</li><li>In the Report sheet, put the grand total in a cell and name that cell <code>ReportTotal</code>.</li><li>Create a sheet called <code>Log</code> with the headers Time, Result and File.</li><li>For each query, open its properties and turn off <strong>Enable background refresh</strong> if the option is there. With background refresh off, the macro waits for each query to finish before it continues. That alone doesn’t prove the data is current, so the macro also checks the result.</li><li>Save a local copy as .xlsm and put the macro in a module of this workbook. Give <code>ReportTotal</code> workbook scope.</li></ol>
 <h2 id="macro">The macro</h2>
 <pre tabindex="0"><code>Option Explicit
 
@@ -48,7 +48,6 @@ Sub ExportMonthlyReport()
     Dim message As String
 
     On Error GoTo HandleError
-    Application.ScreenUpdating = False
     If ThisWorkbook.Path = &quot;&quot; Then Err.Raise vbObjectError + 3, , &quot;Save the workbook first.&quot;
 
     ' 1. Refresh queries and PivotTables
@@ -68,7 +67,8 @@ Sub ExportMonthlyReport()
 
     ' 3. Export the PDF next to the workbook
     pdfPath = ThisWorkbook.Path &amp; Application.PathSeparator &amp; _
-              &quot;Report_&quot; &amp; Format(Date, &quot;yyyy-mm&quot;) &amp; &quot;.pdf&quot;
+              &quot;Report_&quot; &amp; Format(Now, &quot;yyyy-mm-dd_hhnn&quot;) &amp; &quot;.pdf&quot;
+    If Len(Dir(pdfPath)) &gt; 0 Then Err.Raise vbObjectError + 6, , &quot;That PDF already exists.&quot;
     ThisWorkbook.Worksheets(&quot;Report&quot;).ExportAsFixedFormat _
         Type:=xlTypePDF, Filename:=pdfPath
 
@@ -76,9 +76,8 @@ Sub ExportMonthlyReport()
 
 CleanUp:
     On Error GoTo 0                      ' an error from here on must not jump back
-    Application.ScreenUpdating = True
-    WriteLog IIf(failed, &quot;FAILED: &quot; &amp; message, &quot;OK&quot;), pdfPath
     MsgBox message, IIf(failed, vbCritical, vbInformation)
+    WriteLog IIf(failed, &quot;FAILED: &quot; &amp; message, &quot;OK&quot;), pdfPath
     Exit Sub
 
 HandleError:
@@ -90,16 +89,19 @@ End Sub
 Private Sub WriteLog(result As String, filePath As String)
     Dim nextRow As Long
     With ThisWorkbook.Worksheets(&quot;Log&quot;)
-        nextRow = .Cells(.Rows.Count, 1).End(xlUp).Row + 1
+        nextRow = Application.Max(.Cells(.Rows.Count, 1).End(xlUp).Row, _
+                                  .Cells(.Rows.Count, 2).End(xlUp).Row, _
+                                  .Cells(.Rows.Count, 3).End(xlUp).Row) + 1
+        If nextRow &gt; .Rows.Count Then Err.Raise vbObjectError + 7, , &quot;The log is full.&quot;
         .Cells(nextRow, 1).Value = Now
         .Cells(nextRow, 2).Value = result
         .Cells(nextRow, 3).Value = filePath
     End With
-End Sub</code></pre><p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The log is written in both cases, which tells you later when the report last worked.</p>
+End Sub</code></pre><p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The file name includes the time, so an earlier PDF is never overwritten. The macro tries to log both outcomes, after it shows the message. If the Log sheet is missing or protected, you get a second error, and you need to save the workbook to keep each log line.</p>
 <h2 id="button">Add a button</h2>
 <p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>
 <h2 id="mistakes">Before you hand it over</h2>
-<h3>The PDF contains last month’s numbers</h3><p>The export ran before the refresh finished, or a PivotTable was refreshed before its query. Check the background refresh setting of every query and keep the second <code>RefreshAll</code>. Then compare the date in the report with the date in the source file.</p>
+<h3>The PDF contains last month’s numbers</h3><p>The export ran before the refresh finished, or a PivotTable was refreshed before its query. Check every query for errors, check the background refresh setting of each one, and keep the second <code>RefreshAll</code>. A nonzero total doesn’t prove the data is fresh, so compare the dates in the report with the dates in the source file.</p>
 <h3>The export fails on a Mac</h3><p>Excel for Mac may ask for permission to save in a folder. Allow it, and keep the workbook in a normal folder, not in an email attachment.</p>
 <h3>The workbook has never been saved</h3><p><code>ThisWorkbook.Path</code> is empty until you save the file, so the macro stops and asks you to save first. If the file is in OneDrive, the path can be a web address and the export can fail. Try it with a local copy first.</p>
 

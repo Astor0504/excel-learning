@@ -38,9 +38,9 @@
 <h2 id="choose">Four kinds of protection</h2>
 <div class="table-scroll"><table><thead><tr><th>What you want</th><th>Use</th><th>Where</th></tr></thead><tbody><tr><td>Stop people changing formulas</td><td>Locked cells and Protect Sheet</td><td>Review &gt; Protect Sheet</td></tr><tr><td>Hide a formula but show its result</td><td>Hidden, and Protect Sheet</td><td>Format Cells &gt; Protection</td></tr><tr><td>Stop people adding, deleting or moving sheets</td><td>Protect Workbook</td><td>Review &gt; Protect Workbook</td></tr><tr><td>Stop people opening the file</td><td>Password to open</td><td>Windows: File &gt; Info &gt; Protect Workbook &gt; Encrypt with Password. Mac: File &gt; Passwords</td></tr></tbody></table></div>
 <h2 id="steps">Lock the formulas and leave the inputs open</h2>
-<p>Every cell is marked as locked from the start, but that has no effect until you protect the sheet. That is why you begin by unlocking.</p><ol><li>Select the cells people should fill in.</li><li>Open Format Cells with Ctrl + 1 (⌘ + 1 on a Mac), go to <strong>Protection</strong> and clear <strong>Locked</strong>.</li><li>Give those cells a light fill color so people can find them.</li><li>Choose <strong>Review &gt; Protect Sheet</strong>. Tick only the actions people need, such as sorting or using filters.</li><li>Add a password if you like. Keep a copy of it somewhere safe.</li></ol>
+<p>Every cell is marked as locked from the start, but that has no effect until you protect the sheet. That is why you begin by unlocking.</p><ol><li>Select the cells people should fill in.</li><li>Open Format Cells with Ctrl + 1 (⌘ + 1 on a Mac), go to <strong>Protection</strong> and clear <strong>Locked</strong>.</li><li>Give those cells a light fill color so people can find them.</li><li>Choose <strong>Review &gt; Protect Sheet</strong>. Before you protect the sheet, apply any filter people will need. In the Protect Sheet window, select <strong>Use AutoFilter</strong> to let them change that filter. Sort works only if every cell in the sort range is unlocked, so keep formulas locked even if that limits sorting.</li><li>Add a password if you like. Keep a copy of it somewhere safe.</li></ol>
 <h2 id="test">Test it like a user</h2>
-<p>Before you send the file, try to do the job yourself. Fill in every input, paste a value, use a filter and print the page. Then try to change a formula. Keep an unprotected copy for your own edits.</p>
+<p>Before you send the file, try to do the job yourself. Fill in every input, paste a value, use a filter and print the page. Then try to change a formula. Keep a private backup for your own edits, stored where only you can open it.</p>
 <h2 id="mistakes">What protection doesn’t do</h2>
 <h3>Sheet protection isn’t security</h3><p>Microsoft says worksheet protection isn’t intended as a security feature. Someone who is determined can get around it. The same goes for Protect Workbook, which covers only the structure. Don’t rely on these, or on hidden sheets, for salaries or customer data.</p>
 <h3>A file password can’t be recovered</h3><p>A password to open the file encrypts it. If you forget the password, Microsoft can’t get it back for you. Save it in a password manager before you set it.</p>
@@ -62,7 +62,7 @@
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">2</span></div>
-<p class="xc-task-desc" id="q2">You clear Locked for B2:B10 but don’t protect the sheet. What changes?</p>
+<p class="xc-task-desc" id="q2">After you clear Locked for B2:B10 on an unprotected sheet, what changes about which cells people can edit?</p>
 <form class="en-choices"><fieldset aria-labelledby="q2"><label><input type="radio" name="q2" value="0"><span>Only B2:B10 can be edited</span></label><label><input type="radio" name="q2" value="1"><span>Nothing yet</span></label><label><input type="radio" name="q2" value="2"><span>B2:B10 is hidden</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>There are two steps.</p></details>
@@ -87,10 +87,10 @@
 <section class="xc-task" data-answers="[&quot;0&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">5</span></div>
 <p class="xc-task-desc" id="q5">You want to show a result but not the formula behind it.</p>
-<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Tick Hidden in Format Cells, then protect the sheet</span></label><label><input type="radio" name="q5" value="1"><span>Make the text white</span></label><label><input type="radio" name="q5" value="2"><span>Hide the column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<form class="en-choices"><fieldset aria-labelledby="q5"><label><input type="radio" name="q5" value="0"><span>Select Hidden in Format Cells, then protect the sheet</span></label><label><input type="radio" name="q5" value="1"><span>Make the text white</span></label><label><input type="radio" name="q5" value="2"><span>Hide the column</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>The setting is next to Locked.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>Tick Hidden in Format Cells, then protect the sheet</strong></p><p>The formula bar stays empty for that cell while the sheet is protected.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Select Hidden in Format Cells, then protect the sheet</strong></p><p>The formula bar stays empty for that cell while the sheet is protected.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;1&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">6</span></div>
@@ -98,15 +98,15 @@
 <form class="en-choices"><fieldset aria-labelledby="q6"><label><input type="radio" name="q6" value="0"><span>It is never possible</span></label><label><input type="radio" name="q6" value="1"><span>Allow AutoFilter when you protect the sheet</span></label><label><input type="radio" name="q6" value="2"><span>Remove the password</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>Look at the list of allowed actions.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>Allow AutoFilter when you protect the sheet</strong></p><p>Turn the filter on first, then tick Use AutoFilter in the Protect Sheet window.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Allow AutoFilter when you protect the sheet</strong></p><p>Turn the filter on first, then select Use AutoFilter in the Protect Sheet window.</p></details>
 </section>
 <section class="xc-task" data-answers="[&quot;2&quot;]">
 <div class="xc-task-head"><span class="xc-task-num">7</span></div>
 <p class="xc-task-desc" id="q7">You forgot the password needed to open a workbook. What can you do?</p>
-<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Remove it with Unprotect Sheet</span></label><label><input type="radio" name="q7" value="1"><span>Open the file in Google Sheets</span></label><label><input type="radio" name="q7" value="2"><span>Restore a copy you kept, because the password can’t be recovered</span></label></fieldset><button class="xc-btn primary">Check</button></form>
+<form class="en-choices"><fieldset aria-labelledby="q7"><label><input type="radio" name="q7" value="0"><span>Remove it with Unprotect Sheet</span></label><label><input type="radio" name="q7" value="1"><span>Open the file in Google Sheets</span></label><label><input type="radio" name="q7" value="2"><span>Restore a backup you can open, because the password can’t be recovered</span></label></fieldset><button class="xc-btn primary">Check</button></form>
 <div class="xc-feedback" role="status"></div>
 <details class="en-more"><summary>Hint</summary><p>This one is encryption.</p></details>
-<details class="en-more"><summary>Answer</summary><p><strong>Restore a copy you kept, because the password can’t be recovered</strong></p><p>Use a password manager and keep an unprotected copy in a safe place.</p></details>
+<details class="en-more"><summary>Answer</summary><p><strong>Restore a backup you can open, because the password can’t be recovered</strong></p><p>Use a password manager, and test that you can open a secure backup. A copy locked with the same forgotten password won’t help.</p></details>
 </section>
 </article>
 <div class="checklist" id="goals"><h3>Check yourself</h3><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">Unlock input cells and protect a sheet</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">Explain why protecting a new sheet locks everything</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">Choose between Protect Sheet, Protect Workbook and a password to open</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">Test a protected file before sending it</span></label></div>

@@ -1,0 +1,237 @@
+{
+  "id": 2,
+  "slug": "fix-value-error",
+  "title": "Excel 出現 #VALUE!？先找出哪一格不能算",
+  "seo_title": "Excel #VALUE! 怎麼解？減法、找文字和條件加總排錯",
+  "description": "數字後面有單位、看似空白的格子，甚至箱號少了一條斜線，都可能讓公式出錯。用冷藏配送表找出問題，不用整欄重打。",
+  "quick": "先另存副本，點出錯的格子看公式列。若是加減法，最常見的是數字混了單位或空白，先在旁邊用 =ISNUMBER(C2) 檢查要算的那一格。若是函式，先單獨測試最裡面那一段。",
+  "causes": [
+    {
+      "h": "數字欄把單位也打進去了",
+      "check": "冷藏車出車前帶走冰袋，收班要算還差幾袋。先查出車與回收兩格，若 =ISNUMBER(B2) 是 TRUE、=ISNUMBER(C2) 卻是 FALSE，就點 C2，看公式列裡是不是連「袋」也打了進去。",
+      "steps": [
+        "核對點收單上的數量和單位，確認不是「袋」與「箱」混用。選取副本中的 C2，將「常用」頁籤的數值格式設為「通用格式」，重新輸入純數字。",
+        "把單位寫在欄名，再用 ISNUMBER 驗一次。若原本就是 TRUE，畫面上的單位可能只是自訂格式，不必刪掉。"
+      ],
+      "cases": [
+        {
+          "caption": "回收欄輸入了整串文字",
+          "head": [
+            "保冷箱號",
+            "出車冰袋數",
+            "回收冰袋數"
+          ],
+          "rows": [
+            [
+              "INO/62",
+              37,
+              "29袋"
+            ],
+            [
+              "IFO/24",
+              21,
+              16
+            ]
+          ],
+          "formula": "=B2-C2",
+          "expect": "#VALUE!",
+          "explain": "減法需要數量。Excel 無法把包含「袋」的字串當成可直接運算的數值。"
+        },
+        {
+          "caption": "保留表頭的單位，資料格只放數字",
+          "head": [
+            "保冷箱號",
+            "出車冰袋數",
+            "回收冰袋數"
+          ],
+          "rows": [
+            [
+              "INO/62",
+              37,
+              29
+            ],
+            [
+              "IFO/24",
+              21,
+              16
+            ]
+          ],
+          "formula": "=B2-C2",
+          "expect": 8,
+          "explain": "出車帶走三十七袋，實收二十九袋，這只箱子還差八袋。"
+        }
+      ]
+    },
+    {
+      "h": "看起來空白，實際上有字元",
+      "check": "若 C2 看似空白，用 =ISBLANK(C2) 測試。若是 FALSE，再看 =LEN(C2)。長度大於零可能藏了空格；長度為零則看看公式列是否有公式回傳空字串。",
+      "steps": [
+        "先查點收狀態。「未點收」跟「確定收回零袋」不同。若還在等資料，先把狀態標出來，別直接填零。",
+        "在副本另開一欄試算 =IF(ISNUMBER(C2),B2-C2,\"待核對\")，前提是已確認 B2 為數字。把待核對的列另列清單，補齊後才結算。"
+      ],
+      "note": "換成 SUM 後沒顯示錯誤，未必代表算對。SUM 遇到範圍內的文字會忽略，可能讓回收總數偏低。",
+      "cases": [
+        {
+          "caption": "加總看似成功，第一只箱子的回收數卻漏了",
+          "head": [
+            "保冷箱號",
+            "出車冰袋數",
+            "回收冰袋數"
+          ],
+          "rows": [
+            [
+              "INO/62",
+              37,
+              "29袋"
+            ],
+            [
+              "IFO/24",
+              21,
+              16
+            ]
+          ],
+          "formula": "=SUM(C2:C3)",
+          "expect": 16,
+          "explain": "只有第二列資料的回收數是數值。這個結果不能拿去結帳。"
+        }
+      ]
+    },
+    {
+      "h": "箱號拆字的公式找不到分隔符號",
+      "check": "點出錯的儲存格，若看到 FIND 包在其他函式裡，先把 FIND 那段複製到空格，前面補上等號試算。",
+      "steps": [
+        "核對箱號原始格式。掃描器可能打出斜線，舊表卻用連字號來拆。先比對幾筆不同班次，確認哪種才正確。",
+        "依實際格式修正分隔符號。若另有指定搜尋起點，應從第一個字元或後面有效位置開始，不能從零開始。"
+      ],
+      "cases": [
+        {
+          "caption": "掃描器輸出斜線，但公式找連字號",
+          "head": [
+            "保冷箱號",
+            "出車冰袋數",
+            "回收冰袋數"
+          ],
+          "rows": [
+            [
+              "INO/62",
+              37,
+              29
+            ],
+            [
+              "IFO/24",
+              21,
+              16
+            ]
+          ],
+          "formula": "=FIND(\"-\",A2)",
+          "expect": "#VALUE!",
+          "explain": "第一個箱號沒有連字號，找不到位置。"
+        },
+        {
+          "caption": "改找實際使用的符號",
+          "head": [
+            "保冷箱號",
+            "出車冰袋數",
+            "回收冰袋數"
+          ],
+          "rows": [
+            [
+              "INO/62",
+              37,
+              29
+            ],
+            [
+              "IFO/24",
+              21,
+              16
+            ]
+          ],
+          "formula": "=FIND(\"/\",A2)",
+          "expect": 4,
+          "explain": "三個英文字母之後才是斜線，它的位置是四。"
+        }
+      ]
+    },
+    {
+      "h": "新增一列後，SUMIFS 的範圍只有一邊變長",
+      "check": "比對加總範圍和每段條件範圍。若一段從第 2 列到第 63 列，另一段卻只到第 62 列，尺寸就對不上。",
+      "steps": [
+        "在公式列逐段重新選取，讓每段的起訖列相同，欄數也一致。",
+        "挑一個箱號手算，再驗算整批。即使範圍同樣長，若錯開一列，仍可能加到別箱。不要用 IFERROR 一律回傳零，否則會把整批錯帳當成沒有回收。"
+      ],
+      "cases": []
+    }
+  ],
+  "prevent": [
+    "把數量和點收狀態拆成兩欄，數量只填數字。",
+    "每次換掃描器或匯入格式，先試一筆標準箱號、一筆格式不同的箱號和一筆未點收資料。"
+  ],
+  "wps": "",
+  "practice": [
+    {
+      "q": "回收欄顯示「29袋」，ISNUMBER 卻是 TRUE。怎麼辦？",
+      "choices": [
+        "刪掉末字",
+        "先查顯示格式和其他參照格",
+        "整欄改成文字"
+      ],
+      "correct": 1,
+      "why": "儲存值已是數值，顯示的單位不一定是輸入內容。"
+    },
+    {
+      "q": "尚未收到回收單，可以填零讓減法正常嗎？",
+      "choices": [
+        "可以，之後再說",
+        "改成負數",
+        "不行，先標待核對"
+      ],
+      "correct": 2,
+      "why": "填零會把未知的數量誤認為一袋也沒回收。"
+    },
+    {
+      "q": "箱號是 QZ/91，找斜線的位置會得到幾？",
+      "choices": [
+        "3",
+        "2",
+        "0"
+      ],
+      "correct": 0,
+      "why": "第一個字元是 Q，第二個是 Z，第三個才是斜線。"
+    }
+  ],
+  "related": [
+    "P1-02",
+    "P2-01",
+    "P3-02"
+  ],
+  "sources": [
+    {
+      "title": "How to correct a #VALUE! error",
+      "url": "https://support.microsoft.com/en-us/excel/how-to-correct-a-value-error"
+    },
+    {
+      "title": "IS functions",
+      "url": "https://support.microsoft.com/en-us/excel/functions/is-functions"
+    },
+    {
+      "title": "SUM function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/sum-function"
+    },
+    {
+      "title": "LEN function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/len-function"
+    },
+    {
+      "title": "IF function",
+      "url": "https://support.microsoft.com/en-us/excel/functions/if-function"
+    },
+    {
+      "title": "How to correct a #VALUE! error in FIND/FINDB and SEARCH/SEARCHB functions",
+      "url": "https://support.microsoft.com/en-us/excel/how-to-correct-a-value-error-in-find-findb-and-search-searchb-functions"
+    },
+    {
+      "title": "How to correct a #VALUE! error in the SUMIF/SUMIFS function",
+      "url": "https://support.microsoft.com/en-us/excel/how-to-correct-a-value-error-in-the-sumif-sumifs-function"
+    }
+  ]
+}
