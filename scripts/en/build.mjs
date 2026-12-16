@@ -92,7 +92,7 @@ ${l.shortcuts ? `<h2 id="shortcuts">Keyboard shortcuts</h2>\n${table({ head: ['A
 <h2 id="versions">Which versions work?</h2>
 <p>${esc(l.compat)}</p>
 <h2 id="practice">Practice</h2>
-<p>${esc(l.practiceIntro || 'Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below.')}${l.tasks.some(t => /^=/.test(t.a?.[0] || '')) ? ' The checker compares your formula with the model answers, so a different formula that also works may not be recognized.' : ''}</p>
+<p>${l.practiceIntro || 'Copy the table into cell A1 of a blank sheet and try each formula, or type your answer below.'}${l.tasks.some(t => /^=/.test(t.a?.[0] || '')) ? ' The checker compares your formula with the model answers, so a different formula that also works may not be recognized.' : ''}</p>
 ${l.data ? `<div class="xc-data-wrap"><div class="xc-data-cap en-cap"><span>${esc(l.data.caption)}</span><button class="xc-btn" type="button" id="enCopy">Copy table</button></div><div class="table-scroll"><table class="xc-data" id="enData"><thead><tr class="en-cols"><th></th>${l.data.head.map((_, c) => `<th>${col(c)}</th>`).join('')}</tr></thead><tbody>${[l.data.head, ...l.data.rows].map((r, n) => `<tr><th scope="row">${n + 1}</th>${r.map(c => n ? `<td>${esc(c)}</td>` : `<td><strong>${esc(c)}</strong></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
 <p class="en-score" aria-live="polite"><span id="enScore">0</span> of ${l.tasks.length} correct</p>
 ${l.tasks.map(task).join('\n')}

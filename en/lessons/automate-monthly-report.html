@@ -68,7 +68,7 @@ Sub ExportMonthlyReport()
     ' 3. Export the PDF next to the workbook
     pdfPath = ThisWorkbook.Path &amp; Application.PathSeparator &amp; _
               &quot;Report_&quot; &amp; Format(Now, &quot;yyyy-mm-dd_hhnn&quot;) &amp; &quot;.pdf&quot;
-    If Len(Dir(pdfPath)) &gt; 0 Then Err.Raise vbObjectError + 6, , &quot;That PDF already exists.&quot;
+    If FileExists(pdfPath) Then Err.Raise vbObjectError + 6, , &quot;That PDF already exists.&quot;
     ThisWorkbook.Worksheets(&quot;Report&quot;).ExportAsFixedFormat _
         Type:=xlTypePDF, Filename:=pdfPath
 
@@ -97,7 +97,15 @@ Private Sub WriteLog(result As String, filePath As String)
         .Cells(nextRow, 2).Value = result
         .Cells(nextRow, 3).Value = filePath
     End With
-End Sub</code></pre><p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The file name includes the time, so an earlier PDF is never overwritten. The macro tries to log both outcomes, after it shows the message. If the Log sheet is missing or protected, you get a second error, and you need to save the workbook to keep each log line.</p>
+End Sub
+
+Private Function FileExists(filePath As String) As Boolean
+    Dim hit As String
+    On Error Resume Next
+    hit = Dir(filePath)
+    FileExists = (Err.Number = 0 And Len(hit) &gt; 0)
+    On Error GoTo 0
+End Function</code></pre><p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The file name includes the time, so an earlier PDF is never overwritten. The macro tries to log both outcomes, after it shows the message. If the Log sheet is missing or protected, you get a second error, and you need to save the workbook to keep each log line.</p>
 <h2 id="button">Add a button</h2>
 <p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>
 <h2 id="mistakes">Before you hand it over</h2>

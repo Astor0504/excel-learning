@@ -55,8 +55,8 @@ Sub AddPositiveAmounts()
 
     For i = 2 To 100
         If IsNumeric(Cells(i, 2).Value) Then
-            If Cells(i, 2).Value &gt; 0 Then
-                total = total + Cells(i, 2).Value
+            If CDbl(Cells(i, 2).Value) &gt; 0 Then
+                total = total + CDbl(Cells(i, 2).Value)
             End If
         End If
     Next i
