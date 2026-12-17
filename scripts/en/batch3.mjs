@@ -382,7 +382,7 @@ Sub ExportMonthlyReport()
     ' 3. Export the PDF next to the workbook
     pdfPath = ThisWorkbook.Path & Application.PathSeparator & _
               "Report_" & Format(Now, "yyyy-mm-dd_hhnn") & ".pdf"
-    If FileExists(pdfPath) Then Err.Raise vbObjectError + 6, , "That PDF already exists."
+    EnsureFileDoesNotExist pdfPath
     ThisWorkbook.Worksheets("Report").ExportAsFixedFormat _
         Type:=xlTypePDF, Filename:=pdfPath
 
@@ -413,13 +413,26 @@ Private Sub WriteLog(result As String, filePath As String)
     End With
 End Sub
 
-Private Function FileExists(filePath As String) As Boolean
+Private Sub EnsureFileDoesNotExist(filePath As String)
     Dim hit As String
+    Dim errCode As Long
+    Dim errText As String
+
     On Error Resume Next
+    Err.Clear
     hit = Dir(filePath)
-    FileExists = (Err.Number = 0 And Len(hit) > 0)
+    errCode = Err.Number
+    errText = Err.Description
     On Error GoTo 0
-End Function`, html: '<p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The file name includes the time, so an earlier PDF is never overwritten. The macro tries to log both outcomes, after it shows the message. If the Log sheet is missing or protected, you get a second error, and you need to save the workbook to keep each log line.</p>' },
+
+    If errCode <> 0 Then
+        Err.Raise vbObjectError + 8, , _
+            "Could not check whether the PDF already exists (" & errCode & ": " & errText & ")."
+    End If
+    If Len(hit) > 0 Then
+        Err.Raise vbObjectError + 6, , "That PDF already exists."
+    End If
+End Sub`, html: '<p>Test it on a copy of the workbook first, because it writes files and refreshes data. The order matters. The check runs before the export, so a failed refresh doesn’t produce a PDF full of zeros. The file name includes the time, so an earlier PDF is never overwritten, and the macro stops if it cannot verify whether that file already exists. The macro tries to log both outcomes, after it shows the message. If the Log sheet is missing or protected, you get a second error, and you need to save the workbook to keep each log line.</p>' },
     { id: 'button', h: 'Add a button', html: '<p>Choose <strong>Insert &gt; Shapes</strong>, draw a rectangle on the Report sheet and type “Update and export report”. Right-click it, choose <strong>Assign Macro</strong> and select <code>ExportMonthlyReport</code>. In the shape’s properties, turn off printing so that the button doesn’t appear in the PDF.</p>' },
   ],
   points: { h: 'Before you hand it over', items: [
