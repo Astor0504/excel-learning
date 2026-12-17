@@ -101,12 +101,32 @@ ${l.tasks.map(task).join('\n')}
 <div class="lesson-nav">${prev ? `<a class="btn" href="${prev.slug}.html">← ${esc(prev.title)}</a>` : `<a class="btn" href="../index.html">← All lessons</a>`}${next ? `<a class="btn primary" href="${next.slug}.html">${esc(next.title)} →</a>` : `<a class="btn primary" href="../index.html">All lessons →</a>`}</div>
 </main></div>`;
   const path = `lessons/${l.slug}.html`;
-  return page({ path, zhPath: `lessons/${l.zh}.html`, title: l.title, desc: l.desc, type: 'article', depth: '../', body, ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.h1, description: l.desc, url: `${SITE}/en/${path}`, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Lesson', teaches: l.goals } });
+  const url = `${SITE}/en/${path}`;
+  const siteUrl = `${SITE}/en/`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${siteUrl}#website`, name: 'GRID / OPS', url: siteUrl, inLanguage: 'en' },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: l.title, description: l.desc, inLanguage: 'en', isPartOf: { '@id': `${siteUrl}#website` }, breadcrumb: { '@id': `${url}#breadcrumb` }, mainEntity: { '@id': `${url}#article` } },
+      { '@type': ['Article', 'LearningResource'], '@id': `${url}#article`, headline: l.h1, name: l.title, description: l.desc, url, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Lesson', teaches: l.goals, isPartOf: { '@id': `${siteUrl}#website` }, mainEntityOfPage: { '@id': `${url}#webpage` } },
+      { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All lessons', item: siteUrl }, { '@type': 'ListItem', position: 2, name: l.title }] },
+    ],
+  };
+  return page({ path, zhPath: `lessons/${l.zh}.html`, title: l.title, desc: l.desc, type: 'article', depth: '../', body, ld });
 }
 
 const indexTitle = 'Learn Excel with short, practical lessons';
 const indexDesc = 'Free Excel lessons on formulas, lookups, PivotTables, conditional formatting and data validation, with small datasets and practice problems.';
-const index = page({ path: '', zhPath: 'index.html', title: indexTitle, desc: indexDesc, type: 'website', depth: '', ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'GRID / OPS', url: `${SITE}/en/`, inLanguage: 'en' }, body: `<main class="en-home" id="main">
+const enSiteUrl = `${SITE}/en/`;
+const indexLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${enSiteUrl}#website`, name: 'GRID / OPS', url: enSiteUrl, inLanguage: 'en' },
+    { '@type': 'CollectionPage', '@id': `${enSiteUrl}#webpage`, url: enSiteUrl, name: indexTitle, description: indexDesc, inLanguage: 'en', isPartOf: { '@id': `${enSiteUrl}#website` }, mainEntity: { '@id': `${enSiteUrl}#itemlist` } },
+    { '@type': 'ItemList', '@id': `${enSiteUrl}#itemlist`, name: indexTitle, itemListElement: LESSONS.map((l, idx) => ({ '@type': 'ListItem', position: idx + 1, name: l.title, url: `${enSiteUrl}lessons/${l.slug}.html` })) },
+  ],
+};
+const index = page({ path: '', zhPath: 'index.html', title: indexTitle, desc: indexDesc, type: 'website', depth: '', ld: indexLd, body: `<main class="en-home" id="main">
 <h1>Learn Excel by solving small, real problems</h1>
 <p class="en-intro">Each lesson covers one topic, shows where people usually go wrong, and ends with practice you can check on the page.</p>
 <ol class="en-list">${LESSONS.map(l => `<li><a href="lessons/${l.slug}.html"><h2>${esc(l.title)}</h2><p>${esc(l.tldr)}</p><span>${l.tasks.length} practice ${l.tasks.some(t => t.a) ? 'problems' : 'questions'}</span></a></li>`).join('')}</ol>
