@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel 保護工作表：只開放指定儲存格填寫</title>
+<meta name="description" content="先解鎖可填範圍，再保護工作表；用範例驗收數量可改、公式不被覆寫，分清工作表保護與檔案加密。">
+<script src="../fix.js"></script>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../fix.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel 保護工作表：只開放指定儲存格填寫">
+<meta property="og:description" content="先解鎖可填範圍，再保護工作表；用範例驗收數量可改、公式不被覆寫，分清工作表保護與檔案加密。">
+<meta property="og:url" content="https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://excel.coachxue.com/#website", "name": "Excel 學習地圖", "url": "https://excel.coachxue.com/", "inLanguage": "zh-Hant", "alternateName": "GRID / OPS"}, {"@type": "WebPage", "@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#webpage", "url": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html", "name": "Excel 保護工作表：只開放指定儲存格填寫", "description": "先解鎖可填範圍，再保護工作表；用範例驗收數量可改、公式不被覆寫，分清工作表保護與檔案加密。", "inLanguage": "zh-Hant", "isPartOf": {"@id": "https://excel.coachxue.com/#website"}, "breadcrumb": {"@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#breadcrumb"}, "mainEntity": {"@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#article"}}, {"@type": "Article", "@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#article", "headline": "Excel 保護工作表：只開放指定儲存格填寫", "name": "Excel 保護工作表：只開放指定儲存格填寫", "description": "先解鎖可填範圍，再保護工作表；用範例驗收數量可改、公式不被覆寫，分清工作表保護與檔案加密。", "url": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "isPartOf": {"@id": "https://excel.coachxue.com/#website"}, "mainEntityOfPage": {"@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#webpage"}}, {"@type": "BreadcrumbList", "@id": "https://excel.coachxue.com/fix/unlock-input-cells-on-protected-sheet.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Excel 學習地圖", "item": "https://excel.coachxue.com/"}, {"@type": "ListItem", "position": 2, "name": "Excel 出錯怎麼辦", "item": "https://excel.coachxue.com/fix/"}, {"@type": "ListItem", "position": 3, "name": "Excel 保護工作表：只開放指定儲存格填寫"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> Excel 學習地圖</a></div>
+<div class="tools"><a class="btn" href="index.html">出錯怎麼辦</a></div></nav>
+<main class="fix-page" id="main">
+<p><a href="index.html">← Excel 出錯怎麼辦</a></p><h1>Excel 保護工作表：只開放指定儲存格填寫</h1>
+<p>想讓別人只能填 Excel 的指定儲存格，先取消這些格子的「鎖定」，再啟用「<a href="https://support.microsoft.com/zh-tw/excel/protect-a-worksheet" rel="noopener">保護工作表</a>」。順序不能反：只勾「鎖定」但沒保護工作表，格子仍可編輯。</p>
+<p>例如，只開放 B2:B4 讓同事改數量，單價和小計公式都不解鎖。微軟繁中說明：「<a href="https://support.microsoft.com/zh-tw/excel/protect-a-worksheet" rel="noopener">工作表層級保護並非安全性功能</a>。」這能減少誤改，不是把 Excel 檔案加密，也不限制誰能開啟或讀取資料。</p>
+<h2>先做一份可驗收的練習表</h2>
+<p>把下面的虛構文具領用表依四欄填入空白工作表 A1:D5。D2:D4 是小計公式，D5 請明確輸入 =SUM(D2:D4)，別在公式前面加單引號。</p>
+<div class="sheet"><div class="scroll" tabindex="0"><table><tr><th scope="col">品項</th><th scope="col">數量</th><th scope="col">單價</th><th scope="col">小計</th></tr><tr><td>便條本</td><td>5</td><td>120</td><td>=B2*C2</td></tr><tr><td>螢光筆</td><td>3</td><td>80</td><td>=B3*C3</td></tr><tr><td>書籤</td><td>2</td><td>150</td><td>=B4*C4</td></tr><tr><td>合計</td><td></td><td></td><td>=SUM(D2:D4)</td></tr></table></div></div>
+<p>原本三筆小計是 600、240、300，D5 合計為 1,140。只把數量欄 B2:B4 淺色標示，可看出哪裡能填；顏色只是提示，設定保護後才真的限制編輯。可在欄名寫「這欄可填」，不必只靠顏色猜。</p>
+<h2>先解鎖 B2:B4，再保護整張工作表</h2>
+<p>1. 確認工作表還沒保護。在桌面版，選取 B2:B4，<a href="https://support.microsoft.com/zh-tw/excel/lock-cells-to-protect-them-in-excel-for-mac" rel="noopener">開啟「儲存格格式」</a>（Windows：Ctrl+1；Mac：Command+1），到「保護」頁籤取消勾選「鎖定」，按確定。已拿來使用的舊表可能有別處已解除鎖定，別把「這次只選 B 欄」當成其他格一定鎖住；先用副本檢查單價、公式、標題和其他輸入區。</p>
+<p>2. 到「<a href="https://support.microsoft.com/zh-tw/excel/protect-a-worksheet-in-mac" rel="noopener">校閱 → 保護工作表</a>」，保留「選取未鎖定的儲存格」，其他動作按需要開放。初次練習不設密碼，方便驗完後還原；不設密碼代表能編輯該檔的人也能取消工作表保護，不適合拿來管權限。正式範本若要防止誤取消保護，可另設工作表密碼並妥善保存。</p>
+<p>3. 把 B3 的 3 改成 4：應能輸入，D3 應從 240 變 320，D5 應從 1,140 變 1,220。再試輸入 C3 或覆寫 D3，應被拒絕；取消變更即可。若 B3 也不能改，先解除保護，確認解鎖的是 B2:B4，不是只點到 B2，再重新保護。若 D3 也能改，核對 D3 的「鎖定」和工作表是否真的在保護狀態。</p>
+<h2>版本與常見問答</h2>
+<h3>Q：不用訂閱 Microsoft 365 可以做嗎？</h3>
+<p>A：微軟也列出部分買斷桌面版本，例如 Excel 2021、2024；Mac 的官方指南包含相應 Mac 版本。網頁版步驟不同，請看<a href="https://support.microsoft.com/zh-tw/excel/protect-a-worksheet" rel="noopener">微軟說明</a>。這次未實測網頁版。單純開放某區給所有可編輯者，和只開放給指定 Windows 網域使用者，是不同功能；<a href="https://support.microsoft.com/zh-tw/support/known-issues/can-t-edit-certain-cells-in-a-protected-worksheet-in-excel-for-mac" rel="noopener">Mac 不支援後者的 Active Directory 權限</a>。</p>
+<h3>Q：公式鎖了，為什麼還會跟著數量變？</h3>
+<p>A：鎖定是不能覆寫公式，不是停止計算。只要 B3 改了，引用它的 D3 和 D5 就會照公式更新。</p>
+<h3>Q：設了工作表密碼，就能分享給不該看單價的人嗎？</h3>
+<p>A：不能。若對方不應看到單價，分享前請另存不含單價的版本並檢查檔案內容。若目的是讓未獲授權的人連檔案都不能開，使用受控的檔案分享權限或<a href="https://support.microsoft.com/zh-tw/excel/get-started/protect-an-excel-file" rel="noopener">檔案層級加密</a>，不用工作表保護替代。可接著閱讀「<a href="../lessons/P3-05.html">保護與安全</a>」。</p>
+</main>
+<footer>Excel 學習地圖<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer></body></html>
