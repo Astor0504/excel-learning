@@ -6,6 +6,14 @@
 - **GitHub**: Astor0504/excel-learning
 
 ## 環境變數（Vercel Production）
+
+12/22 換網域（尚未執行）：Excel 的 ALLOWED_ORIGINS 於 12/20 在 Project、Shared 均未設定。DNS 與 HTTPS 就緒、推送前，只在 Production 新增下列 Config，再重新部署核准版本。不要用萬用字元；保留舊站，其他環境不改。
+
+```text
+ALLOWED_ORIGINS=https://excel-learning-theta.vercel.app,https://excel.coachxue.com,https://coachxue.com,https://www.coachxue.com
+```
+
+上方四個完整來源由後端在執行時讀取，不硬編在處理程式裡。重新部署後再驗舊站、新站、入口與 www 的聊天／朗讀；本機驗證不能當作正式服務已通。
 - `GROQ_API_KEY`：AI 教練用 Groq **免費方案**（不綁信用卡）。Astor 2026-12-15 要求網站不得呼叫付費 AI，**不要改回 Anthropic 或其他付費 API**；模型與長度限制在 `api/_ai.js`。沒設金鑰時回 503，前端顯示暫停服務
 - `AZURE_KEY`、`AZURE_REGION=eastasia`
 
