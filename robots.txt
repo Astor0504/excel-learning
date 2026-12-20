@@ -16,4 +16,4 @@ Disallow: /api$
 Disallow: /api/
 Disallow: /api?
 
-Sitemap: https://excel-learning-theta.vercel.app/sitemap.xml
+Sitemap: https://excel.coachxue.com/sitemap.xml

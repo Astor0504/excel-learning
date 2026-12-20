@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LESSONS } from './lessons.mjs';
-const SITE = 'https://excel-learning-theta.vercel.app';
+const SITE = 'https://excel.coachxue.com';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../en');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const col = i => String.fromCharCode(65 + i);

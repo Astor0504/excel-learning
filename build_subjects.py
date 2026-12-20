@@ -719,7 +719,7 @@ def _excel_home_page(entries):
     body = "\n".join(sections)
     return f"""<!doctype html>
 <html lang="zh-TW"><head>
-<meta name="api-base" content="https://excel-learning-theta.vercel.app"><meta charset="utf-8">
+<meta name="api-base" content="https://excel.coachxue.com"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Excel 學習地圖（macOS 版）：從快捷鍵到 VBA，5 階段 21 課，含速查表、AI 助教與自然語音朗讀。支援 WPS Office 快捷鍵對照。">
 <meta property="og:type" content="website">
