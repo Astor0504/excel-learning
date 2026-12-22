@@ -1,6 +1,65 @@
 {
   "version": 2,
   "functions": {
-    "api/*.js": { "maxDuration": 60 }
-  }
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "excel-learning-theta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://excel.coachxue.com/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "excel-learning-theta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://excel.coachxue.com/",
+      "permanent": true
+    },
+    {
+      "source": "/fix/fix-spill-error.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "excel-learning-theta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://excel.coachxue.com/fix/fix-spill-error.html",
+      "permanent": true
+    },
+    {
+      "source": "/fix/pivot-table-not-updating.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "excel-learning-theta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://excel.coachxue.com/fix/pivot-table-not-updating.html",
+      "permanent": true
+    },
+    {
+      "source": "/fix/conditional-formatting-whole-row.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "excel-learning-theta\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://excel.coachxue.com/fix/conditional-formatting-whole-row.html",
+      "permanent": true
+    }
+  ]
 }
