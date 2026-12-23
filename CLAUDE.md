@@ -1,19 +1,19 @@
 # Excel 學習站
 
 ## 部署
-- **Vercel（主）**: https://excel-learning-theta.vercel.app
+- **正式網址（Vercel）**: https://excel.coachxue.com（舊網址 excel-learning-theta.vercel.app 首頁會轉址）
 - **Netlify 舊跳板**：2026-12-11 已棄用（`splendorous-alpaca-7e65de`，回 404 屬預期，不修、不重建）
 - **GitHub**: Astor0504/excel-learning
 
 ## 環境變數（Vercel Production）
 
-12/22 換網域（尚未執行）：Excel 的 ALLOWED_ORIGINS 於 12/20 在 Project、Shared 均未設定。DNS 與 HTTPS 就緒、推送前，只在 Production 新增下列 Config，再重新部署核准版本。不要用萬用字元；保留舊站，其他環境不改。
+`ALLOWED_ORIGINS`（Production）的預期值如下（12/22 已換網域；實際設定以 Vercel 後台為準）。後端執行時讀取，不硬編在程式裡，也不要用萬用字元：
 
 ```text
 ALLOWED_ORIGINS=https://excel-learning-theta.vercel.app,https://excel.coachxue.com,https://coachxue.com,https://www.coachxue.com
 ```
 
-上方四個完整來源由後端在執行時讀取，不硬編在處理程式裡。重新部署後再驗舊站、新站、入口與 www 的聊天／朗讀；本機驗證不能當作正式服務已通。
+改這個值後要重新部署，並在正式站實測聊天／朗讀；本機驗證不能當作正式服務已通。
 - `GROQ_API_KEY`：AI 教練用 Groq **免費方案**（不綁信用卡）。Astor 2026-12-15 要求網站不得呼叫付費 AI，**不要改回 Anthropic 或其他付費 API**；模型與長度限制在 `api/_ai.js`。沒設金鑰時回 503，前端顯示暫停服務
 - `AZURE_KEY`、`AZURE_REGION=eastasia`
 
@@ -39,7 +39,7 @@ Excel 站建立了一套 lesson 結構，新增課程請沿用：
 
 ## 頁首標籤、關於與隱私頁（工作站共用工具）
 - `../tools/seo_apply.py`：補 canonical／hreflang／OG／結構化資料／字型與圖示連結，產生 sitemap.xml、robots.txt。標記在 `<!-- seo:start/end -->` 之間，可重複執行。
-- `../tools/site_pages.py`：產生 about.html、privacy.html（中英）、頁尾連結、中文課的 EN 按鈕。**上線前要填 `CONTACT`**，放 AdSense 時把 `AD_SECTION` 改 True。
+- `../tools/site_pages.py`：產生 about.html、privacy.html（中英）、頁尾連結、中文課的 EN 按鈕。聯絡信箱在 `CONTACT`（已填），放 AdSense 時把 `AD_SECTION` 改 True。
 - 字型不再用 `styles.css` 的 `@import`（會擋住畫面 5 秒以上），改由各頁 `<head>` 非阻塞載入；新增頁面要記得跑上面兩支工具。
 
 ## 建站時的部署流程
