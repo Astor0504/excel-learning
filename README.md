@@ -4,6 +4,12 @@
 
 **線上網址：** https://excel.coachxue.com
 
+## 畫面截圖
+
+| 首頁 | 課程頁 | AI 學習教練 |
+| :-: | :-: | :-: |
+| <img src="docs/screenshots/01-home.webp" alt="Excel 資料工作室首頁" width="260"> | <img src="docs/screenshots/02-lesson.webp" alt="Excel 資料工作室課程頁" width="260"> | <img src="docs/screenshots/03-ai-coach.webp" alt="Excel 資料工作室AI 學習教練" width="260"> |
+
 ## 課程地圖（5 個階段、22 課）
 
 - **P1 基礎：** macOS 快捷鍵、基礎函式、條件判斷
