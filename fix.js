@@ -6,3 +6,11 @@ document.addEventListener('click', e => {
   q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong')); b.classList.add(ok ? 'right' : 'wrong');
   q.querySelector('.fb').textContent = ok ? '答對了。' + q.dataset.why : '還不對，再想想看。';
 });
+document.addEventListener('DOMContentLoaded', () => {
+  // 整串都是連結的清單：拉高到手指好按
+  document.querySelectorAll('.fix-page :is(ul,ol):not(.fix-list)').forEach(l => {
+    if ([...l.children].every(li => li.firstElementChild?.tagName === 'A' && li.textContent === li.firstElementChild.textContent)) l.classList.add('fix-links');
+  });
+  const h = [...document.querySelectorAll('.fix-page h2')].find(x => x.textContent.trim() === '想從頭學');
+  if (h?.nextElementSibling?.tagName === 'UL') h.nextElementSibling.classList.add('fix-next');
+});

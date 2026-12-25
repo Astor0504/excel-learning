@@ -1,5 +1,7 @@
 /* 「Excel 出錯怎麼辦」頁（fix/）專用；HTML 由 scripts/build_fix.py 產生 */
-.fix-page{max-width:800px;margin:0 auto;padding:24px 20px 80px}
+/* styles.css 對首頁 main 的寬度設定比較強，選擇器要寫到這麼細才蓋得過 */
+body:not([data-lesson-slug]) main.fix-page{max-width:800px;margin:0 auto;padding:24px 20px 80px}
+.fix-page :is(p,li) a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .fix-page h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:10px 0 16px}
 .fix-page h2{font-size:23px;line-height:1.5;margin:44px 0 10px}
 .fix-page h3{font-size:18px;margin:26px 0 6px}
@@ -23,6 +25,14 @@
 .fq .fb:empty{display:none}
 .fix-list{list-style:none;padding:0}
 .fix-list li{border-bottom:1px solid var(--line);margin:0}
-.fix-list a{display:block;padding:14px 4px;color:inherit}
+.fix-page .fix-list a{display:block;padding:14px 4px;color:inherit;text-decoration:none}
 .fix-list strong{display:block;font-size:18px}
+.fix-list strong::after{content:" →"}
+.fix-page .fix-links li{margin:0}
+.fix-page .fix-links a{display:block;padding:9px 0}
+/* 「想從頭學」的課程連結：fix.js 加上 class，做成按鈕 */
+.fix-page .fix-next{list-style:none;padding:0;display:grid;gap:10px}
+.fix-page .fix-next li{margin:0}
+.fix-page .fix-next a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line-strong);background:var(--studio-lime);color:var(--studio-ink);font-weight:700;text-decoration:none}
+.fix-page .fix-next a::after{content:"→"}
 .fix-list span{color:var(--muted);font-size:15px}
