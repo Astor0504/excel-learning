@@ -36,3 +36,5 @@ body:not([data-lesson-slug]) main.fix-page{max-width:800px;margin:0 auto;padding
 .fix-page .fix-next a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line-strong);background:var(--studio-lime);color:var(--studio-ink);font-weight:700;text-decoration:none}
 .fix-page .fix-next a::after{content:"→"}
 .fix-list span{color:var(--muted);font-size:15px}
+/* 返回連結：手機好按 */
+body:not([data-lesson-slug]) .fix-page > p:first-child > a{display:inline-block;padding:11px 0}

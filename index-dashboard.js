@@ -21,7 +21,7 @@ import { SEARCH_INDEX } from './search-index.js';
     {name:'專業報表手', slugs:['P3-01','P3-02','P3-03','P3-04','P3-05']},
     {name:'資料工程師', slugs:['P4-01','P4-02','P4-03','P4-04']},
     {name:'自動化大師', slugs:['P5-01','P5-02']},
-    {name:'全能導師', slugs:SEARCH_INDEX.map(function(e){ return e.u.match(/P\d-\d{2}/)[0]; })}, // 全部 22 課
+    {name:'全能導師', slugs:SEARCH_INDEX.map(function(e){ return e.u.match(/P\d-\d{2}/)[0]; }).filter(function(s){ return s !== 'P4-05' && s !== 'P5-05'; })}, // 維持原本的 20 課，已解鎖的人不會被收回
   ];
 
   // 簡潔線條 SVG icons（避免 emoji/AI 感）

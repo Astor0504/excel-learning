@@ -43,6 +43,7 @@ Excel 站建立了一套 lesson 結構，新增課程請沿用：
 - 字型不再用 `styles.css` 的 `@import`（會擋住畫面 5 秒以上），改由各頁 `<head>` 非阻塞載入；新增頁面要記得跑上面兩支工具。
 
 ## 建站時的部署流程
+0. 推送前先跑 `node scripts/check_js.mjs`：每課 `lesson-data/*.js` 都要載得進來（2026-12-15 漏了 9 個引號，4 課的練習和知識在線上消失 11 天）
 1. `git push` → Vercel 自動部署
 2. 驗證 5 個關鍵 URL 都 200：`/`、`/quiz-data.js`、`/lessons/<id>.html`、`/lessons/img/<svg>`、`/styles.css`
 
