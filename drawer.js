@@ -230,17 +230,6 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
   buildTabs();
   render();
 
-  // 課程頁把浮動工具收成同一條 rail，避免互相蓋住內容
-  if (document.body.dataset.lessonSlug) {
-    var rail = document.getElementById('lessonFabRail');
-    if (!rail) {
-      rail = document.createElement('div');
-      rail.id = 'lessonFabRail';
-      document.body.appendChild(rail);
-    }
-    ['ttsFab', 'aiFab', 'cheatFab'].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) rail.appendChild(el);
-    });
-  }
+  // 放進學習工具列（app.js 建立）
+  if (window.__dockAdd) window.__dockAdd(fab);
 })();

@@ -760,9 +760,9 @@ html[data-theme="dark"] .hero-capability-card-num{color:rgba(123,168,137,.26)}
   box-shadow:0 14px 30px rgba(66,54,33,.07);
 }
 .hero-featured-lessons[data-mode="starter"] .hero-featured-badge,
-.hero-capability-map[data-mode="starter"] .hero-capability-eyebrow{color:#6e9d7c}
+.hero-capability-map[data-mode="starter"] .hero-capability-eyebrow{color:var(--tag-green)}
 .hero-featured-lessons[data-mode="work"] .hero-featured-badge,
-.hero-capability-map[data-mode="work"] .hero-capability-eyebrow{color:#6b8fb5}
+.hero-capability-map[data-mode="work"] .hero-capability-eyebrow{color:var(--tag-blue)}
 .hero-featured-lessons[data-mode="auto"] .hero-featured-badge,
 .hero-capability-map[data-mode="auto"] .hero-capability-eyebrow{color:#8c75bc}
 .hero-featured-lessons[data-mode="work"] .hero-featured-badge{background:rgba(107,143,181,.14)}
@@ -828,10 +828,6 @@ main > .hero .progress{margin-top:14px}
   .hero-capability-card h3{font-size:22px}
 }
 
-/* Mobile home keeps the primary learning actions unobstructed. */
-@media (max-width:760px){
-  body:not([data-lesson-slug]) .pomo{display:none !important}
-}
 @media (max-width:980px){
   .hero-featured-grid,
   .hero-capability-defaults,
@@ -948,7 +944,7 @@ html[data-theme="dark"] .lesson-kickoff{
   letter-spacing:.08em;
   text-transform:uppercase;
 }
-.lesson-downloads-eyebrow{color:#aa6b13}
+.lesson-downloads-eyebrow{color:var(--eyebrow-amber)}
 .lesson-kickoff-eyebrow{color:var(--accent)}
 .lesson-downloads-head > div,
 .lesson-kickoff-head > div,
@@ -1153,13 +1149,13 @@ html[data-theme="dark"] .lesson-kickoff-workbook{
   line-height:1.55;
   color:var(--muted);
 }
-.lesson-badge-version .lesson-badge-label{color:#5577c8}
-.lesson-badge-mac .lesson-badge-label{color:#4f8f78}
-.lesson-badge-fallback .lesson-badge-label{color:#9b7a2a}
+.lesson-badge-version .lesson-badge-label{color:var(--tag-blue)}
+.lesson-badge-mac .lesson-badge-label{color:var(--tag-green)}
+.lesson-badge-fallback .lesson-badge-label{color:var(--eyebrow-amber)}
 .lesson-badge-pro .lesson-badge-label{color:var(--accent)}
-.lesson-badge-workflow .lesson-badge-label{color:#6b8fb5}
+.lesson-badge-workflow .lesson-badge-label{color:var(--tag-blue)}
 .lesson-badge-platform .lesson-badge-label{color:var(--accent-2)}
-.lesson-badge-compat .lesson-badge-label{color:#c17358}
+.lesson-badge-compat .lesson-badge-label{color:var(--tag-rust)}
 @media (max-width:760px){
   .lesson-badge-rail{display:grid;grid-template-columns:1fr}
 }
@@ -1175,7 +1171,7 @@ html[data-theme="dark"] .lesson-compass{
   border-color:#554731;
 }
 .lesson-compass-eyebrow{
-  color:#b37a18;
+  color:var(--eyebrow-amber);
 }
 html[data-theme="dark"] .lesson-compass-eyebrow{color:#f0c36b}
 .lesson-compass-title{
@@ -1213,7 +1209,7 @@ html[data-theme="dark"] .lesson-compass-block{background:rgba(15,18,16,.3)}
   margin-bottom:8px;
   font-size:12px;
   font-weight:700;
-  color:#b37a18;
+  color:var(--eyebrow-amber);
 }
 html[data-theme="dark"] .lesson-compass-label{color:#f0c36b}
 .lesson-compass-block p{
@@ -1426,66 +1422,10 @@ html[data-theme="dark"] .lesson-variant-note{
   border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);
   font-variant-numeric:tabular-nums;align-items:center;gap:8px}
 .float-toolbar .pomo-mini.open{display:flex}
-body[data-lesson-slug] footer{padding-bottom:180px}
-body[data-lesson-slug] #lessonFabRail{
-  position:fixed;
-  right:20px;
-  bottom:92px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  align-items:flex-end;
-  z-index:1000;
-}
-body[data-lesson-slug] #lessonFabRail > #aiFab,
-body[data-lesson-slug] #lessonFabRail > #ttsFab,
-body[data-lesson-slug] #lessonFabRail > #cheatFab{
-  position:relative;
-  inset:auto;
-  right:auto;
-  bottom:auto;
-  left:auto;
-  top:auto;
-  margin:0;
-  transform:none;
-}
-body[data-lesson-slug] #lessonFabRail > #aiFab:hover,
-body[data-lesson-slug] #lessonFabRail > #ttsFab:hover,
-body[data-lesson-slug] #lessonFabRail > #cheatFab:hover{
-  transform:scale(1.08);
-}
 @media (max-width:520px){
   .float-toolbar{right:10px;bottom:10px}
   .float-toolbar .fab{width:42px;height:42px;font-size:18px}
 }
-@media (max-width:640px){
-  body[data-lesson-slug] .pomo{display:none}
-  body[data-lesson-slug] #lessonFabRail{
-    right:12px;
-    bottom:calc(env(safe-area-inset-bottom, 0px) + 12px);
-    flex-direction:row;
-    gap:6px;
-    padding:6px;
-    border-radius:999px;
-    border:1px solid rgba(110,147,109,.16);
-    background:rgba(255,253,248,.78);
-    box-shadow:0 10px 24px rgba(66,54,33,.12);
-    backdrop-filter:blur(14px);
-  }
-  body[data-lesson-slug] #lessonFabRail > #aiFab,
-  body[data-lesson-slug] #lessonFabRail > #ttsFab,
-  body[data-lesson-slug] #lessonFabRail > #cheatFab{
-    width:42px;
-    height:42px;
-    font-size:18px;
-  }
-  html[data-theme="dark"] body[data-lesson-slug] #lessonFabRail{
-    background:rgba(31,35,33,.82);
-    border-color:rgba(148,182,144,.16);
-  }
-  body[data-lesson-slug] footer{padding-bottom:132px}
-}
-
 /* ===== Formula Breakdown Animation ===== */
 .formula-demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 24px;margin:20px 0;overflow:hidden}
@@ -3054,6 +2994,11 @@ html[data-theme="dark"] .xc-vba pre{background:#0E0F0F;border:1px solid var(--li
 .xc-diff-pill.is-challenge{color:#C92A2A;border-color:#FFA8A8}
 .xc-diff-pill.is-challenge .xc-diff-dot{background:#FA5252}
 html[data-theme="dark"] .xc-diff-pill{background:transparent}
+html[data-theme="dark"] .xc-diff-pill.is-easy{color:#69DB7C}
+html[data-theme="dark"] .xc-diff-pill.is-normal{color:#74C0FC}
+html[data-theme="dark"] .xc-diff-pill.is-harder{color:#FFD43B}
+html[data-theme="dark"] .xc-diff-pill.is-hard{color:#FFA94D}
+html[data-theme="dark"] .xc-diff-pill.is-challenge{color:#FF8787}
 .xc-hands-desc{font-size:14.5px;line-height:1.55;color:var(--text)}
 .xc-hands-item.is-done .xc-hands-desc{color:var(--muted);text-decoration:line-through;
   text-decoration-color:var(--line)}
@@ -4523,7 +4468,6 @@ body[data-lesson-slug][data-focus-mode="on"] .lesson > .lesson-kickoff,
 body[data-lesson-slug][data-focus-mode="on"] .lesson > .lesson-compass,
 body[data-lesson-slug][data-focus-mode="on"] .lesson > .lesson-pro-note,
 body[data-lesson-slug][data-focus-mode="on"] .lesson > .notes,
-body[data-lesson-slug][data-focus-mode="on"] #lessonFabRail,
 body[data-lesson-slug][data-focus-mode="on"] #aiFab,
 body[data-lesson-slug][data-focus-mode="on"] #ttsFab,
 body[data-lesson-slug][data-focus-mode="on"] #cheatFab,
@@ -5582,4 +5526,66 @@ footer{
   body[data-lesson-slug] .nav .brand{flex:none}
   body[data-lesson-slug] .nav .brand-lockup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   body[data-lesson-slug] .nav .tools{gap:4px}
+}
+
+/* ===== 學習工具列：手機在畫面底部、電腦在右下角，內文不再被浮動圓鈕蓋住 ===== */
+body.has-dock{--dock-h:56px;padding-bottom:calc(var(--dock-h) + 20px + env(safe-area-inset-bottom,0px))}
+body[data-lesson-slug].has-dock footer{padding-bottom:24px}
+#studyDock{
+  position:fixed;right:20px;bottom:16px;z-index:1000;
+  display:flex;align-items:stretch;height:var(--dock-h);
+  background:#0B0E0C;color:#F7F8F3;border:1px solid #0B0E0C;
+  box-shadow:0 8px 24px rgba(8,11,9,.22);
+}
+#studyDock > button,#studyDock > .pomo{
+  position:static;inset:auto;width:auto;height:auto;min-width:72px;margin:0;padding:0 14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-left:1px solid rgba(247,248,243,.18);border-radius:0;box-shadow:none;
+  background:transparent;color:inherit;font-size:15px;font-weight:700;transform:none;opacity:1;
+}
+#studyDock > :first-child{border-left:0}
+#studyDock > button:hover,#studyDock > button:focus-visible{background:var(--accent-lime,#C8FF3D);color:#0B0E0C;transform:none;box-shadow:none}
+#studyDock .dock-icon{font-size:18px;line-height:1}
+#studyDock .dock-label{white-space:nowrap}
+#studyDock > .pomo{gap:4px;padding:0 6px 0 14px}
+#studyDock > .pomo .time{min-width:46px;font-size:15px;color:inherit}
+#studyDock > .pomo button{width:40px;height:40px;color:inherit;font-size:16px}
+#studyDock > .pomo button:hover{background:rgba(247,248,243,.16)}
+#studyDock .cd-badge{position:static}
+html[data-theme="dark"] #studyDock{border-color:rgba(247,248,243,.4)}
+body[data-floating-surface="ai"] #studyDock,
+body[data-floating-surface="tts"] #studyDock,
+body[data-lesson-slug][data-focus-mode="on"] #studyDock{visibility:hidden}
+.nav .tools #ttsFab.in-nav{position:static;width:auto;height:auto;border-radius:2px;box-shadow:none;transform:none;white-space:nowrap;gap:6px}
+@media (max-width:760px){
+  #studyDock{left:0;right:0;bottom:0;height:auto;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px rgba(8,11,9,.14)}
+  #studyDock > button{flex:1 1 0;min-width:0;height:var(--dock-h);padding:0 4px;flex-direction:column;gap:3px;font-size:12px}
+  #studyDock > .pomo{flex:0 0 auto;height:var(--dock-h);padding:0 4px 0 8px;gap:0}
+  #studyDock > .pomo > span:first-child{display:none}
+  #studyDock > .pomo .time{font-size:14px;min-width:42px}
+  /* 首頁手機版：主要動作優先，不放番茄鐘 */
+  body.dock-solo{padding-bottom:0}
+  body.dock-solo #studyDock{display:none}
+}
+@media (max-width:374px){
+  .nav .tools #ttsFab.in-nav .dock-label{display:none}
+}
+@media print{#studyDock{display:none}}
+
+/* ===== 2026-12-25 易讀性：對比、行寬、字級 ===== */
+:root{--eyebrow-amber:#7A4E08;--tag-blue:#2F55B0;--tag-green:#1F6B4C;--tag-rust:#97452A}
+html[data-theme="dark"]{--eyebrow-amber:#F0B756;--tag-blue:#9DB6FF;--tag-green:#7FD6AE;--tag-rust:#F2A78C}
+/* 首頁：選中的路線卡是螢光綠底，文字一律用深色 */
+.hero-mode-card.is-active .hero-mode-card-phase,
+.hero-mode-card.is-active .hero-mode-card-summary,
+.hero-mode-card.is-active .hero-mode-card-start{color:#0A0D0B}
+body:not([data-lesson-slug]) .hero .streak-badge.alt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+body:not([data-lesson-slug]) .hero .hero-helper-note{color:#3A423B}
+/* 單欄文章：電腦版一行約 45 字，不要拉到滿版 */
+body:not([data-lesson-slug]) main.fix-page{max-width:800px}
+body:not([data-lesson-slug]) main.en-home{max-width:860px}
+
+/* iPhone：輸入框小於 16px 時，一點下去整頁會自動放大 */
+@media (max-width:820px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px !important}
 }
