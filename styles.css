@@ -3043,7 +3043,7 @@ html[data-theme="light"] .lt-bar,html:not([data-theme]) .lt-bar{background:rgba(
 /* 列印時展開全部 */
 @media print{
   .lt-bar{display:none}
-  .lt-panel{display:block !important}
+  .lt-panel{display:block !important;animation:none !important} /* 淡入會從全透明開始，練習和知識會印成空白頁 */
 }
 
 /* ===== Home Academy Refresh ===== */
@@ -5199,6 +5199,7 @@ footer{
 #studyDock > .pomo button:hover{background:rgba(247,248,243,.16)}
 html[data-theme="dark"] #studyDock{border-color:rgba(247,248,243,.4)}
 body.has-dock{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html:has(body.has-dock){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))} /* 用 Tab 移動時，停留的按鈕不要被工具列蓋住 */
 body.has-dock footer{padding-bottom:24px}
 body[data-floating-surface="ai"] #studyDock,
 body[data-floating-surface="tts"] #studyDock,
@@ -5211,6 +5212,7 @@ body[data-lesson-slug][data-focus-mode="on"]{padding-bottom:0}
 }
 @media (min-width:981px){
   body.has-dock{padding-bottom:0}
+  html:has(body.has-dock){scroll-padding-bottom:0}
   #studyDock{
     left:max(28px,calc(50% - 692px));right:auto;bottom:16px;width:250px;flex-wrap:wrap;
     padding-bottom:0;border-width:1px;

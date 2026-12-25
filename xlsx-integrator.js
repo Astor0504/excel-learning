@@ -1089,7 +1089,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
     }
     // 載入既有進度
     try {
-      var saved = JSON.parse(localStorage.getItem('xc-inter-'+slug)||'{}');
+      var saved = JSON.parse(localStorage.getItem('xc-inter-'+slug)||'{}') || {};
       done = saved;
       var n = Object.keys(done).filter(function(k){return done[k];}).length;
       interSec.querySelector('.xc-progress-count').textContent = n;

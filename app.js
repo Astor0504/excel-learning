@@ -2035,6 +2035,21 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
       };
     }
 
+    // 這條路線走完，但課表還有沒學的：接著推下一課，不要停在回顧
+    const all = getModeEntries("all");
+    const rest = all.slice(all.indexOf(lastLesson) + 1).find(open) || all.find(open);
+    if (rest) {
+      const guide = LESSON_GUIDE[getLessonSlugFromEntry(rest)];
+      return {
+        type: "next",
+        entry: rest,
+        label: `${selected.label} 走完了，接著學`,
+        summary: guide?.focus || rest.b || "",
+        note: guide?.nextWhy || selected.mindset,
+        cta: "開始這課",
+      };
+    }
+
     return {
       type: "review-all",
       entry: null,
@@ -3327,11 +3342,13 @@ window.__TTS = (function(){
         announceDeviceMode();
         speakChunks(getSectionText(h2), 0, { scope: 'section', title: headingLabel(h2), anchor: h2 });
         panel.classList.add('open');
+        opener = b;
       };
       h2.appendChild(b);
     });
   }
 
+  let opener = null; // 關閉面板後，焦點回到打開它的那顆按鈕
   panel = document.createElement('div');
   panel.id = 'ttsPanel';
   panel.innerHTML = `
@@ -3446,8 +3463,10 @@ window.__TTS = (function(){
       stopAll(true);
       panel.classList.remove('open');
       FLOATING_UI.deactivate('tts');
+      opener?.focus({ preventScroll: true });
     }
   });
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') panel.querySelector('[data-act="close"]').click(); });
   function restartFromCurrent(){
     const playing = (audio && audio.src) || synth.speaking || synth.paused;
     if (!playing || !queue.length) return;
@@ -3493,6 +3512,8 @@ window.__TTS = (function(){
     if (willOpen) {
       FLOATING_UI.activate('tts');
       announceDeviceMode();
+      opener = fab;
+      panel.querySelector('[data-act="toggle"]').focus({ preventScroll: true }); // 工具列會收起來，鍵盤焦點要跟進面板
     }
     else FLOATING_UI.deactivate('tts');
     updatePanelStatus();
