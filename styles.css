@@ -5568,10 +5568,9 @@ footer{
   .streak-badge{min-width:0;padding:8px 10px;font-size:12px}
 }
 
-/* 窄螢幕：課程頁上方 6 個按鈕全部露出（站名只留方塊，仍可點回首頁）；示範表在框內左右捲 */
-@media (max-width:760px){
-  .xc-demo-board{overflow-x:auto}
-}
+/* 示範表：任何寬度都可在框內左右捲（寬螢幕的示範框仍可能比表格窄，例如 P1-02 的 AVERAGE 欄） */
+.xc-demo-board{overflow-x:auto}
+/* 窄螢幕：課程頁上方 6 個按鈕全部露出（站名只留方塊，仍可點回首頁） */
 @media (max-width:480px){
   body[data-lesson-slug] .nav{padding-left:10px;padding-right:10px;gap:8px}
   body[data-lesson-slug] .nav .brand{flex:none}
