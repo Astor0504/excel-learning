@@ -5573,6 +5573,9 @@ footer{
 /* 分頁裡的長公式：在格子內換行，不要撐破欄寬被切掉 */
 .xc-know-body,.xc-know-extra,.xc-hands-desc,.xc-demo-part{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .xc-demo-part{white-space:normal;word-break:break-all;text-align:left}  /* 先填滿一行再折，逗號不會單獨掉行 */
+.xc-demo-keep{display:inline-flex;align-items:flex-end;gap:4px;min-width:0;max-width:100%}
+.xc-demo-keep>.xc-demo-part:not(:first-child){flex:none}
+@media (max-width:360px){.xc-demo-formula{font-size:13px;padding:14px 8px}.xc-demo-keep{gap:0}.xc-demo-keep>.xc-demo-part{padding-left:2px;padding-right:2px}}
 /* 窄螢幕：課程頁上方 6 個按鈕全部露出（站名只留方塊，仍可點回首頁） */
 @media (max-width:480px){
   body[data-lesson-slug] .nav{padding-left:10px;padding-right:10px;gap:8px}

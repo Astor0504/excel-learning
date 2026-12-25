@@ -751,7 +751,18 @@
       });
       if (relatedStep) btn.setAttribute('aria-label', (part.text || '') + '：' + (relatedStep.label || '切到對應步驟'));
       if (!part.step) btn.disabled = true;
-      formulaBar.appendChild(btn);
+      // 只有括號或逗號的片段跟前一段綁在一起，換行時才不會單獨掉到下一行
+      if (/^[\s,)]+$/.test(part.text || '') && formulaBar.lastChild) {
+        var keep = formulaBar.lastChild;
+        if (!keep.classList.contains('xc-demo-keep')) {
+          keep = el('span',{class:'xc-demo-keep'});
+          formulaBar.replaceChild(keep, formulaBar.lastChild);
+          keep.appendChild(partButtons[partButtons.length - 1]);
+        }
+        keep.appendChild(btn);
+      } else {
+        formulaBar.appendChild(btn);
+      }
       partButtons.push(btn);
     });
 
