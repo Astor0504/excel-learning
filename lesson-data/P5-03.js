@@ -54,7 +54,7 @@ export const CONTENT = {
      "Cells(nextRow, 1).Value = userName",
      "Cells(nextRow, 2).Value = CDbl(amountText)",
      "Cells(nextRow, 3).Value = Now()",
-     "MsgBox \"已新增！\",
+     "MsgBox \"已新增！\"",
      "End Sub"
     ],
     "tip": "💡 這是 Mac 可走的安全做法：不用 UserForm，也能快速建立半自動輸入流程"
@@ -165,7 +165,7 @@ export const CONTENT = {
      "Application.Calculation = savedCalc",
      "Application.EnableEvents = True",
      "If Err.Number <> 0 Then MsgBox \"發生錯誤: \" & Err.Description",
-     "End Sub
+     "End Sub"
     ],
     "tip": "💡 大量操作時關閉畫面更新和自動計算，速度差 10 倍以上"
    },

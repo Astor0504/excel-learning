@@ -190,7 +190,7 @@ export const CONTENT = {
      "If Not timerActive Then Exit Sub",
      "Application.OnTime nextRun, \"MyTask\", , False",
      "timerActive = False",
-     "End Sub
+     "End Sub"
     ],
     "tip": "💡 Application.OnTime 可以排程定時執行。StopTimer 停止"
    }
@@ -361,7 +361,7 @@ export const DEMOS = [
        [
         "（其他部門）",
         "…",
-        "…
+        "…"
        ]
       ]
      }
