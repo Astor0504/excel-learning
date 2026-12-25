@@ -28,6 +28,9 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
 
   if (cards.length === 0) { mount.style.display = 'none'; return; }
 
+  // 課文優先：速查卡放到最後面，不擋在課文前面
+  mount.parentNode.appendChild(mount);
+
   var LS_KEY = 'excelLearned';
   var learned = {};
   try { learned = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e){}
@@ -96,7 +99,7 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
           '<span class="lci-summary-cta">展開速查</span>' +
         '</summary>' +
         '<div class="lci-grid">'+cardsHtml+'</div>' +
-        '<p class="lci-hint">需要更多？點右下角 <b>📘 速查</b> 看全部 '+D.formulas.length+' 個函式</p>' +
+        '<p class="lci-hint">需要更多？點工具列的 <b>📘 速查</b> 看全部 '+D.formulas.length+' 個函式</p>' +
       '</details>';
 
     // 綁勾選

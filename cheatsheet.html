@@ -127,13 +127,14 @@ header p { color: var(--text2); font-size: 0.95em; }
   margin: 12px 0;
 }
 .filter-btn {
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 6px 16px;
   border-radius: 20px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text2);
   cursor: pointer;
-  font-size: 0.85em;
+  font-size: 14px;
   transition: all .2s;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--text); }
@@ -208,7 +209,7 @@ html[data-theme="dark"] .filter-btn[data-lv].active { color: #000; }
   display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px;
 }
 .tag {
-  font-size: 0.7em;
+  font-size: 12px;
   padding: 2px 8px;
   border-radius: 8px;
   background: var(--surface2);
@@ -271,13 +272,14 @@ html[data-theme="dark"] .filter-btn[data-lv].active { color: #000; }
 .copy-btn {
   position: absolute;
   top: 8px; right: 8px;
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 4px 14px;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 6px;
-  color: var(--text2);
+  color: var(--text);
   cursor: pointer;
-  font-size: 0.75em;
+  font-size: 14px;
   transition: all .2s;
 }
 .copy-btn:hover { background: var(--accent-bg); color: #fff; }
@@ -358,6 +360,7 @@ mark {
   border-radius: 2px;
   padding: 0 2px;
 }
+.card-syntax mark { color: inherit; background: rgba(251, 191, 36, .45); }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- seo:start -->
@@ -377,7 +380,7 @@ mark {
   <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px">← 回到學習地圖</a>
   <div style="display:flex;align-items:center;gap:12px;">
     <span style="color:var(--text2);font-size:13px">📖 速查手冊</span>
-    <button id="themeToggle" type="button" aria-label="切換深色模式" title="切換深色模式" style="background:none;border:1px solid var(--border);border-radius:8px;width:32px;height:32px;font-size:16px;line-height:1;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;">🌙</button>
+    <button id="themeToggle" type="button" aria-label="切換深色模式" title="切換深色模式" style="background:none;border:1px solid var(--border);border-radius:8px;width:44px;height:44px;font-size:18px;line-height:1;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;">🌙</button>
   </div>
 </div>
 
@@ -398,7 +401,7 @@ mark {
   </div>
   <div class="progress-label">
     <span>點擊卡片上的 "已學會" 按鈕來追蹤進度</span>
-    <button onclick="resetProgress()" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:0.85em;">重置進度</button>
+    <button onclick="resetProgress()" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;min-height:44px;padding:0 8px;">重置進度</button>
   </div>
 </div>
 
@@ -512,7 +515,7 @@ function renderCards(data, highlight='') {
       <div class="card-header">
         <span class="card-title">${h(f.name)}</span>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button onclick="event.stopPropagation();toggleLearned('${f.name}',this)" style="background:${isLearned?'var(--green)':'var(--surface2)'};border:1px solid ${isLearned?'var(--green)':'var(--border)'};border-radius:8px;padding:3px 10px;color:${isLearned?'#000':'var(--text2)'};cursor:pointer;font-size:0.75em;transition:all .2s">${isLearned?'&#10003; 已學會':'標記學會'}</button>
+          <button onclick="event.stopPropagation();toggleLearned('${f.name}',this)" style="background:${isLearned?'var(--green)':'var(--surface2)'};border:1px solid ${isLearned?'var(--green)':'var(--border)'};border-radius:8px;min-height:44px;padding:3px 12px;color:${isLearned?'var(--surface)':'var(--text)'};cursor:pointer;font-size:14px;transition:all .2s">${isLearned?'&#10003; 已學會':'標記學會'}</button>
           <span class="lv-badge lv${f.lv}">Lv.${f.lv}</span>
         </div>
       </div>
@@ -556,10 +559,15 @@ function renderVBA(data) {
 // ── Search & Filter ──
 let activeCat = 'all', activeLv = null;
 
-document.getElementById('searchInput').addEventListener('input', (e) => {
-  const q = e.target.value.trim().toLowerCase();
+// 打字就搜全部，不受剛剛選的分類限制；之後仍可再點分類縮小
+function searchAll(q) {
+  if (q && (activeCat !== 'all' || activeLv)) {
+    activeCat = 'all'; activeLv = null;
+    document.querySelectorAll('.filter-btn[data-cat],.filter-btn[data-lv]').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  }
   applyFilters(q);
-});
+}
+document.getElementById('searchInput').addEventListener('input', (e) => searchAll(e.target.value.trim().toLowerCase()));
 
 document.querySelectorAll('.filter-btn:not(.vba-filter)').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -672,8 +680,11 @@ themeToggleBtn?.addEventListener('click', () => {
 });
 
 // ── Init ──
-renderCards(formulas);
+// 從站內搜尋過來時帶著 ?q=函式名稱
+document.getElementById('searchInput').value = new URLSearchParams(location.search).get('q') || '';
+applyFilters(document.getElementById('searchInput').value.trim().toLowerCase());
 renderVBA(vbaTemplates);
+if (document.getElementById('searchInput').value) document.querySelector('.search-box').scrollIntoView();
 syncThemeToggleIcon();
 
 // 這幾個函式被 HTML 的 inline onclick 呼叫，但 module 作用域不會自動掛到 window，

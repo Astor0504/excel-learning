@@ -60,11 +60,6 @@
     // 清空 mdBody（準備重裝）
     while (mdBody.firstChild) mdBody.removeChild(mdBody.firstChild);
 
-    // 把孤兒 .xc-integrated 容器（若存在）移除（內容已被搬走）
-    lesson.querySelectorAll('.xc-integrated').forEach(function(c){
-      if (!c.children.length) c.remove();
-    });
-
     // 2. 組 tabs 清單（僅保留有內容的 tab）
     var tabs = [
       { id: 'study', label: '講解', icon: '📖', nodes: studyNodes },
@@ -138,6 +133,7 @@
       mdBody.appendChild(panel);
       panels[t.id] = panel;
     });
+    lesson.querySelectorAll('.xc-integrated').forEach(function(c){ c.remove(); }); // 內容都搬進分頁了，空殼拿掉
 
     // 6. 顯示：從 localStorage 讀；第一次進課時，若有練習 tab 就優先打開練習
     var saved = null;
@@ -168,7 +164,8 @@
         try { localStorage.setItem(KEY, id); } catch(e){}
         // 換分頁就從那一頁的開頭看起：分頁列停在頂端時，內容要接在它下面
         var stick = parseFloat(getComputedStyle(bar).top) || 0;
-        var gap = panels[id].getBoundingClientRect().top - stick - bar.offsetHeight;
+        var top = mdBody.getBoundingClientRect().top + panels[id].offsetTop - mdBody.offsetTop; // 不受淡入動畫的位移影響
+        var gap = top - stick - bar.offsetHeight - 12;
         if (gap < 0 || gap > window.innerHeight * 0.6) {
           window.scrollTo({ top: window.pageYOffset + gap, behavior: 'smooth' });
         }

@@ -1128,8 +1128,6 @@ function syncFocusModeUI(){
     stripToggle.classList.toggle("is-active", on);
     stripToggle.setAttribute("aria-pressed", on ? "true" : "false");
   }
-  const state = document.querySelector(".lesson-focus-state strong");
-  if (state) state.textContent = on ? "已開啟" : "未開啟";
 }
 function setFocusMode(on){
   if (!isLessonPage()) return;
@@ -1142,8 +1140,19 @@ function setFocusMode(on){
     document.getElementById("cheatDrawer")?.classList.remove("open");
     document.getElementById("cheatBackdrop")?.classList.remove("show");
   }
+  placeLessonFocusStrip();
   syncFocusModeUI();
   updateLessonFocusStrip();
+}
+// 平常放在任務清單後面（打勾完就看到下一步），單步模式才搬到課文前面帶路
+function placeLessonFocusStrip(strip = document.querySelector(".lesson-focus-strip")){
+  const lesson = document.querySelector(".lesson");
+  if (!strip || !lesson) return;
+  const anchor = isFocusModeOn()
+    ? lesson.querySelector(".tldr") || lesson.querySelector(".progress-label")
+    : lesson.querySelector(".checklist") || lesson.querySelector(".md-body");
+  if (anchor) anchor.insertAdjacentElement("afterend", strip);
+  else lesson.append(strip);
 }
 function updateLessonFocusStrip(){
   const strip = document.querySelector(".lesson-focus-strip");
@@ -1154,6 +1163,10 @@ function updateLessonFocusStrip(){
   const task = strip.querySelector("[data-focus-task]");
   const caption = strip.querySelector("[data-focus-caption]");
   const primary = strip.querySelector(".lesson-focus-primary");
+  const title = strip.querySelector(".lesson-focus-title");
+  const allDone = !!state.total && !state.firstOpen;
+  strip.classList.toggle("is-done", allDone);
+  if (title) title.textContent = allDone ? "這課完成了" : isFocusModeOn() ? "現在只做這一步" : "讀完了，寫一句收尾";
 
   if (progress) {
     progress.textContent = state.total
@@ -1167,7 +1180,12 @@ function updateLessonFocusStrip(){
   let captionText = "一次只做一小步，不用現在就把整課想完。";
   let primaryLabel = "去下一步";
 
-  if (state.demo && state.activeTab !== "practice") {
+  if (allDone && state.nextLink) {
+    action = "next";
+    taskText = "這課已完成，可以往下一課前進";
+    captionText = "下一課：" + state.nextLink.textContent.replace("→", "").trim();
+    primaryLabel = "前往下一課";
+  } else if (state.demo && state.activeTab !== "practice") {
     action = "demo";
     if (state.demo?.kind === "media") {
       taskText = "先看 1 次慢速操作示範";
@@ -1190,11 +1208,6 @@ function updateLessonFocusStrip(){
     taskText = state.firstText;
     captionText = "看完這段後，回到任務清單把這一項打勾就好。";
     primaryLabel = "前往任務";
-  } else if (state.nextLink) {
-    action = "next";
-    taskText = "這課已完成，可以往下一課前進";
-    captionText = state.nextLink.textContent.trim();
-    primaryLabel = "前往下一課";
   }
 
   if (task) task.textContent = taskText;
@@ -1215,9 +1228,6 @@ function runLessonFocusPrimaryAction(){
   }
   if (action === "practice" && state.practiceBtn) {
     state.practiceBtn.click();
-    setTimeout(function(){
-      document.querySelector('.lt-panel.is-active')?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 90);
     return;
   }
   if (action === "checklist") {
@@ -1317,9 +1327,10 @@ function initChecklist(){
       updateLessonFocusStrip();
     });
   });
+  const head = document.querySelector(".checklist h3");
+  if (head) head.insertAdjacentHTML("beforeend", '<span class="checklist-count" role="status"></span>');
   updateLessonProgress();
   markPageDone();
-  updateLessonFocusStrip();
 }
 function updateLessonProgress(){
   const boxes = document.querySelectorAll(".checklist input[type=checkbox]");
@@ -1329,6 +1340,11 @@ function updateLessonProgress(){
   const lbl = document.querySelector(".lesson .progress-label");
   if (bar) bar.style.width = (done/boxes.length*100) + "%";
   if (lbl) lbl.textContent = `本課進度 ${done} / ${boxes.length}`;
+  const count = document.querySelector(".checklist-count");
+  if (count) {
+    count.textContent = done === boxes.length ? `已完成 ${done} / ${boxes.length} ✓` : `已完成 ${done} / ${boxes.length}`;
+    count.classList.toggle("is-done", done === boxes.length);
+  }
 }
 function markPageDone(){
   const boxes = document.querySelectorAll(".checklist input[type=checkbox]");
@@ -1409,11 +1425,7 @@ initChecklist();
   box.querySelector('[data-kickoff="practice"]')?.addEventListener("click", () => {
     const practiceTab = document.querySelector('.lt-tab[data-tab="practice"]');
     if (practiceTab) {
-      practiceTab.click();
-      setTimeout(() => {
-        const activePanel = document.querySelector('.lt-panel.is-active');
-        activePanel?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
+      practiceTab.click(); // lesson-tabs.js 會捲到練習開頭
       return;
     }
     checklist.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1449,9 +1461,8 @@ initChecklist();
     `;
   }).join("");
 
-  const anchor = lesson.querySelector(".tldr")
-    || lesson.querySelector(".progress-label");
-  if (anchor) anchor.insertAdjacentElement("afterend", rail);
+  // 課文優先：環境說明、下載、指南針都放在上一課／下一課後面
+  lesson.querySelector(".lesson-nav")?.insertAdjacentElement("afterend", rail);
 })();
 
 // Lesson single-step strip
@@ -1465,9 +1476,8 @@ initChecklist();
     <div class="lesson-focus-head">
       <div>
         <div class="lesson-focus-eyebrow">你的學習節奏</div>
-        <h2 class="lesson-focus-title">現在只做這一步</h2>
+        <h2 class="lesson-focus-title">讀完了，寫一句收尾</h2>
       </div>
-      <div class="lesson-focus-state">單步模式 <strong>未開啟</strong></div>
     </div>
     <div class="lesson-focus-rhythm" aria-label="本課建議學習流程">
       <span>1. 看全局</span>
@@ -1513,22 +1523,18 @@ initChecklist();
     });
   }
 
-  const anchor = lesson.querySelector(".lesson-badge-rail")
-    || lesson.querySelector(".tldr")
-    || lesson.querySelector(".progress-label");
-  if (anchor) anchor.insertAdjacentElement("afterend", strip);
-  else lesson.insertAdjacentElement("afterbegin", strip);
+  placeLessonFocusStrip(strip);
+  updateLessonFocusStrip();
 
   document.addEventListener("click", function(ev){
     if (ev.target.closest(".lt-tab")) {
       setTimeout(updateLessonFocusStrip, 80);
     }
   });
+  // 練習分頁是後來才長出來的，長好後再更新一次建議
   document.addEventListener("xlsx-integrator:ready", function(){
-    setTimeout(updateLessonFocusStrip, 360);
+    setTimeout(updateLessonFocusStrip, 0);
   }, { once: true });
-  setTimeout(updateLessonFocusStrip, 500);
-  syncFocusModeUI();
 })();
 
 // Lesson downloads
@@ -1572,19 +1578,13 @@ initChecklist();
     </div>
   `;
 
-  const anchor = lesson.querySelector(".lesson-focus-strip")
-    || lesson.querySelector(".lesson-badge-rail")
-    || lesson.querySelector(".tldr")
-    || lesson.querySelector(".progress-label");
-  if (anchor) anchor.insertAdjacentElement("afterend", section);
-  else lesson.insertAdjacentElement("afterbegin", section);
+  lesson.querySelector(".lesson-nav")?.insertAdjacentElement("afterend", section);
 })();
 
 // Lesson compass
 (function(){
   const lesson = document.querySelector(".lesson");
   if (!lesson || lesson.querySelector(".lesson-compass")) return;
-  const isReadingLayout = usesReadingLessonFlow();
 
   const slug = document.body?.dataset.lessonSlug || "";
   if (!slug || !LESSON_GUIDE[slug]) return;
@@ -1675,9 +1675,7 @@ initChecklist();
     </div>
   `;
 
-  const anchor = isReadingLayout
-    ? (lesson.querySelector(".lesson-downloads") || lesson.querySelector(".lesson-focus-strip") || lesson.querySelector(".lesson-badge-rail") || lesson.querySelector(".tldr"))
-    : (lesson.querySelector(".lesson-kickoff") || lesson.querySelector(".tldr"));
+  const anchor = lesson.querySelector(".lesson-badge-rail") || lesson.querySelector(".lesson-downloads") || lesson.querySelector(".lesson-nav");
   if (anchor) anchor.insertAdjacentElement("afterend", box);
 })();
 
@@ -1714,11 +1712,27 @@ initChecklist();
 })();
 
 // 標記為「不熟」(spaced repetition)
-document.getElementById("markWeakBtn")?.addEventListener("click", () => {
+(function(){
+  const btn = document.getElementById("markWeakBtn");
+  if (!btn) return;
   const k = "weak:" + PK;
-  if (localStorage.getItem(k)) { localStorage.removeItem(k); alert("已取消標記"); }
-  else { localStorage.setItem(k, Date.now().toString()); alert("已標記為「不熟」，3 天後會在首頁提醒複習"); }
-});
+  function sync(){
+    const on = !!localStorage.getItem(k);
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = btn.querySelector(".tool-btn-label");
+    if (label) label.textContent = on ? "已標記" : "複習";
+    btn.title = on ? "已標記要複習，再按一次取消" : "標記要複習，3 天後首頁會提醒";
+    btn.setAttribute("aria-label", "標記要複習");
+  }
+  btn.addEventListener("click", () => {
+    const on = !localStorage.getItem(k);
+    if (on) localStorage.setItem(k, Date.now().toString()); else localStorage.removeItem(k);
+    sync();
+    showRuntimeNotice(on ? "已標記，3 天後首頁會提醒你複習這課。" : "已取消標記。", "success");
+  });
+  sync();
+})();
 
 // Notes
 (function(){
@@ -1769,7 +1783,8 @@ renderTime();
 (function(){
   const tocNav = document.getElementById("tocNav");
   if (!tocNav) return;
-  const heads = document.querySelectorAll(".lesson .md-body h2, .lesson .md-body h3");
+  // 只列課文標題；練習、知識本來就有分頁可以點（也不受分頁先建好或後建好影響）
+  const heads = [...document.querySelectorAll(".lesson .md-body h2, .lesson .md-body h3")].filter(h => !h.closest(".xc-section"));
   if (!heads.length) { tocNav.parentElement.style.display = "none"; return; }
   const ul = document.createElement("ul");
   heads.forEach((h,i) => {
@@ -1779,6 +1794,13 @@ renderTime();
     const a = document.createElement("a");
     a.href = "#" + h.id;
     a.textContent = h.textContent;
+    a.addEventListener("click", e => {
+      const panel = h.closest(".lt-panel:not(.is-active)");
+      if (!panel) return;
+      e.preventDefault(); // 標題在別的分頁裡：先切過去再捲
+      document.querySelector(`.lt-tab[data-tab="${panel.dataset.panel}"]`)?.click();
+      requestAnimationFrame(() => h.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
     li.appendChild(a);
     ul.appendChild(li);
   });
@@ -1796,6 +1818,10 @@ renderTime();
 
 // 列印按鈕
 document.getElementById("printBtn")?.addEventListener("click", () => window.print());
+// 深色模式下列印會變黑底黑字：印的時候先換成亮色，印完換回來
+let themeBeforePrint = null;
+window.addEventListener("beforeprint", () => { themeBeforePrint = document.documentElement.dataset.theme || ""; document.documentElement.dataset.theme = ""; });
+window.addEventListener("afterprint", () => { if (themeBeforePrint !== null) document.documentElement.dataset.theme = themeBeforePrint; themeBeforePrint = null; });
 
 // Progress / cards
 const doneSet = new Set();
@@ -2676,9 +2702,19 @@ function a11yTrapTab(container, e){
     div.textContent = text;
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    // 錯誤訊息留著，等下次送出才清掉；一般提示 9 秒後收起
+    if (tone === "error") { div.classList.add("is-error"); return; }
     showRuntimeNotice(text, tone);
     window.setTimeout(() => div.remove(), 9000);
   }
+  function restoreQuestion(text){
+    // 沒答成：把問題放回輸入框，對話裡不留沒人回的泡泡
+    const last = messages[messages.length - 1];
+    if (last?.role === "user" && last.content === text) messages.pop();
+    [...log.querySelectorAll(".ai-user")].pop()?.remove();
+    if (!input.value.trim()) input.value = text;
+  }
+  const AI_FAIL = "AI 教練這次沒有回應，可以等一下再送一次。";
   const esc = escHtml;
   function renderMd(s){
     s = esc(s);
@@ -2721,14 +2757,10 @@ function a11yTrapTab(container, e){
     }
     return `你現在在學「**${title}**」。先用一句話回答：「這個工具解決哪個工作問題？」接著只做一個最小範例，最後改一個條件，確認你不是只照著步驟點。`;
   }
-  function rollbackPendingUser(text){
-    const last = messages[messages.length - 1];
-    if (last?.role === "user" && last.content === text) messages.pop();
-  }
-
   async function send(){
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || sendBtn.disabled) return;
+    log.querySelectorAll(".ai-system-notice.is-error").forEach(n => n.remove());
     add("user", text);
     messages.push({role:"user", content:text});
     input.value = "";
@@ -2763,22 +2795,24 @@ function a11yTrapTab(container, e){
           messages: messages
         })
       });
-      if (!resp.ok) throw new Error(`AI 服務暫時無法使用（${resp.status}）`);
-      const data = await resp.json();
+      const data = await resp.json().catch(() => ({}));
       thinking.remove();
-      if (data.content && data.content[0]) {
-        const reply = data.content[0].text;
+      const reply = resp.ok && data.content?.[0]?.text;
+      if (reply) {
         messages.push({role:"assistant", content:reply});
         add("assistant", reply);
       } else {
-        rollbackPendingUser(text);
-        addNotice(data.error?.message || data.error || "AI 回應格式異常，請稍後再試。", "error");
+        // 後端會用中文說明原因（暫停服務、次數用完…），優先顯示
+        const why = data.error?.message || data.error || "";
+        console.warn("AI 教練沒有回答", resp.status, why);
+        restoreQuestion(text);
+        addNotice((/[\u4e00-\u9fff]/.test(why) ? why : AI_FAIL) + "你的問題還在下面。", "error");
       }
     } catch(err) {
       thinking.remove();
-      rollbackPendingUser(text);
-      const msg = err.name === 'AbortError' ? '請求逾時（30 秒）' : err.message;
-      addNotice(`AI 連線未完成：${msg}。你可以先複製問題，稍後再送出。`, "error");
+      console.warn("AI 教練連線失敗", err);
+      restoreQuestion(text);
+      addNotice(AI_FAIL + "你的問題還在下面。", "error");
     } finally {
       clearTimeout(timeout);
     }
@@ -2786,7 +2820,7 @@ function a11yTrapTab(container, e){
     input.focus();
   }
   sendBtn.addEventListener("click", send);
-  input.addEventListener("keydown", e => { if (e.key==="Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  input.addEventListener("keydown", e => { if (e.key==="Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); } });
 
   copyBtn.addEventListener("click", async () => {
     const q = input.value.trim() || "請幫我解釋這個單元的重點";
@@ -2799,7 +2833,7 @@ function a11yTrapTab(container, e){
     } catch (e) {
       copyBtn.textContent = "無法複製，請手動選取";
       showManualCopyFallback(full);
-      addNotice("瀏覽器沒有開放剪貼簿權限，請手動選取問題文字。", "error");
+      showRuntimeNotice("瀏覽器沒有開放剪貼簿權限，請手動選取問題文字。", "error");
     }
     setTimeout(()=>copyBtn.textContent = original, 2500);
   });
@@ -2827,36 +2861,95 @@ function a11yTrapTab(container, e){
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", "搜尋");
-  let cursor = 0, current = [];
+  // 視窗上方補「關閉」（手機沒有 Esc 可按）
+  const top = document.createElement("div");
+  top.className = "search-top";
+  input.before(top);
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "search-close";
+  closeBtn.textContent = "關閉";
+  top.append(input, closeBtn);
+  input.placeholder = "搜尋課程、函式、錯誤訊息…";
+  input.setAttribute("aria-label", "搜尋");
+  input.enterKeyHint = "go";
+
+  // 每筆：title 標題、meta 說明、url、hay 比對用文字
+  const lessons = idx.map(e => {
+    const g = LESSON_GUIDE[getSlug(e.u)] || {};
+    return { title: e.t, meta: e.b || "", url: DEPTH + e.u, hay: [e.t, e.b, e.s, g.focus, g.unlock].join(" ") };
+  });
+  let formulas = [], fixes = [], extra = "";
+  function getSlug(u){ return (u.match(/P\d-\d{2}/) || [""])[0]; }
+  // 第一次打開才載入函式與排錯清單；載不到也還能搜課程
+  function loadExtra(){
+    if (extra) return;
+    extra = "loading";
+    Promise.allSettled([
+      import("./cheatsheet-data.js").then(m => {
+        formulas = m.CHEATSHEET_DATA.formulas.map(f => ({
+          title: f.name, meta: f.desc, url: `${DEPTH}cheatsheet.html?q=${encodeURIComponent(f.name)}`,
+          hay: [f.name, f.desc, f.syntax, f.example, f.detail, f.tip, ...(f.tags || [])].join(" "),
+        }));
+      }),
+      fetch(DEPTH + "fix/index.html").then(r => r.ok ? r.text() : "").then(html => {
+        fixes = [...new DOMParser().parseFromString(html, "text/html").querySelectorAll(".fix-list a")].map(a => {
+          const title = a.querySelector("strong")?.textContent || a.textContent, meta = a.querySelector("span")?.textContent || "";
+          return { title, meta, url: DEPTH + "fix/" + a.getAttribute("href"), hay: title + " " + meta };
+        });
+      }),
+    ]).then(() => { extra = "done"; if (modal.classList.contains("open")) render(input.value); });
+  }
+
+  let cursor = 0;
   let searchLastTrigger = null;
-  function open(){ searchLastTrigger = document.activeElement; modal.classList.add("open"); input.value=""; render(""); setTimeout(()=>input.focus(),50); }
+  function open(){ searchLastTrigger = document.activeElement; modal.classList.add("open"); input.value=""; loadExtra(); render(""); setTimeout(()=>input.focus(),50); }
   function close(){
     modal.classList.remove("open");
     if (searchLastTrigger && typeof searchLastTrigger.focus === "function") searchLastTrigger.focus();
     else btn.focus();
   }
-  function render(q){
-    q = q.trim().toLowerCase();
-    current = !q ? idx.slice(0, 30) : idx.filter(e => (e.t+" "+(e.b||"")+" "+(e.s||"")).toLowerCase().includes(q)).slice(0, 50);
+  // 名稱對得上的排前面，只在內文提到的排後面
+  const rank = (e, q) => { const t = e.title.toLowerCase(); return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };
+  function match(list, q, max){
+    return list.filter(e => e.hay.toLowerCase().includes(q)).sort((a, b) => rank(a, q) - rank(b, q)).slice(0, max);
+  }
+  function render(raw){
+    const q = raw.trim().toLowerCase();
+    const groups = q
+      ? [["課程", match(lessons, q, 22)], ["函式速查", match(formulas, q, 8)], ["出錯怎麼辦", match(fixes, q, 8)]]
+        .filter(g => g[1].length).sort((a, b) => rank(a[1][0], q) - rank(b[1][0], q))
+      : [["課程", lessons]];
     cursor = 0;
-    if (!current.length) { results.innerHTML = '<div class="search-empty">沒有結果</div>'; return; }
-    results.innerHTML = current.map((e,i) =>
-      `<a class="search-item${i===0?' active':''}" href="${DEPTH}${e.u}">
-         <div class="si-title">${esc(e.t)}</div>
-         <div class="si-meta">${esc(e.b||"")}</div>
-       </a>`).join("");
+    if (!groups.length) {
+      results.innerHTML = extra === "loading"
+        ? '<div class="search-empty">搜尋中…</div>'
+        : `<div class="search-empty">沒有找到「${esc(raw.trim())}」，試試函式速查或出錯怎麼辦。<br>
+           <a class="btn" href="${DEPTH}cheatsheet.html">函式速查</a><a class="btn" href="${DEPTH}fix/index.html">出錯怎麼辦</a></div>`;
+      return;
+    }
+    results.innerHTML = groups.map(([name, list]) => `<div class="search-group">${name}</div>` + list.map(e =>
+      `<a class="search-item" href="${esc(e.url)}">
+         <div class="si-title">${esc(e.title)}</div>
+         <div class="si-meta">${esc(e.meta)}</div>
+       </a>`).join("")).join("");
+    results.scrollTop = 0;
+    upd();
   }
   const esc = escHtml;
   btn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
   modal.addEventListener("click", e => { if (e.target === modal) close(); });
-  input?.addEventListener("input", e => render(e.target.value));
+  input.addEventListener("input", e => render(e.target.value));
   document.addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); open(); return; }
     if (!modal.classList.contains("open")) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowDown") { e.preventDefault(); cursor=Math.min(cursor+1,current.length-1); upd(); }
+    const last = results.querySelectorAll(".search-item").length - 1;
+    if (e.key === "ArrowDown") { e.preventDefault(); cursor=Math.min(cursor+1,last); upd(); }
     if (e.key === "ArrowUp")   { e.preventDefault(); cursor=Math.max(cursor-1,0); upd(); }
-    if (e.key === "Enter") { const a = results.querySelectorAll(".search-item")[cursor]; if (a) location.href = a.href; }
+    // 注音選字的 Enter 不算
+    if (e.key === "Enter" && e.target === input && !e.isComposing && e.keyCode !== 229) { const a = results.querySelectorAll(".search-item")[cursor]; if (a) location.href = a.href; }
     a11yTrapTab(modal, e);
   });
   function upd(){
@@ -3003,7 +3096,7 @@ window.__TTS = (function(){
     if (current) {
       if (done) current.textContent = '這段已朗讀完，可以再播一次，或切去下一段。';
       else if (queue[qIdx]) current.textContent = queue[qIdx];
-      else if (getSelectedText()) current.textContent = '已偵測到你選取的文字，可以直接按「✂」朗讀。';
+      else if (getSelectedText()) current.textContent = '已偵測到你選取的文字，可以直接按「讀選取的字」。';
       else current.textContent = '按播放可朗讀目前頁面，或用段落按鈕只讀這一段。';
     }
     if (prevBtn) prevBtn.disabled = !queue.length || qIdx <= 0;
@@ -3241,20 +3334,20 @@ window.__TTS = (function(){
     </div>
     <div class="tts-current" data-tts-current>按播放可朗讀目前頁面，或用段落按鈕只讀這一段。</div>
     <div class="tts-controls">
-    <button class="tts-ico" data-act="prev" title="上一句" aria-label="上一句">⏮</button>
-    <button class="tts-ico" data-act="toggle" title="播放或暫停" aria-label="播放或暫停" aria-pressed="false">▶</button>
-    <button class="tts-ico" data-act="next" title="下一句" aria-label="下一句">⏭</button>
-    <button class="tts-ico" data-act="stop" title="停止" aria-label="停止">⏹</button>
-    <button class="tts-ico" data-act="selection" title="朗讀選取文字" aria-label="朗讀選取文字">✂</button>
+    <button class="tts-ico is-main" data-act="toggle"><span aria-hidden="true">▶</span> 播放</button>
+    <button class="tts-ico" data-act="page">讀整頁</button>
+    <button class="tts-ico" data-act="selection">讀選取的字</button>
+    <button class="tts-ico" data-act="prev">上一句</button>
+    <button class="tts-ico" data-act="next">下一句</button>
+    <button class="tts-ico" data-act="stop">停止</button>
+    <button class="tts-ico" data-act="close">關閉</button>
     <label class="tts-rate">速度<select data-act="rate">
       <option value="0.85">0.85x</option><option value="1">1x</option>
       <option value="1.05">1.05x</option><option value="1.2">1.2x</option>
       <option value="1.4">1.4x</option><option value="1.6">1.6x</option>
     </select></label>
-    <select class="tts-voice" data-act="voice"></select>
-    <label class="tts-rate"><input type="checkbox" data-act="mode"> Azure 自然</label>
-    <button class="tts-ico" data-act="page" title="朗讀整頁" aria-label="朗讀整頁">📖</button>
-    <button class="tts-ico" data-act="close" title="收起" aria-label="關閉朗讀工具">✕</button>
+    <select class="tts-voice" data-act="voice" aria-label="聲音"></select>
+    <label class="tts-rate"><input type="checkbox" data-act="mode"> 自然語音</label>
     </div>
   `;
   panel.setAttribute('role', 'dialog');
@@ -3289,7 +3382,7 @@ window.__TTS = (function(){
     if (m){
       m.checked = (mode === 'azure' && azAvailable);
       m.disabled = false;
-      m.title = azAvailable ? '切換 Azure 自然語音' : '目前使用瀏覽器裝置語音';
+      m.title = azAvailable ? '切換自然語音' : '目前使用裝置內建的聲音';
     }
   }
   setTimeout(refreshVoiceList, 300);
@@ -3298,8 +3391,7 @@ window.__TTS = (function(){
     ttsState = s;
     const t = panel.querySelector('[data-act="toggle"]');
     if (t) {
-      t.textContent = (s === 'playing' || s === 'loading') ? '⏸' : '▶';
-      t.setAttribute('aria-pressed', (s === 'playing' || s === 'loading') ? 'true' : 'false');
+      t.innerHTML = (s === 'playing' || s === 'loading') ? '<span aria-hidden="true">⏸</span> 暫停' : '<span aria-hidden="true">▶</span> 播放';
     }
     updatePanelStatus();
   }
@@ -3410,8 +3502,8 @@ window.__TTS = (function(){
 })();
 
 // ========= 學習工具列 =========
-// 朗讀／問 AI／速查／番茄鐘收成一列（手機在畫面底部、電腦在右下角），不再浮在內文上。
-// 沒有 AI 教練的頁面（首頁、考試、術語表…）把朗讀放進上方導覽列。
+// 課程頁：朗讀／問 AI／速查／番茄鐘收成一列（手機在畫面底部、電腦在左邊目錄下面），不浮在內文上。
+// 沒有 AI 教練的頁面（首頁）：朗讀和番茄鐘放進上方選單。
 (function(){
   const LABELS = { ttsFab: ["🔊", "朗讀"], aiFab: ["💬", "問 AI"], cheatFab: ["📘", "速查"] };
   const dress = el => {
@@ -3419,34 +3511,30 @@ window.__TTS = (function(){
     const [icon, label] = LABELS[el.id];
     [...el.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
     el.insertAdjacentHTML("afterbegin", `<span class="dock-icon" aria-hidden="true">${icon}</span><span class="dock-label">${label}</span>`);
+    el.removeAttribute("aria-label"); // 看得到的字就是按鈕名稱
   };
+  const [tts, ai, cheat] = ["ttsFab", "aiFab", "cheatFab"].map(id => document.getElementById(id));
   const pomo = document.querySelector(".pomo");
-  const isTool = id => document.getElementById(id);
-  const tts = isTool("ttsFab");
   if (tts) dress(tts);
-  const ai = isTool("aiFab");
-  const tools = document.querySelector(".nav .tools");
-  if (!ai && tts && tools) {
-    tts.classList.add("btn", "in-nav");
-    tools.insertBefore(tts, document.getElementById("themeBtn"));
-  }
-  if (!ai && !pomo) return;
-  const dock = document.createElement("div");
-  dock.id = "studyDock";
-  dock.setAttribute("role", "group");
-  dock.setAttribute("aria-label", "學習工具");
-  if (ai) { dress(ai); ai.setAttribute("aria-label", "問 AI 教練"); }
   if (pomo) {
     pomo.setAttribute("role", "group");
     pomo.setAttribute("aria-label", "番茄鐘");
     pomo.querySelector(".play")?.setAttribute("aria-label", "開始或暫停 25 分鐘計時");
     pomo.querySelector(".reset")?.setAttribute("aria-label", "計時歸零");
   }
-  const cheat = isTool("cheatFab"); // drawer.js 可能比這裡早或晚跑完，兩種順序都要接得住
-  if (cheat) dress(cheat);
-  dock.append(...[ai && tts, ai, ai && cheat, pomo].filter(Boolean));
+  if (!ai) {
+    const tools = document.querySelector(".nav .tools");
+    const theme = document.getElementById("themeBtn");
+    if (tools) [tts, pomo].filter(Boolean).forEach(el => { el.classList.add("in-nav"); tools.insertBefore(el, theme); });
+    return;
+  }
+  dress(ai);
+  const dock = document.createElement("aside");
+  dock.id = "studyDock";
+  dock.setAttribute("aria-label", "學習工具");
+  if (cheat) dress(cheat); // drawer.js 可能比這裡早或晚跑完，兩種順序都要接得住
+  dock.append(...[tts, ai, cheat, pomo].filter(Boolean));
   document.body.appendChild(dock);
   document.body.classList.add("has-dock");
-  if (!ai) document.body.classList.add("dock-solo");
   window.__dockAdd = el => { dress(el); dock.insertBefore(el, pomo || null); };
 })();

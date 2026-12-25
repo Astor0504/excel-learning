@@ -1,7 +1,7 @@
 import { CHEATSHEET_DATA } from './cheatsheet-data.js';
 
 /* 速查抽屜 (cheat drawer)
-   在 lesson 頁右下角浮出「📘 速查」按鈕，點開從右側滑入。
+   在 lesson 頁的學習工具列放「📘 速查」按鈕，點開從右側滑入。
    需要：cheatsheet-data.js 先載入、HTML body data-lesson-slug="P1-01" 用於預設篩選。
    若無 slug 則顯示全部，使用者可自行搜尋/篩選。
 */
@@ -58,7 +58,7 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
     '  <button id="cdClose" title="關閉" aria-label="關閉速查手冊">×</button>',
     '</div>',
     '<div class="cd-search">',
-    '  <input id="cdSearch" placeholder="搜尋函式/快捷鍵…" autocomplete="off">',
+    '  <input id="cdSearch" placeholder="搜尋函式、快捷鍵…" aria-label="搜尋速查" autocomplete="off">',
     '  <div id="cdTabs" class="cd-tabs"></div>',
     '</div>',
     '<div id="cdBody" class="cd-body"></div>',
@@ -125,35 +125,38 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
   // ── 搜尋 ──
   panel.querySelector('#cdSearch').addEventListener('input', function(e){
     state.q = e.target.value.trim().toLowerCase();
+    // 打字就搜全部分類，不要因為停在「查找」就找不到 TRIM；之後仍可再點分類縮小
+    if (state.q && state.cat !== 'all') { state.cat = 'all'; buildTabs(); }
     render();
   });
 
   // ── 渲染 ──
   var body = panel.querySelector('#cdBody');
+  function find(kind){
+    return (kind === 'formula' ? D.formulas : D.vbaTemplates).filter(function(x){
+      if (kind === state.kind && state.cat !== 'all' && x.cat !== state.cat) return false;
+      if (!state.q) return true;
+      var hay = kind === 'formula'
+        ? x.name+' '+x.desc+' '+x.syntax+' '+x.example+' '+x.detail+' '+x.tip+' '+(x.tags||[]).join(' ')
+        : x.title+' '+x.explain+' '+x.code;
+      return hay.toLowerCase().indexOf(state.q) >= 0;
+    });
+  }
   function render(){
-    var items;
-    if (state.kind === 'formula') {
-      items = D.formulas.filter(function(f){
-        if (state.cat !== 'all' && f.cat !== state.cat) return false;
-        if (!state.q) return true;
-        var hay = (f.name+' '+f.desc+' '+f.syntax+' '+(f.tags||[]).join(' ')).toLowerCase();
-        return hay.indexOf(state.q) >= 0;
-      });
-      body.innerHTML = items.length ? items.map(formulaCard).join('') :
-        '<p class="cd-empty">沒有符合的項目</p>';
-    } else {
-      items = D.vbaTemplates.filter(function(v){
-        if (state.cat !== 'all' && v.cat !== state.cat) return false;
-        if (!state.q) return true;
-        return (v.title+' '+v.explain+' '+v.code).toLowerCase().indexOf(state.q) >= 0;
-      });
-      body.innerHTML = items.length ? items.map(vbaCard).join('') :
-        '<p class="cd-empty">沒有符合的項目</p>';
+    var items = find(state.kind);
+    if (items.length) body.innerHTML = items.map(state.kind === 'formula' ? formulaCard : vbaCard).join('');
+    else {
+      var other = state.kind === 'formula' ? 'vba' : 'formula', n = find(other).length;
+      body.innerHTML = '<div class="cd-empty"><p>沒有符合的項目，換個字試試。</p>' +
+        (n ? '<button type="button">'+(other === 'vba' ? 'VBA 範本' : '函式')+'裡有 '+n+' 筆，切過去看</button>' : '') + '</div>';
+      var go = body.querySelector('button');
+      if (go) go.addEventListener('click', function(){ kindBar.querySelector('[data-k="'+other+'"]').click(); });
     }
-    body.querySelectorAll('.cd-card').forEach(function(c){
-      c.addEventListener('click', function(e){
-        if (e.target.tagName === 'BUTTON') return;
-        c.classList.toggle('expanded');
+    body.querySelectorAll('.cd-more').forEach(function(b){
+      b.addEventListener('click', function(){
+        var on = b.closest('.cd-card').classList.toggle('expanded');
+        b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        b.textContent = (on ? '收起' : '看') + b.dataset.what;
       });
     });
     body.querySelectorAll('.cd-copy').forEach(function(b){
@@ -174,6 +177,7 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
       '<div class="cd-card-head"><span class="cd-name">'+esc(f.name)+'</span><span class="cd-lv">Lv.'+f.lv+'</span></div>' +
       '<div class="cd-desc">'+esc(f.desc)+'</div>' +
       '<code class="cd-syntax">'+esc(f.syntax)+'</code>' +
+      '<button type="button" class="cd-more" data-what="範例" aria-expanded="false">看範例</button>' +
       '<div class="cd-detail"><div class="cd-ex"><b>範例：</b>'+esc(f.example)+'</div>' +
       '<div class="cd-tip">💡 '+esc(f.tip)+'</div>' +
       '<p>'+esc(f.detail).replace(/\\n/g,'<br>')+'</p></div>' +
@@ -183,7 +187,8 @@ import { CHEATSHEET_DATA } from './cheatsheet-data.js';
     return '<div class="cd-card cd-vba lv'+v.lv+'">' +
       '<div class="cd-card-head"><span class="cd-name">'+esc(v.title)+'</span><span class="cd-lv">Lv.'+v.lv+'</span></div>' +
       '<div class="cd-desc">'+esc(v.explain)+'</div>' +
-      '<div class="cd-detail"><button class="cd-copy" data-code="'+esc(v.code).replace(/"/g,'&quot;')+'">複製</button>' +
+      '<button type="button" class="cd-more" data-what="程式碼" aria-expanded="false">看程式碼</button>' +
+      '<div class="cd-detail"><button type="button" class="cd-copy" data-code="'+esc(v.code).replace(/"/g,'&quot;')+'">複製</button>' +
       '<pre>'+esc(v.code)+'</pre></div>' +
     '</div>';
   }
