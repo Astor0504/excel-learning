@@ -390,7 +390,6 @@ html[data-theme="dark"] .notes textarea{
 .streak-badge{display:inline-flex;align-items:center;gap:8px;
   background:var(--accent-soft);color:var(--accent-ink);
   padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
-.streak-badge.alt{background:var(--surface);border:1px solid var(--line);color:var(--text)}
 .streak-badge .flame{font-size:18px}
 
 /* Hero 上的按鈕 */
@@ -3431,8 +3430,8 @@ html[data-theme="dark"] .hero-helper{
   display:grid;
   gap:6px;
 }
-.hero-helper-label{
-  font-size:11px;
+.hero-helper .hero-helper-label{
+  font-size:13px;
   font-weight:700;
   letter-spacing:.08em;
   text-transform:uppercase;
@@ -3615,18 +3614,10 @@ html[data-theme="dark"] .home-personal-commitment input{
   cursor:pointer;
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
 }
-html[data-theme="dark"] .hero-mode-card{
-  background:rgba(21,24,22,.48);
-}
 .hero-mode-card:hover{
   transform:translateY(-2px);
   border-color:rgba(110,147,109,.38);
   box-shadow:var(--shadow-soft);
-}
-.hero-mode-card.is-active{
-  border-color:transparent;
-  background:linear-gradient(135deg, var(--accent), #557F73);
-  color:#fff;
 }
 .hero-mode-card-head{
   display:flex;
@@ -3641,29 +3632,20 @@ html[data-theme="dark"] .hero-mode-card{
 }
 .hero-mode-card-phase{
   flex-shrink:0;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   letter-spacing:.02em;
   color:var(--muted);
-}
-.hero-mode-card.is-active .hero-mode-card-phase{
-  color:rgba(255,255,255,.84);
 }
 .hero-mode-card-summary{
   font-size:13px;
   line-height:1.6;
   color:var(--muted);
 }
-.hero-mode-card.is-active .hero-mode-card-summary{
-  color:rgba(255,255,255,.92);
-}
 .hero-mode-card-start{
   font-size:12px;
   font-weight:700;
   color:var(--accent);
-}
-.hero-mode-card.is-active .hero-mode-card-start{
-  color:#fff;
 }
 .hero-mode-meta{
   margin-top:14px;
@@ -3673,10 +3655,6 @@ html[data-theme="dark"] .hero-mode-card{
   border-radius:18px;
   background:rgba(255,255,255,.58);
   border:1px solid rgba(110,147,109,.1);
-}
-html[data-theme="dark"] .hero-mode-meta{
-  background:rgba(21,24,22,.46);
-  border-color:rgba(148,182,144,.1);
 }
 .hero-mode-meta strong{
   font-size:17px;
@@ -4940,7 +4918,15 @@ body:not([data-lesson-slug]) .hero-shell{
   padding:34px;
   border-right:1px solid rgba(255,255,255,.18);
 }
+/* 右側面板不管亮暗都是米白底，所以裡面的顏色固定用亮色那一套 */
 .hero-side{
+  --text:#0A0D0B;
+  --muted:#596159;
+  --line:#AEB4AC;
+  --line-strong:#111512;
+  --accent:#157A52;
+  --accent-soft:#E1F0E7;
+  --accent-ink:#0A5B3B;
   padding:34px;
   color:var(--studio-ink);
   background:#F5F7F0;
@@ -5001,10 +4987,11 @@ body:not([data-lesson-slug]) .hero > .idx-summary .idx-summary-lbl{color:#AEB6AE
   background:#F5F7F0 !important;
   box-shadow:none !important;
 }
-.hero-helper-label,
-.hero-mode-card-start{color:#315CFF}
+.hero-helper .hero-helper-label,
+.hero-mode-card-start{color:#1F45D8}
 .hero-helper strong,
-.hero-mode-title{color:#0A0D0B}
+.hero-mode-title,
+body:not([data-lesson-slug]) .hero .hero-helper-note{color:#0A0D0B}
 .hero-mode-card{
   border:1px solid #AEB4AC;
   border-radius:0;
@@ -5016,10 +5003,10 @@ body:not([data-lesson-slug]) .hero > .idx-summary .idx-summary-lbl{color:#AEB6AE
   box-shadow:4px 4px 0 #0A0D0B;
 }
 .hero-mode-card.is-active{
-  color:#0A0D0B;
   border-color:#0A0D0B;
   background:var(--studio-lime);
 }
+.hero-mode-card.is-active span{color:#0A0D0B}
 .hero-mode-meta{
   border:1px solid #AEB4AC;
   border-radius:0;
@@ -5594,12 +5581,6 @@ body[data-lesson-slug][data-focus-mode="on"] #studyDock{visibility:hidden}
 /* ===== 2026-12-25 易讀性：對比、行寬、字級 ===== */
 :root{--eyebrow-amber:#7A4E08;--tag-blue:#2F55B0;--tag-green:#1F6B4C;--tag-rust:#97452A}
 html[data-theme="dark"]{--eyebrow-amber:#F0B756;--tag-blue:#9DB6FF;--tag-green:#7FD6AE;--tag-rust:#F2A78C}
-/* 首頁：選中的路線卡是螢光綠底，文字一律用深色 */
-.hero-mode-card.is-active .hero-mode-card-phase,
-.hero-mode-card.is-active .hero-mode-card-summary,
-.hero-mode-card.is-active .hero-mode-card-start{color:#0A0D0B}
-body:not([data-lesson-slug]) .hero .streak-badge.alt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
-body:not([data-lesson-slug]) .hero .hero-helper-note{color:#3A423B}
 /* 單欄文章：電腦版一行約 45 字，不要拉到滿版 */
 body:not([data-lesson-slug]) main.fix-page{max-width:800px}
 body:not([data-lesson-slug]) main.en-home{max-width:860px}
