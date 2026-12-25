@@ -1186,6 +1186,11 @@ function updateLessonFocusStrip(){
     taskText = "這課已完成，可以往下一課前進";
     captionText = "下一課：" + state.nextLink.textContent.replace("→", "").trim();
     primaryLabel = "前往下一課";
+    if (/index\.html$/.test(state.nextLink.pathname)) { // 最後一課的按鈕是回首頁，不要寫成下一課
+      taskText = "這是課表的最後一課，完成了";
+      captionText = "回首頁看整體進度，還沒學的課會接著推薦給你。";
+      primaryLabel = "回首頁看進度";
+    }
   } else if (state.demo && state.activeTab !== "practice") {
     action = "demo";
     if (state.demo?.kind === "media") {
