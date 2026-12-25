@@ -2,6 +2,7 @@
 .en-site .en-intro{font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch}
 .en-site .tldr p{margin:6px 0 0}
 .en-site .lesson-crumb a{color:inherit}
+.en-site{overflow-wrap:break-word}
 .en-site .table-scroll{overflow-x:auto}
 .en-site .en-cap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .en-site .xc-data th[scope=row],.en-site .en-cols th{color:#10140f;text-align:center;font-weight:700}
@@ -20,7 +21,7 @@
 .en-list p{margin:0 0 12px;color:var(--muted)}
 .en-list span{font-size:14px;color:var(--accent-ink)}
 @media (max-width:600px){.en-site .xc-input-row{flex-wrap:wrap}.en-site .xc-input{flex-basis:100%;min-width:0}}
-.en-site .en-choices fieldset{border:0;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.en-site .en-choices fieldset{min-width:0;overflow-wrap:anywhere;border:0;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .en-site .en-choices label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);cursor:pointer}
 .en-site .en-choices label:hover,.en-site .en-choices label:focus-within{border-color:var(--accent)}
 .en-site kbd{font-family:"IBM Plex Mono",monospace;font-size:.88em;padding:2px 6px;border:1px solid var(--line-strong)}

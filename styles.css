@@ -279,6 +279,7 @@ html[data-theme="dark"] .tldr{
   border-radius:16px;color:var(--text);
   box-shadow:var(--shadow-soft)}
 .lesson img{max-width:100%;border-radius:12px;margin:16px 0}
+code{overflow-wrap:break-word}  /* 手機：長公式換行，不要被整頁的 overflow-x:hidden 切掉 */
 .lesson code{background:var(--accent-soft);color:var(--accent-ink);
   padding:2px 6px;border-radius:6px;font-size:.92em;
   font-family:"JetBrains Mono","SF Mono",Menlo,monospace}
@@ -5565,4 +5566,15 @@ footer{
   body:not([data-lesson-slug]) .hero p{font-size:14px;line-height:1.65}
   .streak-row{gap:6px}
   .streak-badge{min-width:0;padding:8px 10px;font-size:12px}
+}
+
+/* 窄螢幕：課程頁上方 6 個按鈕全部露出（站名只留方塊，仍可點回首頁）；示範表在框內左右捲 */
+@media (max-width:760px){
+  .xc-demo-board{overflow-x:auto}
+}
+@media (max-width:480px){
+  body[data-lesson-slug] .nav{padding-left:10px;padding-right:10px;gap:8px}
+  body[data-lesson-slug] .nav .brand{flex:none}
+  body[data-lesson-slug] .nav .brand-lockup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body[data-lesson-slug] .nav .tools{gap:4px}
 }
