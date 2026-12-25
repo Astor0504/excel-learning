@@ -2593,9 +2593,12 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
 // ========= 課文表格:手機橫向捲動保護 =========
 (function(){
   document.querySelectorAll(".lesson .md-body table").forEach(t => {
-    if (t.parentElement && t.parentElement.classList.contains("table-scroll")) return;
+    if (t.closest(".table-scroll, .xc-data-wrap, .xc-demo-board")) return;
     const w = document.createElement("div");
     w.className = "table-scroll";
+    w.tabIndex = 0; // 鍵盤也能左右捲
+    w.setAttribute("role", "group");
+    w.setAttribute("aria-label", (t.caption?.textContent.trim() || "表格") + "，可左右捲動");
     t.parentNode.insertBefore(w, t);
     w.appendChild(t);
   });

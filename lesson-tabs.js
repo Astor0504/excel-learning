@@ -1,6 +1,6 @@
 /* lesson-tabs.js — 把 lesson 頁內容分成 4 個 tab（講解 / 練習 / 知識 / 參考）。
- * 執行順序：必須在 xlsx-integrator.js 之後才會看到注入內容，所以也用 defer
- * 並確保腳本引用順序正確。以 MutationObserver 備援處理延遲注入情況。
+ * 必須排在 xlsx-integrator.js 之後：它一定會發出 ready（成功或失敗都會），
+ * 在那之前不分頁，不然網路慢的時候練習會留在分頁外面。
  */
 (function(){
   function init(){
@@ -16,14 +16,13 @@
     var slug = document.body.getAttribute('data-lesson-slug') || 'default';
     var variant = document.body.getAttribute('data-lesson-variant') || '';
     var KEY = 'lesson-tab-' + slug + (variant ? ':' + variant : '');
-    try { sessionStorage.setItem('last-lesson', slug); } catch(e){}
 
     // 1. 蒐集 tab 內容
     var studyNodes = [];   // 原有講解（from .md-body 內容）
     var practiceNodes = [];// 互動 + 微任務
     var knowledgeNodes = [];// 深度知識 + VBA
     var referenceNodes = [];// 快捷鍵 + meta
-    var metaNodes = [];    // 學習小檔案（永遠固定顯示）
+    var metaNodes = [];    // 學習小檔案（放在講解最後）
 
     // 先把 .md-body 既有的子元素全部視為「講解」內容
     // 但排除後來 xlsx-integrator 插入的 .xc-section（這些會另外分派）
@@ -79,16 +78,19 @@
       studyNodes.concat(practiceNodes,knowledgeNodes,referenceNodes).forEach(function(n){
         mdBody.appendChild(n);
       });
-      metaNodes.forEach(function(n){ mdBody.insertBefore(n, mdBody.firstChild); });
+      metaNodes.forEach(function(n){ mdBody.appendChild(n); });
       return;
     }
 
-    // 3. 先把 meta 永遠顯示區塊放進 mdBody 最上面
-    metaNodes.forEach(function(n){ mdBody.appendChild(n); });
+    // 3. 學習小檔案跟著講解走，不擋在課文前面
+    var home = tabs[0].nodes;
+    metaNodes.forEach(function(n){ home.push(n); });
 
     // 4. 建 tab bar
     var bar = document.createElement('div');
     bar.className = 'lt-bar';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', '本課分頁');
     var badges = {
       practice: countItems(practiceNodes, '.xc-task, .xc-hands-item'),
       knowledge: countItems(knowledgeNodes, '.xc-know, .xc-vba'),
@@ -99,13 +101,27 @@
       var btn = document.createElement('button');
       btn.className = 'lt-tab';
       btn.type = 'button';
+      btn.id = 'lt-tab-' + t.id;
       btn.setAttribute('data-tab', t.id);
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', 'lt-panel-' + t.id);
       var cnt = badges[t.id];
-      btn.innerHTML = '<span class="lt-icon">' + t.icon + '</span>' +
+      btn.innerHTML = '<span class="lt-icon" aria-hidden="true">' + t.icon + '</span>' +
         '<span class="lt-label">' + t.label + '</span>' +
         (cnt ? '<span class="lt-badge">' + cnt + '</span>' : '');
       btn.addEventListener('click', function(){ show(t.id, true); });
       bar.appendChild(btn);
+    });
+    // 鍵盤：左右鍵換分頁，Home／End 到頭尾
+    bar.addEventListener('keydown', function(e){
+      var list = Array.from(bar.querySelectorAll('.lt-tab')), i = list.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      var btn = list[(next + list.length) % list.length];
+      btn.focus({ preventScroll: true });
+      show(btn.getAttribute('data-tab'), true);
     });
     mdBody.appendChild(bar);
 
@@ -114,6 +130,9 @@
     tabs.forEach(function(t){
       var panel = document.createElement('div');
       panel.className = 'lt-panel';
+      panel.id = 'lt-panel-' + t.id;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', 'lt-tab-' + t.id);
       panel.setAttribute('data-panel', t.id);
       t.nodes.forEach(function(n){ panel.appendChild(n); });
       mdBody.appendChild(panel);
@@ -140,15 +159,18 @@
         panels[k].classList.toggle('is-active', k === id);
       });
       bar.querySelectorAll('.lt-tab').forEach(function(b){
-        b.classList.toggle('is-active', b.getAttribute('data-tab') === id);
+        var on = b.getAttribute('data-tab') === id;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
       });
       if (persist) {
         try { localStorage.setItem(KEY, id); } catch(e){}
-        // 切換時捲動到 tab bar 頂端
-        var rect = bar.getBoundingClientRect();
-        if (rect.top < 0 || rect.top > window.innerHeight * 0.6) {
-          var y = window.pageYOffset + rect.top - 80;
-          window.scrollTo({ top: y, behavior: 'smooth' });
+        // 換分頁就從那一頁的開頭看起：分頁列停在頂端時，內容要接在它下面
+        var stick = parseFloat(getComputedStyle(bar).top) || 0;
+        var gap = panels[id].getBoundingClientRect().top - stick - bar.offsetHeight;
+        if (gap < 0 || gap > window.innerHeight * 0.6) {
+          window.scrollTo({ top: window.pageYOffset + gap, behavior: 'smooth' });
         }
       }
     }
@@ -160,18 +182,6 @@
     }
   }
 
-  // 延後到 xlsx-integrator 完成後
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){
-      document.addEventListener('xlsx-integrator:ready', init, { once: true });
-      setTimeout(function(){
-        if (!document.querySelector('[data-tabs-initialized]')) init();
-      }, 300);
-    });
-  } else {
-    document.addEventListener('xlsx-integrator:ready', init, { once: true });
-    setTimeout(function(){
-      if (!document.querySelector('[data-tabs-initialized]')) init();
-    }, 300);
-  }
+  if (window.__xcState === 'loading') document.addEventListener('xlsx-integrator:ready', init, { once: true });
+  else init();
 })();

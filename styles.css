@@ -2128,7 +2128,7 @@ html[data-theme="dark"] .cd-full:hover { background: #1e1b4b; }
   border-bottom:1px solid var(--line);white-space:nowrap}
 .xc-data th{background:var(--accent-soft);color:var(--text);font-weight:600;
   position:sticky;top:0}
-.xc-data td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.xc-data td.is-num{text-align:right;font-variant-numeric:tabular-nums}
 .xc-data tr:last-child td{border-bottom:none}
 .xc-data-cap{padding:10px 16px;background:var(--accent-soft);
   color:var(--accent);font-size:12.5px;font-weight:600;border-bottom:1px solid var(--line)}
@@ -5275,6 +5275,24 @@ body[data-lesson-slug] .layout main.lesson{
   color:var(--studio-ink);
   background:var(--studio-lime);
 }
+.lesson .md-body .xc-data{margin:0}
+/* 欄名 A、B、C 和列號：跟 Excel 一樣是灰底，左右捲時列號留在左邊 */
+.lesson .md-body .xc-cols > *,
+.lesson .md-body .xc-rownum{
+  padding:6px 10px;
+  color:var(--text);
+  background:var(--surface-strong);
+  font-size:13px;
+  text-align:center;
+}
+.lesson .md-body .xc-rownum,
+.lesson .md-body .xc-cols > td{
+  position:sticky;
+  left:0;
+  z-index:1;
+  min-width:44px;
+  border-right:1px solid var(--line-strong);
+}
 .lesson pre,
 .xc-vba pre,
 .xc-demo-formula{
@@ -5515,6 +5533,7 @@ footer{
 /* 示範表：任何寬度都可在框內左右捲（寬螢幕的示範框仍可能比表格窄，例如 P1-02 的 AVERAGE 欄） */
 .xc-demo-board{overflow-x:auto}
 /* 分頁裡的長公式：在格子內換行，不要撐破欄寬被切掉 */
+.xc-load-error .btn{margin-top:10px}
 .xc-know-body,.xc-know-extra,.xc-hands-desc,.xc-demo-part{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .xc-demo-part{white-space:normal;word-break:break-all;text-align:left}  /* 先填滿一行再折，逗號不會單獨掉行 */
 .xc-demo-keep{display:inline-flex;align-items:flex-end;gap:4px;min-width:0;max-width:100%}

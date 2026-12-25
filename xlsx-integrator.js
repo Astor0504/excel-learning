@@ -3,15 +3,12 @@
  * 依 body[data-lesson-slug] 自動找對應內容並注入到主內容區末端。
  * 資料改為按課切片載入(lesson-data/{slug}.js),只抓當頁需要的一份。
  */
+window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
 (async function(){
   var slug = document.body.getAttribute('data-lesson-slug');
   if (!slug) return;
-  var data = null, __DEMOS = [];
-  try {
-    var __m = await import('./lesson-data/' + slug + '.js');
-    data = __m.CONTENT;
-    __DEMOS = __m.DEMOS || [];
-  } catch(e){ return; }
+  var __m = await import('./lesson-data/' + slug + '.js');
+  var data = __m.CONTENT, __DEMOS = __m.DEMOS || [];
   if (!data) return;
 
   // 工具
@@ -91,14 +88,15 @@
       win.classList.add('is-ready');
     });
   }
-  // 公式正規化（比較用）
-  function normFormula(s){
-    return String(s||'').trim().toUpperCase()
-      .replace(/\s+/g,'')
-      .replace(/[，]/g,',')
-      .replace(/[（]/g,'(').replace(/[）]/g,')')
-      .replace(/[＝]/g,'=')
-      .replace(/^=/,''); // 允許省略 =
+  // 公式正規化（比較用）：寫法不同但意思一樣的，都算對
+  // 全形符號、手機的彎引號、省略 =、$ 鎖定、分號、">"&50000 與 ">50000"、FALSE 與 0、範圍多選到表格下方的空白列
+  function normFormula(s, lastRow){
+    return String(s||'').normalize('NFKC').replace(/[“”„‟]/g,'"').trim().replace(/^=/,'')
+      .split('"').map(function(p, i){ return i % 2 ? p : p.replace(/[\s$]/g,'').replace(/;/g,','); }).join('"')
+      .toUpperCase()
+      .replace(/"(>=|<=|<>|>|<|=)"&(\d+(?:\.\d+)?)/g,'"$1$2"')
+      .replace(/,FALSE\)/g,',0)')
+      .replace(/([A-Z]+)(\d+):([A-Z]+)(\d+)/g, function(m, a, r, b, e){ return a + r + ':' + b + Math.min(+e, lastRow); });
   }
 
   // ---------- meta 條 ----------
@@ -124,25 +122,33 @@
   }
 
   // ---------- 練習資料表 ----------
-  function buildDataTable(header, rows, caption){
+  // 跟 Excel 一樣顯示欄名（A、B、C）和列號；題目與答案的座標都以第 5 列表頭、第 6 列起資料為準
+  var HEAD_ROW = 5;
+  function buildDataTable(header, rows){
     if (!rows || !rows.length) return null;
-    var thead = el('thead',null,el('tr',null,
-      header.filter(Boolean).map(function(h){return el('th',{text:h});})));
+    header = header.filter(Boolean);
+    function rowNum(n){ return el('th',{class:'xc-rownum',scope:'row','data-tts-skip':'true',text:String(n)}); }
+    var thead = el('thead',null,[
+      el('tr',{class:'xc-cols','data-tts-skip':'true'},[el('td')].concat(header.map(function(h, i){
+        return el('th',{scope:'col',text:String.fromCharCode(65 + i)});
+      }))),
+      el('tr',null,[rowNum(HEAD_ROW)].concat(header.map(function(h){ return el('th',{scope:'col',text:h}); })))
+    ]);
     var tbody = el('tbody',null,
-      rows.map(function(r){
-        return el('tr',null, r.map(function(c){
-          return el('td',{text: c === '' ? '' : String(c)});
-        }));
+      rows.map(function(r, i){
+        return el('tr',null,[rowNum(HEAD_ROW + 1 + i)].concat(r.slice(0, header.length).map(function(c){
+          return el('td',typeof c === 'number' ? {class:'is-num',text:String(c)} : {text:String(c)});
+        })));
       }));
-    var wrap = el('div',{class:'xc-data-wrap'});
-    if (caption) wrap.appendChild(el('div',{class:'xc-data-cap',text:caption}));
+    var wrap = el('div',{class:'xc-data-wrap',tabindex:'0',role:'group','aria-label':'練習資料，可左右捲動'});
+    wrap.appendChild(el('div',{class:'xc-data-cap',text:'【練習資料】這張表從第 6 列開始，題目裡的儲存格位置照這張表算。'}));
     wrap.appendChild(el('table',{class:'xc-data'},[thead,tbody]));
     return wrap;
   }
 
   // ---------- 互動題卡（公式輸入 → 即時驗證）----------
-  function buildInteractiveTask(t, progressUpdate){
-    var card = el('div',{class:'xc-task'});
+  function buildInteractiveTask(t, lastRow, wasDone, progressUpdate){
+    var card = el('div',{class:'xc-task' + (wasDone ? ' is-correct' : '')});
     var head = el('div',{class:'xc-task-head'},[
       el('span',{class:'xc-task-num',text:'#'+t.num}),
       el('span',{class:'xc-diff',text:t.difficulty||''}),
@@ -151,9 +157,9 @@
     card.appendChild(el('div',{class:'xc-task-desc',text:t.desc}));
 
     var input = el('input',{class:'xc-input', type:'text',
-      placeholder:'輸入你的公式…例如 =SUM(A1:A10)', autocomplete:'off',
-      spellcheck:'false'});
-    var feedback = el('div',{class:'xc-feedback'});
+      placeholder:'輸入公式，例如 =SUM(範圍)', autocomplete:'off', autocapitalize:'off', autocorrect:'off',
+      spellcheck:'false', enterkeyhint:'done', 'aria-label':'第 ' + t.num + ' 題公式'});
+    var feedback = el('div',{class:'xc-feedback' + (wasDone ? ' is-correct' : ''),role:'status',text:wasDone ? '✅ 之前答對過' : ''});
     var hintBox = el('div',{class:'xc-reveal'},[
       el('span',{class:'xc-reveal-label',text:'💡 提示'}),
       document.createTextNode(' '+(t.hint||'(無提示)'))
@@ -170,12 +176,12 @@
     function check(){
       var v = input.value;
       if (!v.trim()) {
-        feedback.textContent = '先輸入公式再檢查 🙂';
+        feedback.textContent = '先輸入公式再檢查';
         feedback.className = 'xc-feedback';
         return;
       }
       // 數字答案：嘗試也比對直接的數值
-      var ok = normFormula(v) === normFormula(t.answer);
+      var ok = normFormula(v, lastRow) === normFormula(t.answer, lastRow);
       if (!ok) {
         // 若答案是純數字（互動練習偶有），也允許數字相等
         var num = parseFloat(v.replace(/[,，]/g,''));
@@ -194,12 +200,12 @@
         input.className = 'xc-input is-wrong';
         card.classList.add('is-wrong');
         card.classList.remove('is-correct');
-        feedback.textContent = '❌ 還不對，看一下提示？';
+        feedback.textContent = '❌ 跟參考答案不同，先檢查範圍和引數順序，或看提示';
         feedback.className = 'xc-feedback is-wrong';
       }
     }
     input.addEventListener('keydown', function(e){
-      if (e.key === 'Enter') check();
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) check();
     });
     input.addEventListener('input', function(){
       if (input.classList.contains('is-wrong')) {
@@ -1054,24 +1060,25 @@
   if (data.inter){
     var interTasks = data.inter?.tasks || [];
     var interTaskCount = data.inter?.tasks?.length ?? 0;
-    var sec = el('div',{class:'xc-section','data-xc-type':'practice-inter'});
-    sec.appendChild(el('h2',null,[el('span',{class:'xc-emoji',text:'🎯'}),document.createTextNode(' 互動練習 — 輸入公式即時驗證')]));
-    sec.appendChild(el('div',{class:'xc-sub',text:'規則：在輸入框寫公式（可省略開頭 =）→ 按 Enter 或「檢查」→ 答對自動變綠 ✅，答錯變紅 ❌'}));
-    var table = buildDataTable(data.inter?.dataHeader || [], data.inter?.dataRows || [], '【練習資料】');
-    if (table) sec.appendChild(table);
+    var interSec = el('div',{class:'xc-section','data-xc-type':'practice-inter'});
+    interSec.appendChild(el('h2',null,[el('span',{class:'xc-emoji',text:'🎯'}),document.createTextNode(' 互動練習 — 輸入公式即時驗證')]));
+    interSec.appendChild(el('div',{class:'xc-sub',text:'規則：在輸入框寫公式（可省略開頭 =）→ 按 Enter 或「檢查」→ 答對自動變綠 ✅，答錯變紅 ❌'}));
+    var interRows = data.inter?.dataRows || [];
+    var interTable = buildDataTable(data.inter?.dataHeader || [], interRows);
+    if (interTable) interSec.appendChild(interTable);
     var progress = el('div',{class:'xc-progress'},[
       el('span',{text:'答對 '}),
       el('span',{class:'xc-progress-count',text:'0'}),
       el('span',{text:' / '+interTaskCount}),
       el('div',{class:'xc-progress-bar'},el('span'))
     ]);
-    sec.appendChild(progress);
+    interSec.appendChild(progress);
     var done = {};
     function update(num, ok){
       done[num] = ok;
       var n = Object.keys(done).filter(function(k){return done[k];}).length;
-      sec.querySelector('.xc-progress-count').textContent = n;
-      sec.querySelector('.xc-progress-bar > span').style.width = interTaskCount ? (n/interTaskCount*100)+'%' : '0%';
+      interSec.querySelector('.xc-progress-count').textContent = n;
+      interSec.querySelector('.xc-progress-bar > span').style.width = interTaskCount ? (n/interTaskCount*100)+'%' : '0%';
       // 持久化
       try {
         localStorage.setItem('xc-inter-'+slug, JSON.stringify(done));
@@ -1082,13 +1089,13 @@
       var saved = JSON.parse(localStorage.getItem('xc-inter-'+slug)||'{}');
       done = saved;
       var n = Object.keys(done).filter(function(k){return done[k];}).length;
-      sec.querySelector('.xc-progress-count').textContent = n;
-      sec.querySelector('.xc-progress-bar > span').style.width = interTaskCount ? (n/interTaskCount*100)+'%' : '0%';
+      interSec.querySelector('.xc-progress-count').textContent = n;
+      interSec.querySelector('.xc-progress-bar > span').style.width = interTaskCount ? (n/interTaskCount*100)+'%' : '0%';
     } catch(e){}
     interTasks.forEach(function(t){
-      sec.appendChild(buildInteractiveTask(t, update));
+      interSec.appendChild(buildInteractiveTask(t, HEAD_ROW + interRows.length, !!done[t.num], update));
     });
-    container.appendChild(sec);
+    container.appendChild(interSec);
   }
 
   // 5. 專業養成題目（含解析）
@@ -1096,7 +1103,7 @@
     var sec = el('div',{class:'xc-section','data-xc-type':'practice-pro'});
     sec.appendChild(el('h2',null,[el('span',{class:'xc-emoji',text:'🧪'}),document.createTextNode(' 微任務練習 — 含原理解說')]));
     sec.appendChild(el('div',{class:'xc-sub',text:'每題提供「💡 提示」與「✅ 答案 + 🧠 解析」按鈕。建議先自己想、再翻答案'}));
-    var table = buildDataTable(data.pro?.dataHeader || [], data.pro?.dataRows || [], '【練習資料】');
+    var table = buildDataTable(data.pro?.dataHeader || [], data.pro?.dataRows || []);
     if (table) sec.appendChild(table);
     (data.pro?.tasks || []).forEach(function(t){
       sec.appendChild(buildProTask(t));
@@ -1104,12 +1111,23 @@
     container.appendChild(sec);
   }
 
-  // 插入到 lesson-nav 之前
+  // 插入到 lesson-nav 之前，lesson-tabs.js 再分到各分頁
   var nav = document.querySelector('.lesson-nav');
   if (nav) {
     nav.parentNode.insertBefore(container, nav);
   } else {
     article.appendChild(container);
   }
+})().catch(function(err){
+  // 不能默默失敗：練習、知識整塊不見時，讀者要知道
+  console.error('練習資料載入失敗', err);
+  var box = document.createElement('div');
+  box.className = 'callout xc-load-error';
+  box.setAttribute('role', 'alert');
+  box.innerHTML = '<strong>練習載入失敗，請重新整理</strong><button type="button" class="btn primary">重新整理</button>';
+  box.querySelector('button').addEventListener('click', function(){ location.reload(); });
+  (document.querySelector('.lesson .md-body') || document.body).prepend(box);
+}).finally(function(){
+  window.__xcState = 'done';
   document.dispatchEvent(new CustomEvent('xlsx-integrator:ready'));
-})();
+});
