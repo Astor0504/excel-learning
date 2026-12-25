@@ -185,9 +185,9 @@ export const CONTENT = {
      "If WorksheetFunction.CountA(Rows(i)) = 0 Then",
      "Rows(i).Delete",
      "End If",
-     "Next i,
+     "Next i",
      "MsgBox \"空白列已清除\"",
-     "End Sub
+     "End Sub"
     ],
     "tip": "💡 從最後一列往上刪，避免索引錯亂"
    }
@@ -286,7 +286,7 @@ export const DEMOS = [
        "A2 放本月業績 100000（巨集不動它）",
        "A1 寫入報表標題",
        "A3 寫入加 5% 後的金額（=A2*1.05）",
-       "（不清空來源格）
+       "（不清空來源格）"
       ]
      }
     ]
@@ -305,7 +305,7 @@ export const DEMOS = [
        "Sub 建立月報()",
        "Range(\"A1\").Value = \"本月業績摘要\"",
        "Range(\"A3\").Formula = \"=A2*1.05\"",
-       "End Sub
+       "End Sub"
       ]
      }
     ]
