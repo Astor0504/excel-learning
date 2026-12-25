@@ -1272,8 +1272,8 @@ function syncTheme(){
   const isDark = document.documentElement.dataset.theme === "dark";
   const icon = isDark ? "☀️" : "🌙";
   const label = isDark ? "亮色" : "深色";
-  const iconEl = themeBtn.querySelector(".tool-btn-icon");
-  const labelEl = themeBtn.querySelector(".tool-btn-label");
+  const iconEl = themeBtn.querySelector(".tool-btn-icon, [aria-hidden]");
+  const labelEl = themeBtn.querySelector(".tool-btn-label, .nav-btn-label");
   if (iconEl && labelEl) {
     iconEl.textContent = icon;
     labelEl.textContent = label;
@@ -1926,13 +1926,16 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
       localStorage.setItem(HOME_MODE_KEY, modeKey);
     } catch (e) {}
   }
-  function readLastLesson(){
-    try {
-      return sessionStorage.getItem("last-lesson") || "";
-    } catch (e) {
-      return "";
-    }
+  // 每課打開時都會記 seen:（localStorage），取時間最新的那一課；關掉分頁再回來也找得到
+  function findLastLesson(){
+    let best = null, time = 0;
+    idx.forEach(function(entry){
+      const t = parseInt(localStorage.getItem("seen:" + entry.u.split("/").slice(-2).join("/")) || "0", 10);
+      if (t > time) { time = t; best = entry; }
+    });
+    return best;
   }
+  const lastLesson = findLastLesson();
   function getModeEntries(modeKey){
     const selected = getModeConfig(modeKey);
     const allowed = new Set(selected.phases || []);
@@ -1958,7 +1961,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
     const savedMode = readHomeMode();
     if (savedMode) return savedMode;
 
-    const lastPhase = getPhaseFromSlug(getLessonSlugFromPath(readLastLesson()));
+    const lastPhase = getPhaseFromSlug(getLessonSlugFromEntry(lastLesson));
     if (lastPhase >= 4) return "auto";
     if (lastPhase >= 2) return "work";
 
@@ -1993,20 +1996,20 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
       };
     }
 
-    const lastSlug = getLessonSlugFromPath(readLastLesson());
-    const lastEntry = entries.find(function(entry){ return getLessonSlugFromEntry(entry) === lastSlug; }) || null;
-    if (lastEntry && !doneSet.has(lastEntry.u)) {
+    if (lastLesson && !doneSet.has(lastLesson.u)) {
       return {
         type: "continue",
-        entry: lastEntry,
+        entry: lastLesson,
         label: "先接回上次進度",
-        summary: lastEntry.b || "",
+        summary: lastLesson.b || "",
         note: "你上次停在這裡，先把同一條脈絡接起來，通常最容易重新進入狀況。",
         cta: "繼續這課",
       };
     }
 
-    const nextEntry = entries.find(function(entry){ return !doneSet.has(entry.u); }) || null;
+    // 接著上次那課往下找，後面都學完了才回頭補前面的
+    const open = function(entry){ return !doneSet.has(entry.u); };
+    const nextEntry = entries.slice(entries.indexOf(lastLesson) + 1).find(open) || entries.find(open) || null;
     if (nextEntry) {
       const slug = getLessonSlugFromEntry(nextEntry);
       return {
@@ -2052,16 +2055,15 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
     const btn = document.getElementById("todayBtn");
     if (!btn) return;
     const rec = homeState.recommendation || getRecommendation(homeState.activeMode);
-    const label = rec?.type === "review"
-      ? "🔁 先補這課"
-      : rec?.type === "continue"
-        ? "▶ 繼續這課"
-        : rec?.type === "review-all"
-          ? "🧪 今天做回顧"
-          : "🎯 今天學這課";
-    btn.textContent = label;
-    btn.title = rec?.entry ? `直接前往：${rec.entry.t}` : "捲動到快速回顧";
-    btn.setAttribute("aria-label", btn.title);
+    const fresh = !lastLesson && !doneSet.size;
+    btn.textContent = !rec?.entry
+      ? "🧪 做快速測驗回顧"
+      : rec.type === "review"
+        ? `🔁 先複習：${rec.entry.t}`
+        : fresh
+          ? (rec.entry === idx[0] ? "▶ 從第 1 課開始" : `▶ 開始：${rec.entry.t}`)
+          : `▶ 繼續：${rec.entry.t}`;
+    btn.title = rec?.entry ? `直接前往：${rec.entry.t}` : "捲動到快速測驗";
   }
   function updateHeroHelper(){
     if (!helper) return;
@@ -2075,7 +2077,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         <span>${escHtml(rec.summary)}</span>
         <p class="hero-helper-note">${escHtml(rec.note)}</p>
       </div>
-      <button type="button" class="btn primary hero-helper-btn">${escHtml(rec.cta)}</button>
+      <button type="button" class="btn hero-helper-btn">${escHtml(rec.cta)}</button>
     `;
     helper.querySelector(".hero-helper-btn")?.addEventListener("click", function(){
       goToRecommendation(rec);
@@ -2195,7 +2197,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         <div class="home-phase-guide-head">
           <div>
             <div class="home-phase-guide-eyebrow">檢核點</div>
-            <h3 class="home-phase-guide-title">這一段什麼時候算可以往下</h3>
+            <h2 class="home-phase-guide-title">這一段什麼時候算可以往下</h2>
             <p class="home-phase-guide-intro">${escHtml(selected.label === "全部"
               ? "先看完整地圖也沒關係，但每一段只要達到這些過關線，就可以放心往下一階段走。"
               : `${selected.label} 不需要一次全吃完。先達到這些過關線，再往下一段走，節奏會更穩。`)}</p>
@@ -2220,7 +2222,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
                   <span class="home-phase-guide-card-phase">Phase ${phaseNo}</span>
                   <span class="home-phase-guide-card-chip">${escHtml(item.minimumLessons.join(" · "))}</span>
                 </div>
-                <h4>${escHtml(item.title)}</h4>
+                <h3>${escHtml(item.title)}</h3>
                 <p>${escHtml(item.summary)}</p>
                 <ul class="home-phase-guide-list">
                   ${item.ready.map(function(line){ return `<li>${escHtml(line)}</li>`; }).join("")}
@@ -2244,7 +2246,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         <div class="home-curriculum-head">
           <div>
             <div class="home-curriculum-eyebrow">課程總覽</div>
-            <h3 class="home-curriculum-title">${escHtml(selected.label)} 的完整課表</h3>
+            <h2 class="home-curriculum-title">${escHtml(selected.label)} 的完整課表</h2>
             <p class="home-curriculum-intro">先照這個順序走就好。每一階段先做完最關鍵的幾課，再往下一段推，會比來回跳著學更穩。</p>
           </div>
           <div class="home-curriculum-meta">${visibleEntries.length} 堂課</div>
@@ -2262,7 +2264,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
                 <div class="home-curriculum-phase-head">
                   <div>
                     <div class="home-curriculum-phase-kicker">Phase ${phaseNo}</div>
-                    <h4>${escHtml(stage.title)}</h4>
+                    <h3>${escHtml(stage.title)}</h3>
                     <p>${escHtml(stage.summary)}</p>
                   </div>
                   <div class="home-curriculum-phase-progress">${doneCount} / ${lessons.length} 已完成</div>
@@ -2299,23 +2301,12 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
       `;
     }
     function updateContinueWrap(){
-      const lastLesson = readLastLesson();
-      continueWrap.innerHTML = "";
-      continueWrap.hidden = true;
-      if (!lastLesson) return;
-      const match = idx.find(function(entry){ return entry.u.endsWith(lastLesson); });
-      if (!match) return;
-      if (homeState.recommendation?.entry?.u === match.u) return;
-      continueWrap.innerHTML = `
-        <button type="button" class="btn hero-continue-btn">
-          <span>▶</span>
-          <span>繼續上次看到：${escHtml(match.t)}</span>
-        </button>
-      `;
-      continueWrap.hidden = false;
-      continueWrap.querySelector("button")?.addEventListener("click", function(){
-        location.href = DEPTH + match.u;
-      });
+      // 主按鈕推薦別課（例如複習弱點）時，仍可直接接回上次那課
+      const show = lastLesson && !doneSet.has(lastLesson.u) && homeState.recommendation?.entry !== lastLesson;
+      continueWrap.hidden = !show;
+      continueWrap.innerHTML = show
+        ? `<a class="btn hero-continue-btn" href="${DEPTH + lastLesson.u}">▶ 繼續上次：${escHtml(lastLesson.t)}</a>`
+        : "";
     }
     function renderPersonalLoop(selected){
       const modeName = selected?.label || "目前路線";
@@ -2327,10 +2318,10 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         <div class="home-personal-loop-head">
           <div>
             <div class="home-personal-loop-eyebrow">你的學習節奏</div>
-            <h3 class="home-personal-loop-title">先看懂脈絡，再做一個小回合</h3>
+            <h2 class="home-personal-loop-title">先看懂脈絡，再做一個小回合</h2>
             <p class="home-personal-loop-intro">我把首頁調成「全局 → 原理 → 小練習 → 一句整理」。你不用一次吃完整個網站，先讓每一輪都有清楚的開始和收束。</p>
           </div>
-          <button type="button" class="btn primary home-personal-loop-start">今天只做一課</button>
+          <button type="button" class="btn home-personal-loop-start">今天只做一課</button>
         </div>
         <div class="home-personal-loop-steps">
           <div class="home-personal-loop-step">
@@ -2371,9 +2362,10 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
 
     function applyMode(modeKey){
       homeState.activeMode = modeKey;
-      writeHomeMode(modeKey);
       chips.querySelectorAll("button").forEach(function(btn){
-        btn.classList.toggle("is-active", btn.dataset.mode === modeKey);
+        const on = btn.dataset.mode === modeKey;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
       const selected = groups.find(g => g.key === modeKey) || groups[0];
       const allowed = new Set(selected.phases);
@@ -2395,13 +2387,12 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         var phaseNo = parseInt(node.getAttribute("data-phase"), 10);
         var isActive = !allowed.size || allowed.has(phaseNo);
         node.classList.toggle("is-mode-active", isActive);
-        node.classList.toggle("is-mode-muted", !isActive);
       });
       featureWrap.innerHTML = `
         <div class="hero-featured-head">
           <div>
             <div class="hero-featured-eyebrow">從這裡開始</div>
-            <h3 class="hero-featured-title">${escHtml(selected.label)} 先學哪 3 課</h3>
+            <h2 class="hero-featured-title">${escHtml(selected.label)} 先學哪 3 課</h2>
           </div>
           <div class="hero-featured-skills">
             ${selected.featuredSkills.map(function(skill){ return `<span>${escHtml(skill)}</span>`; }).join("")}
@@ -2429,7 +2420,7 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
       updateHeroHelper();
       updateContinueWrap();
       if (hasHydratedMode) {
-        var y = window.pageYOffset + curriculumWrap.getBoundingClientRect().top - 120;
+        var y = window.pageYOffset + curriculumWrap.getBoundingClientRect().top - 16;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
       hasHydratedMode = true;
@@ -2451,12 +2442,14 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         <span class="hero-mode-card-summary">${escHtml(group.summary)}</span>
         <span class="hero-mode-card-start">${escHtml(starterLesson ? "從 " + starterLesson.t + " 開始" : "先看完整路線")}</span>
       `;
-      btn.addEventListener("click", function(){ applyMode(group.key); });
+      btn.addEventListener("click", function(){
+        writeHomeMode(group.key); // 自己選的才記住，自動推測的不記
+        applyMode(group.key);
+      });
       chips.appendChild(btn);
     });
 
     quickNav.appendChild(wrap);
-    quickNav.appendChild(continueWrap);
     applyMode(homeState.activeMode);
     setTimeout(function(){
       hasHydratedMode = false;
@@ -2498,15 +2491,16 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
         if (node) progressStack.appendChild(node);
       });
 
+      utilityActionsNode?.append(...[document.getElementById("exportBtn")].filter(Boolean)); // 第一排只留一顆主按鈕
       const actionStack = document.createElement("div");
       actionStack.className = "hero-action-stack";
-      [primaryActionsNode, utilityActionsNode].forEach(function(node){
+      [primaryActionsNode, continueWrap, utilityActionsNode].forEach(function(node){
         if (node) actionStack.appendChild(node);
       });
 
       mainCol.appendChild(copyGroup);
-      if (progressStack.children.length) mainCol.appendChild(progressStack);
       if (actionStack.children.length) mainCol.appendChild(actionStack);
+      if (progressStack.children.length) mainCol.appendChild(progressStack);
 
       if (helperNode) sideCol.appendChild(helperNode);
       sideCol.appendChild(quickNavNode);
@@ -2516,16 +2510,9 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
 
       const academyStack = document.createElement("section");
       academyStack.className = "home-academy-stack";
-      academyStack.appendChild(personalLoopWrap);
-      academyStack.appendChild(featureWrap);
-      academyStack.appendChild(roadmapWrap);
-      academyStack.appendChild(phaseGuideWrap);
-      academyStack.appendChild(curriculumWrap);
-      requestAnimationFrame(function(){
-        const dashboard = document.querySelector(".idx-dashboard");
-        if (dashboard) dashboard.insertAdjacentElement("afterend", academyStack);
-        else hero.insertAdjacentElement("afterend", academyStack);
-      });
+      // 課表最常用，排第一；里程碑（index-dashboard.js）接在這一整塊後面
+      academyStack.append(curriculumWrap, featureWrap, phaseGuideWrap, roadmapWrap, personalLoopWrap);
+      hero.insertAdjacentElement("afterend", academyStack);
     })();
   })();
 
@@ -2574,50 +2561,76 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
   });
 })();
 
-// Quiz 模式
+// Quiz 模式：作答記在記憶體，上一題還看得到；做完有分數、錯題，可只重做錯的
 (function(){
   const quizBox = document.getElementById("quizBox");
   if (!quizBox) return;
-  const cards = QUIZ_CARDS;
-  if (!cards.length) { quizBox.innerHTML = "<p>沒有測驗資料</p>"; return; }
-  let i = 0;
-  function render() {
+  if (!QUIZ_CARDS.length) { quizBox.innerHTML = "<p>沒有測驗資料</p>"; return; }
+  let cards, answers, i;
+  const right = () => cards.filter((c, n) => answers[n] === c.answer).length;
+  function start(list){ cards = list; answers = []; i = 0; }
+  function show(focus){
+    if (i < cards.length) renderCard(); else renderResult();
+    if (focus) quizBox.querySelector(".quiz-count").focus({ preventScroll: true });
+    if (focus && quizBox.getBoundingClientRect().top < 0) quizBox.scrollIntoView({ block: "start" });
+  }
+  function renderCard(){
     const c = cards[i];
-    const opts = [...c.options];
     quizBox.innerHTML = `
       <div class="quiz-card">
-        <div style="color:var(--muted);font-size:13px">第 ${i+1} / ${cards.length} 題</div>
+        <div class="quiz-count" tabindex="-1">第 ${i+1} / ${cards.length} 題・答對 ${right()}</div>
         <div class="quiz-q">${c.q}</div>
         <div class="quiz-options" role="group" aria-label="測驗選項">
-          ${opts.map((o,j) => `<button type="button" class="quiz-option" data-i="${j}">${o}</button>`).join("")}
+          ${c.options.map((o,j) => `<button type="button" class="quiz-option" data-i="${j}">${o}</button>`).join("")}
         </div>
-        <div class="quiz-feedback" style="display:none" aria-live="polite"></div>
-        <div style="margin-top:14px;display:flex;gap:10px">
-          <button class="btn" id="quizPrev">← 上一題</button>
-          <button class="btn primary" id="quizNext">下一題 →</button>
+        <div class="quiz-feedback" role="status" hidden></div>
+        <div class="quiz-nav">
+          <button type="button" class="btn" data-go="-1" ${i ? "" : "disabled"}>← 上一題</button>
+          <button type="button" class="btn primary" data-go="1">${i < cards.length - 1 ? "下一題 →" : "看結果"}</button>
         </div>
       </div>`;
-    quizBox.querySelectorAll(".quiz-option").forEach(el => {
-      el.addEventListener("click", () => {
-        const idx = parseInt(el.dataset.i);
-        const fb = quizBox.querySelector(".quiz-feedback");
-        quizBox.querySelectorAll(".quiz-option").forEach((x,j) => {
-          if (j === c.answer) x.classList.add("correct");
-          else if (j === idx) x.classList.add("wrong");
-          x.disabled = true;
-        });
-        fb.style.display = "block";
-        fb.innerHTML = `${idx === c.answer ? "✅ 答對了！" : "❌ 答錯了"}<br>${c.explain || ""}`;
+    const mark = () => {
+      const pick = answers[i], fb = quizBox.querySelector(".quiz-feedback");
+      quizBox.querySelectorAll(".quiz-option").forEach((x,j) => {
+        x.classList.toggle("correct", j === c.answer);
+        x.classList.toggle("wrong", j === pick && j !== c.answer);
+        x.disabled = true;
       });
-    });
-    quizBox.querySelector("#quizPrev").onclick = () => { if (i>0) { i--; render(); } };
-    quizBox.querySelector("#quizNext").onclick = () => { if (i<cards.length-1) { i++; render(); } else alert("做完啦 🎉"); };
+      quizBox.querySelector(".quiz-count").textContent = `第 ${i+1} / ${cards.length} 題・答對 ${right()}`;
+      fb.hidden = false;
+      fb.innerHTML = `${pick === c.answer ? "✅ 答對了！" : "❌ 答錯了"}<br>${c.explain || ""}`;
+    };
+    if (answers[i] !== undefined) mark();
+    quizBox.querySelectorAll(".quiz-option").forEach(el => el.addEventListener("click", () => { answers[i] = +el.dataset.i; mark(); }));
+    quizBox.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { i += +b.dataset.go; show(true); }));
   }
-  render();
+  function renderResult(){
+    const wrong = cards.filter((c, n) => answers[n] !== c.answer);
+    quizBox.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-count" tabindex="-1" role="status">答對 ${right()} / ${cards.length} 題${wrong.length ? "" : "，全對！"}</div>
+        ${wrong.length ? `<div class="quiz-q">再看一次這 ${wrong.length} 題</div>
+        <ol class="quiz-wrong">${wrong.map(c => `<li><strong>${c.q}</strong><span>正確答案：${c.options[c.answer]}</span><p>${c.explain || ""}</p></li>`).join("")}</ol>` : ""}
+        <div class="quiz-nav">
+          ${wrong.length ? '<button type="button" class="btn primary" data-act="wrong">只重做錯題</button>' : ""}
+          <button type="button" class="btn" data-act="all">全部重做</button>
+          <button type="button" class="btn" data-act="back">← 回最後一題</button>
+          <button type="button" class="btn${wrong.length ? "" : " primary"}" data-act="list">回到課表</button>
+        </div>
+      </div>`;
+    const act = { wrong: () => { start(wrong); show(true); }, all: () => { start(QUIZ_CARDS); show(true); }, back: () => { i--; show(true); },
+      list: () => document.querySelector(".home-curriculum")?.scrollIntoView({ behavior: "smooth", block: "start" }) };
+    quizBox.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", act[b.dataset.act]));
+  }
+  start(QUIZ_CARDS);
+  show(false);
 })();
 
 // ========= 課文表格:手機橫向捲動保護 =========
 (function(){
+  document.querySelector("nav.nav")?.setAttribute("aria-label", "網站選單");
+  document.getElementById("tocNav")?.setAttribute("aria-label", "本頁目錄");
+  document.querySelectorAll(".lesson .md-body :is(pre, .kb)").forEach(el => { el.tabIndex = 0; }); // 可左右捲的都要能用鍵盤捲
   document.querySelectorAll(".lesson .md-body table").forEach(t => {
     if (t.closest(".table-scroll, .xc-data-wrap, .xc-demo-board")) return;
     const w = document.createElement("div");

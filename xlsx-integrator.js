@@ -387,7 +387,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
       var box = el('div',{class:'xc-vba'});
       var copyBtn = el('button',{class:'xc-copy',type:'button'}, '📋 複製');
       var codeLines = Array.isArray(t.code) ? t.code : [];
-      var pre = el('pre',null,[el('code',{text: codeLines.join('\n')})]);
+      var pre = el('pre',{tabindex:'0'},[el('code',{text: codeLines.join('\n')})]);
       copyBtn.addEventListener('click', function(){
         navigator.clipboard.writeText(codeLines.join('\n')).then(function(){
           copyBtn.textContent = '✓ 已複製';
@@ -486,7 +486,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
     var stageChildren = [window];
     if (panel.sidebar && (panel.sidebar.title || (panel.sidebar.items || []).length)){
       stageChildren.push(
-        el('aside',{class:'xc-demo-sheet-side'},[
+        el('div',{class:'xc-demo-sheet-side'},[
           panel.sidebar.title ? el('div',{class:'xc-demo-sheet-side-title',text:panel.sidebar.title}) : null,
           panel.sidebar.items && panel.sidebar.items.length
             ? el('ul',{class:'xc-demo-sheet-side-list'},
@@ -879,7 +879,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         bodyBox,
         panelHost
       ]),
-      demo.outcome ? el('aside',{class:'xc-demo-side'},[
+      demo.outcome ? el('div',{class:'xc-demo-side'},[
         resultCard.node
       ]) : null
     ].filter(Boolean));

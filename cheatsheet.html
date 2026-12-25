@@ -376,8 +376,8 @@ mark {
 <!-- seo:end --></head>
 <body>
 
-<div style="position:sticky;top:0;z-index:100;background:var(--topbar-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between">
-  <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px">← 回到學習地圖</a>
+<div role="navigation" aria-label="網站選單" style="background:var(--topbar-bg);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between">
+  <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px">← 回到學習地圖</a>
   <div style="display:flex;align-items:center;gap:12px;">
     <span style="color:var(--text2);font-size:13px">📖 速查手冊</span>
     <button id="themeToggle" type="button" aria-label="切換深色模式" title="切換深色模式" style="background:none;border:1px solid var(--border);border-radius:8px;width:44px;height:44px;font-size:18px;line-height:1;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;">🌙</button>
@@ -476,7 +476,7 @@ mark {
 </div>
 
 <!-- VBA Section -->
-<div class="section-title">&#9881;&#65039; VBA 範本庫</div>
+<h2 class="section-title">&#9881;&#65039; VBA 範本庫</h2>
 <div class="filter-bar" style="margin-bottom:16px;">
   <button class="filter-btn active vba-filter" data-vcat="all">全部</button>
   <button class="filter-btn vba-filter" data-vcat="basic">基礎語法</button>

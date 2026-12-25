@@ -53,8 +53,8 @@ import { SITE_DATA } from './site-data.js';
   });
 
   // 2. Hero 加總計條
-  var heroActions = document.querySelector('.hero .hero-actions');
-  if (heroActions && totalXp > 0){
+  var progressStack = document.querySelector('.hero-progress-stack');
+  if (progressStack && totalXp > 0){
     var summary = document.createElement('div');
     summary.className = 'idx-summary';
     summary.innerHTML =
@@ -62,6 +62,6 @@ import { SITE_DATA } from './site-data.js';
       '<div class="idx-summary-item"><div class="idx-summary-num">'+totalTasks+'</div><div class="idx-summary-lbl">微任務</div></div>'+
       '<div class="idx-summary-item"><div class="idx-summary-num">'+Math.round(totalMinutes/60*10)/10+'</div><div class="idx-summary-lbl">小時</div></div>'+
       '<div class="idx-summary-item"><div class="idx-summary-num">22</div><div class="idx-summary-lbl">堂課</div></div>';
-    heroActions.parentNode.insertBefore(summary, heroActions);
+    progressStack.appendChild(summary);
   }
 })();

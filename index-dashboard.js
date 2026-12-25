@@ -1,4 +1,5 @@
 import { SITE_DATA } from './site-data.js';
+import { SEARCH_INDEX } from './search-index.js';
 
 /* index-dashboard.js — 首頁學習儀表板：徽章、學習策略、起點 */
 (function(){
@@ -6,45 +7,21 @@ import { SITE_DATA } from './site-data.js';
   if (!SITE_DATA) return;
 
   var D = SITE_DATA;
-  var badges = D.badges || [];
   var strategies = D.strategies || [];
 
-  // 計算目前完成的階段數 / 累積 XP
-  var stageXp = {};
-  Object.keys(D.dashboard || {}).forEach(function(k){
-    var item = D.dashboard[k];
-    var xp = parseInt(String(item.xp||'').replace(/[^\d]/g,''),10) || 0;
-    stageXp[k] = xp;
-  });
-
   // 從 localStorage 讀 lesson 完成狀態（與 app.js 的 done:{path} key 保持一致）
-  var slugToXp = {
-    'P1-01':150,'P1-02':100,'P1-03':100,
-    'P2-01':150,'P2-02':200,'P2-03':200,'P2-04':150,
-    'P3-01':150,'P3-02':150,'P3-03':200,'P3-04':150,'P3-05':100,
-    'P4-01':200,'P4-02':250,'P4-03':200,'P4-04':300,
-    'P5-01':300,'P5-02':300,'P5-03':400,'P5-04':500
-  };
-  var done = {};
-  var totalXp = 0;
-  Object.keys(slugToXp).forEach(function(slug){
-    try {
-      var v = localStorage.getItem('done:lessons/' + slug + '.html');
-      if (v){
-        done[slug] = true;
-        totalXp += slugToXp[slug];
-      }
-    } catch(e){}
-  });
+  function isDone(slug){
+    try { return !!localStorage.getItem('done:lessons/' + slug + '.html'); } catch(e){ return false; }
+  }
 
   // 徽章解鎖規則（以 Phase 完成度判斷）
   var phaseRules = [
-    {name:'鍵盤戰士', slugs:['P1-01','P1-02','P1-03'], xp:350},
-    {name:'即戰力新星', slugs:['P2-01','P2-02','P2-03','P2-04'], xp:1050},
-    {name:'專業報表手', slugs:['P3-01','P3-02','P3-03','P3-04','P3-05'], xp:1800},
-    {name:'資料工程師', slugs:['P4-01','P4-02','P4-03','P4-04'], xp:2750},
-    {name:'自動化大師', slugs:['P5-01','P5-02'], xp:3350},
-    {name:'全能導師', slugs:Object.keys(slugToXp), xp:3850},
+    {name:'鍵盤戰士', slugs:['P1-01','P1-02','P1-03']},
+    {name:'即戰力新星', slugs:['P2-01','P2-02','P2-03','P2-04']},
+    {name:'專業報表手', slugs:['P3-01','P3-02','P3-03','P3-04','P3-05']},
+    {name:'資料工程師', slugs:['P4-01','P4-02','P4-03','P4-04']},
+    {name:'自動化大師', slugs:['P5-01','P5-02']},
+    {name:'全能導師', slugs:SEARCH_INDEX.map(function(e){ return e.u.match(/P\d-\d{2}/)[0]; })}, // 全部 22 課
   ];
 
   // 簡潔線條 SVG icons（避免 emoji/AI 感）
@@ -58,7 +35,6 @@ import { SITE_DATA } from './site-data.js';
   };
   var iconList = [ICONS.keyboard, ICONS.briefcase, ICONS.chart, ICONS.flow, ICONS.terminal, ICONS.crown];
 
-  // 找到 hero 區塊，接在後面
   var hero = document.querySelector('.hero');
 
   // ===== 成就徽章 =====
@@ -75,7 +51,7 @@ import { SITE_DATA } from './site-data.js';
   var bGrid = document.createElement('div');
   bGrid.className = 'idx-badges';
   phaseRules.forEach(function(r, i){
-    var doneCount = r.slugs.filter(function(s){return done[s];}).length;
+    var doneCount = r.slugs.filter(isDone).length;
     var total = r.slugs.length;
     var unlocked = doneCount === total;
     var card = document.createElement('div');
@@ -83,8 +59,7 @@ import { SITE_DATA } from './site-data.js';
     card.innerHTML =
       '<div class="idx-badge-ico">' + iconList[i] + '</div>' +
       '<div class="idx-badge-name">' + r.name + '</div>' +
-      '<div class="idx-badge-meta">' + doneCount + ' / ' + total + ' 階段 · ' +
-      r.xp.toLocaleString() + ' XP</div>' +
+      '<div class="idx-badge-meta">' + doneCount + ' / ' + total + ' 課</div>' +
       '<div class="idx-badge-bar"><span style="width:' + (doneCount/total*100) + '%"></span></div>';
     bGrid.appendChild(card);
   });
@@ -113,8 +88,8 @@ import { SITE_DATA } from './site-data.js';
   sWrap.appendChild(sList);
   section.appendChild(sWrap);
 
-  // 插到 hero 之後
-  hero.parentNode.insertBefore(section, hero.nextSibling);
+  // 接在課表後面；課表那一塊沒長出來才直接接 hero
+  (document.querySelector('.home-academy-stack') || hero).insertAdjacentElement('afterend', section);
 
   function escapeHtml(s){
     return String(s||'').replace(/[&<>"']/g, function(c){
