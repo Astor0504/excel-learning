@@ -7,6 +7,7 @@ document.addEventListener('click', e => {
   q.querySelector('.fb').textContent = ok ? '答對了。' + q.dataset.why : '還不對，再想想看。';
 });
 document.addEventListener('DOMContentLoaded', () => {
+  import('./scroll-focus.js'); // 能捲的表格與公式框才讓鍵盤停留
   // 整串都是連結的清單：拉高到手指好按
   document.querySelectorAll('.fix-page :is(ul,ol):not(.fix-list)').forEach(l => {
     if ([...l.children].every(li => li.firstElementChild?.tagName === 'A' && li.textContent === li.firstElementChild.textContent)) l.classList.add('fix-links');

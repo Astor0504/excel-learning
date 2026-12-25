@@ -49,4 +49,6 @@ const dollars = !ok && abs && answers.some(a => a.replace(/\$/g, '') === norm(va
     box.checked = store.get(key) === '1';
     box.addEventListener('change', () => store.set(key, box.checked ? '1' : '0'));
   });
+
+  import('../scroll-focus.js'); // Tables and code that scroll get a keyboard stop and a name
 })();

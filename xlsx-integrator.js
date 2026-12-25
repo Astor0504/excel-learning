@@ -91,12 +91,15 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
   // 公式正規化（比較用）：寫法不同但意思一樣的，都算對
   // 全形符號、手機的彎引號、省略 =、$ 鎖定、分號、">"&50000 與 ">50000"、FALSE 與 0、範圍多選到表格下方的空白列
   function normFormula(s, lastRow){
-    return String(s||'').normalize('NFKC').replace(/[“”„‟]/g,'"').trim().replace(/^=/,'')
+    var f = String(s||'').normalize('NFKC').replace(/[“”„‟]/g,'"').trim().replace(/^=/,'')
       .split('"').map(function(p, i){ return i % 2 ? p : p.replace(/[\s$]/g,'').replace(/;/g,','); }).join('"')
       .toUpperCase()
       .replace(/"(>=|<=|<>|>|<|=)"&(\d+(?:\.\d+)?)/g,'"$1$2"')
-      .replace(/,FALSE\)/g,',0)')
-      .replace(/([A-Z]+)(\d+):([A-Z]+)(\d+)/g, function(m, a, r, b, e){ return a + r + ':' + b + Math.min(+e, lastRow); });
+      .replace(/,FALSE\)/g,',0)');
+    // 多選空白列會改變結果的不放寬：SORT、UNIQUE 會多出一列 0；XLOOKUP、FILTER、COUNTIFS 這類每個範圍要一樣高，不然是 #VALUE!
+    var ends = (f.match(/:[A-Z]+\d+/g) || []).map(function(x){ return x.replace(/\D/g,''); });
+    if (/^(SORT|UNIQUE)\(/.test(f) || (/(XLOOKUP|FILTER|IFS)\(/.test(f) && ends.some(function(e){ return e !== ends[0]; }))) return f;
+    return f.replace(/([A-Z]+)(\d+):([A-Z]+)(\d+)/g, function(m, a, r, b, e){ return a + r + ':' + b + Math.min(+e, lastRow); });
   }
 
   // ---------- meta 條 ----------
@@ -140,7 +143,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
           return el('td',typeof c === 'number' ? {class:'is-num',text:String(c)} : {text:String(c)});
         })));
       }));
-    var wrap = el('div',{class:'xc-data-wrap',tabindex:'0',role:'group','aria-label':'練習資料，可左右捲動'});
+    var wrap = el('div',{class:'xc-data-wrap'});
     wrap.appendChild(el('div',{class:'xc-data-cap',text:'【練習資料】這張表從第 6 列開始，題目裡的儲存格位置照這張表算。'}));
     wrap.appendChild(el('table',{class:'xc-data'},[thead,tbody]));
     return wrap;
@@ -387,7 +390,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
       var box = el('div',{class:'xc-vba'});
       var copyBtn = el('button',{class:'xc-copy',type:'button'}, '📋 複製');
       var codeLines = Array.isArray(t.code) ? t.code : [];
-      var pre = el('pre',{tabindex:'0'},[el('code',{text: codeLines.join('\n')})]);
+      var pre = el('pre',null,[el('code',{text: codeLines.join('\n')})]);
       copyBtn.addEventListener('click', function(){
         navigator.clipboard.writeText(codeLines.join('\n')).then(function(){
           copyBtn.textContent = '✓ 已複製';

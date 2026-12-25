@@ -2,6 +2,7 @@
 import { SEARCH_INDEX } from './search-index.js';
 import { QUIZ_CARDS } from './quiz-data.js';
 import { LESSON_DOWNLOADS } from './lesson-downloads-data.js';
+import './scroll-focus.js';
 
 // 每課資料切片:只載入當頁課程的 demos(取代整包 lesson-demos-data)
 const __lessonSlug = document.body?.dataset.lessonSlug || "";
@@ -2630,14 +2631,10 @@ idx.forEach(e => { const k = "done:" + e.u.split("/").slice(-2).join("/"); if (l
 (function(){
   document.querySelector("nav.nav")?.setAttribute("aria-label", "網站選單");
   document.getElementById("tocNav")?.setAttribute("aria-label", "本頁目錄");
-  document.querySelectorAll(".lesson .md-body :is(pre, .kb)").forEach(el => { el.tabIndex = 0; }); // 可左右捲的都要能用鍵盤捲
   document.querySelectorAll(".lesson .md-body table").forEach(t => {
     if (t.closest(".table-scroll, .xc-data-wrap, .xc-demo-board")) return;
     const w = document.createElement("div");
     w.className = "table-scroll";
-    w.tabIndex = 0; // 鍵盤也能左右捲
-    w.setAttribute("role", "group");
-    w.setAttribute("aria-label", (t.caption?.textContent.trim() || "表格") + "，可左右捲動");
     t.parentNode.insertBefore(w, t);
     w.appendChild(t);
   });
