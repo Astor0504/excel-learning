@@ -2967,7 +2967,7 @@ html[data-theme="dark"] .xc-demo-stepbtn.c5.is-active,html[data-theme="dark"] .x
   display:flex;align-items:center;gap:8px}
 .xc-know-list{margin:0;padding:0;list-style:none}
 .xc-know-list li{padding:10px 0;border-bottom:1px solid var(--line);
-  display:grid;grid-template-columns:max-content 1fr;gap:14px;align-items:start}
+  display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;align-items:start}
 .xc-know-list li:last-child{border-bottom:none}
 .xc-know-key{font-weight:600;color:var(--accent-2);font-size:14px;
   background:var(--bg);padding:3px 10px;border-radius:6px;white-space:nowrap}
@@ -3089,7 +3089,7 @@ html[data-theme="dark"] .xc-diff-pill{background:transparent}
   .xc-demo-controls{flex-direction:column;align-items:stretch}
   .xc-demo-transport{display:grid;grid-template-columns:1fr}
   .xc-demo-status{text-align:center}
-  .xc-know-list li{grid-template-columns:1fr}
+  .xc-know-list li{grid-template-columns:minmax(0,1fr)}
   .xc-sc-list li{grid-template-columns:1fr}
 }
 
@@ -5570,6 +5570,9 @@ footer{
 
 /* 示範表：任何寬度都可在框內左右捲（寬螢幕的示範框仍可能比表格窄，例如 P1-02 的 AVERAGE 欄） */
 .xc-demo-board{overflow-x:auto}
+/* 分頁裡的長公式：在格子內換行，不要撐破欄寬被切掉 */
+.xc-know-body,.xc-know-extra,.xc-hands-desc,.xc-demo-part{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.xc-demo-part{white-space:normal}
 /* 窄螢幕：課程頁上方 6 個按鈕全部露出（站名只留方塊，仍可點回首頁） */
 @media (max-width:480px){
   body[data-lesson-slug] .nav{padding-left:10px;padding-right:10px;gap:8px}
