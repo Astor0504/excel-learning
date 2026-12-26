@@ -300,6 +300,24 @@ export const CONTENT = {
     4.6,
     "",
     ""
+   ],
+   [
+    "藍牙喇叭",
+    "周邊",
+    1200,
+    85,
+    4.3,
+    "",
+    ""
+   ],
+   [
+    "行動電源",
+    "配件",
+    680,
+    150,
+    4.1,
+    "",
+    ""
    ]
   ],
   "tasks": [
@@ -315,21 +333,21 @@ export const CONTENT = {
     "difficulty": "🟢",
     "desc": "用 SORT 依單價由高到低排序",
     "hint": "=SORT(資料範圍,第3欄,-1)",
-    "answer": "=SORT(A6:E11,3,-1)"
+    "answer": "=SORT(A6:E13,3,-1)"
    },
    {
     "num": 3,
     "difficulty": "🔵",
     "desc": "列出不重複的類別清單",
     "hint": "=UNIQUE(類別欄)",
-    "answer": "=UNIQUE(B6:B11)"
+    "answer": "=UNIQUE(B6:B13)"
    },
    {
     "num": 4,
     "difficulty": "🔵",
     "desc": "把不重複類別清單排序",
     "hint": "=SORT(UNIQUE(類別欄))",
-    "answer": "=SORT(UNIQUE(B6:B11))"
+    "answer": "=SORT(UNIQUE(B6:B13))"
    },
    {
     "num": 5,

@@ -113,7 +113,7 @@ export const CONTENT = {
    },
    {
     "numLabel": "🟡4",
-    "desc": "條件統計題：用 SUMIFS 算業務部年終總額",
+    "desc": "條件統計題：先把第 3 題的獎金公式填在表格右邊空白的 I6:I13，再用 SUMIFS 算業務部年終總額",
     "time": "3m",
     "hint": "將第 3 題的獎金公式填在 I6:I13，且 C6:C13 是同列的部門欄，再用 =SUMIFS(I6:I13,C6:C13,\"業務\")；驗收結果為 560000。",
     "answer": "=SUMIFS(I6:I13,C6:C13,\"業務\")",

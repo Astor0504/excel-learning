@@ -88,18 +88,22 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
       win.classList.add('is-ready');
     });
   }
-  // 公式正規化（比較用）：寫法不同但意思一樣的，都算對
-  // 全形符號、手機的彎引號、省略 =、$ 鎖定、分號、">"&50000 與 ">50000"、FALSE 與 0、範圍多選到表格下方的空白列
-  function normFormula(s, lastRow){
-    var f = String(s||'').normalize('NFKC').replace(/[“”„‟]/g,'"').trim().replace(/^=/,'')
-      .split('"').map(function(p, i){ return i % 2 ? p : p.replace(/[\s$]/g,'').replace(/;/g,','); }).join('"')
-      .toUpperCase()
+  // 公式正規化（比較用）：只放寬「打法不同、Excel 算出來一定一樣」的寫法，範圍要跟答案完全相同
+  // 放寬：全形符號、手機的彎引號、省略 =、$ 鎖定、分號、空格、大小寫、">"&50000 與 ">50000"、FALSE 與 0
+  // 引號裡的文字照原樣比對（"＞50000" 在 Excel 是找文字，不是比大小）
+  function normFormula(s){
+    return String(s||'').replace(/[“”„‟＂]/g,'"').split('"').map(function(p, i){
+      if (i % 2) return p;
+      return p.normalize('NFKC').replace(/;/g,',').replace(/\$?\b([A-Z]{1,3})\$?(\d+)\b/gi,'$1$2')
+        .replace(/\s+/g, function(m, at, all){ return /\w/.test(all[at - 1] || '') && /\w/.test(all[at + m.length] || '') ? ' ' : ''; });
+    }).join('"').trim().replace(/^=/,'').toUpperCase()
       .replace(/"(>=|<=|<>|>|<|=)"&(\d+(?:\.\d+)?)/g,'"$1$2"')
       .replace(/,FALSE\)/g,',0)');
-    // 多選空白列會改變結果的不放寬：SORT、UNIQUE 會多出一列 0；XLOOKUP、FILTER、COUNTIFS 這類每個範圍要一樣高，不然是 #VALUE!
-    var ends = (f.match(/:[A-Z]+\d+/g) || []).map(function(x){ return x.replace(/\D/g,''); });
-    if (/^(SORT|UNIQUE)\(/.test(f) || (/(XLOOKUP|FILTER|IFS)\(/.test(f) && ends.some(function(e){ return e !== ends[0]; }))) return f;
-    return f.replace(/([A-Z]+)(\d+):([A-Z]+)(\d+)/g, function(m, a, r, b, e){ return a + r + ':' + b + Math.min(+e, lastRow); });
+  }
+  // 只有範圍的列號跟答案不同（多選、少選、兩個範圍不一樣長）
+  function onlyRowsDiffer(a, b){
+    function strip(f){ return f.replace(/([A-Z]+)\d+:([A-Z]+)\d+/g,'$1:$2'); }
+    return a !== b && strip(a) === strip(b);
   }
 
   // ---------- meta 條 ----------
@@ -150,7 +154,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
   }
 
   // ---------- 互動題卡（公式輸入 → 即時驗證）----------
-  function buildInteractiveTask(t, lastRow, wasDone, progressUpdate){
+  function buildInteractiveTask(t, wasDone, progressUpdate){
     var card = el('div',{class:'xc-task' + (wasDone ? ' is-correct' : '')});
     var head = el('div',{class:'xc-task-head'},[
       el('span',{class:'xc-task-num',text:'#'+t.num}),
@@ -184,7 +188,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         return;
       }
       // 數字答案：嘗試也比對直接的數值
-      var ok = normFormula(v, lastRow) === normFormula(t.answer, lastRow);
+      var got = normFormula(v), want = normFormula(t.answer), ok = got === want;
       if (!ok) {
         // 若答案是純數字（互動練習偶有），也允許數字相等
         var num = parseFloat(v.replace(/[,，]/g,''));
@@ -203,7 +207,9 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         input.className = 'xc-input is-wrong';
         card.classList.add('is-wrong');
         card.classList.remove('is-correct');
-        feedback.textContent = '❌ 跟參考答案不同，先檢查範圍和引數順序，或看提示';
+        feedback.textContent = onlyRowsDiffer(got, want)
+          ? '❌ 只差範圍的列號，對照表格左邊的數字再看一次。有兩個以上的範圍時，列數要一樣'
+          : '❌ 跟參考答案不同，先檢查範圍和引數順序，或看提示';
         feedback.className = 'xc-feedback is-wrong';
       }
     }
@@ -1096,7 +1102,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
       interSec.querySelector('.xc-progress-bar > span').style.width = interTaskCount ? (n/interTaskCount*100)+'%' : '0%';
     } catch(e){}
     interTasks.forEach(function(t){
-      interSec.appendChild(buildInteractiveTask(t, HEAD_ROW + interRows.length, !!done[t.num], update));
+      interSec.appendChild(buildInteractiveTask(t, !!done[t.num], update));
     });
     container.appendChild(interSec);
   }
