@@ -332,14 +332,14 @@ export const CONTENT = {
    {
     "num": 5,
     "difficulty": "🟡",
-    "desc": "出勤>=22 且 績效>=80 → \"模範\"",
+    "desc": "出勤>=22 且 績效>=80 → \"模範\"，否則 \"一般\"",
     "hint": "AND(條件1,條件2)",
     "answer": "=IF(AND(E6>=22,D6>=80),\"模範\",\"一般\")"
    },
    {
     "num": 6,
     "difficulty": "🟡",
-    "desc": "部門是業務 或 績效>=90 → \"重點關注\"",
+    "desc": "部門是業務 或 績效>=90 → \"重點關注\"，否則 \"一般\"",
     "hint": "OR(條件1,條件2)",
     "answer": "=IF(OR(B6=\"業務\",D6>=90),\"重點關注\",\"一般\")"
    },
@@ -348,12 +348,13 @@ export const CONTENT = {
     "difficulty": "🔴",
     "desc": "績效>=90 獎金=月薪×3，>=75=×2，其他=×1",
     "hint": "IFS + 數學運算",
-    "answer": "=IFS(D6>=90,C6*3,D6>=75,C6*2,TRUE,C6*1)"
+    "answer": "=IFS(D6>=90,C6*3,D6>=75,C6*2,TRUE,C6*1)",
+    "alt": ["=IFS(D6>=90,C6*3,D6>=75,C6*2,TRUE,C6)"]
    },
    {
     "num": 8,
     "difficulty": "🔴",
-    "desc": "用 SWITCH 把部門轉成英文代碼",
+    "desc": "用 SWITCH 把部門轉成英文代碼：業務 Sales、財務 Finance、資訊 IT、人事 HR，都不是就顯示「其他」",
     "hint": "SWITCH(值, 比對1,結果1, ..., 預設)",
     "answer": "=SWITCH(B6,\"業務\",\"Sales\",\"財務\",\"Finance\",\"資訊\",\"IT\",\"人事\",\"HR\",\"其他\")"
    }

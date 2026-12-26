@@ -321,7 +321,7 @@ export const CONTENT = {
     "num": 2,
     "difficulty": "🟢",
     "desc": "取出王小明 Email 的 @ 後面域名",
-    "hint": "MID + FIND(\"@\",文字)",
+    "hint": "MID(文字,FIND(\"@\",文字)+1,100)，取的字數填 100 就夠長",
     "answer": "=MID(D6,FIND(\"@\",D6)+1,100)"
    },
    {
@@ -335,7 +335,7 @@ export const CONTENT = {
     "num": 4,
     "difficulty": "🔵",
     "desc": "把王小明的姓和名串接，中間加空格",
-    "hint": "LEFT取姓 & \" \" & MID取名",
+    "hint": "LEFT取姓 & \" \" & MID取名，MID 從第 2 個字開始，取的字數填 10",
     "answer": "=LEFT(A6,1)&\" \"&MID(A6,2,10)"
    },
    {

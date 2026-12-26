@@ -90,7 +90,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
   }
   // 公式正規化（比較用）：只放寬「打法不同、Excel 算出來一定一樣」的寫法，範圍要跟答案完全相同
   // 放寬：全形符號、手機的彎引號、省略 =、$ 鎖定、分號、空格、大小寫、">"&50000 與 ">50000"、FALSE 與 0
-  // 引號裡的文字照原樣比對（"＞50000" 在 Excel 是找文字，不是比大小）
+  // 引號裡的全形字和空格照原樣比對（"＞50000" 在 Excel 是找文字，不是比大小）；大小寫不分，跟 Excel 比對文字的方式一樣
   function normFormula(s){
     return String(s||'').replace(/[“”„‟＂]/g,'"').split('"').map(function(p, i){
       if (i % 2) return p;
@@ -148,7 +148,15 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         })));
       }));
     var wrap = el('div',{class:'xc-data-wrap'});
-    wrap.appendChild(el('div',{class:'xc-data-cap',text:'【練習資料】這張表從第 6 列開始，題目裡的儲存格位置照這張表算。'}));
+    var copyBtn = el('button',{class:'xc-btn ghost',type:'button',onclick:function(){
+      var tsv = [header].concat(rows.map(function(r){ return r.slice(0, header.length); })).map(function(r){ return r.join('\t'); }).join('\n');
+      navigator.clipboard.writeText(tsv).then(function(){ copyBtn.textContent = '已複製，貼到 A5'; }, function(){ copyBtn.textContent = '複製失敗，請改用下載檔'; });
+      setTimeout(function(){ copyBtn.textContent = '複製表格'; }, 4000);
+    }},'複製表格');
+    wrap.appendChild(el('div',{class:'xc-data-cap'},[
+      el('span',{text:'【練習資料】題目裡的儲存格位置照這張表算。要在 Excel 實作：複製表格，貼到空白工作表的 A5。'}),
+      copyBtn
+    ]));
     wrap.appendChild(el('table',{class:'xc-data'},[thead,tbody]));
     return wrap;
   }
@@ -188,7 +196,9 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         return;
       }
       // 數字答案：嘗試也比對直接的數值
-      var got = normFormula(v), want = normFormula(t.answer), ok = got === want;
+      // t.alt：結果一定相同的其他寫法
+      var got = normFormula(v), want = normFormula(t.answer);
+      var ok = [t.answer].concat(t.alt || []).some(function(a){ return got === normFormula(a); });
       if (!ok) {
         // 若答案是純數字（互動練習偶有），也允許數字相等
         var num = parseFloat(v.replace(/[,，]/g,''));
@@ -209,7 +219,7 @@ window.__xcState = 'loading'; // lesson-tabs.js 靠這個判斷要不要等
         card.classList.remove('is-correct');
         feedback.textContent = onlyRowsDiffer(got, want)
           ? '❌ 只差範圍的列號，對照表格左邊的數字再看一次。有兩個以上的範圍時，列數要一樣'
-          : '❌ 跟參考答案不同，先檢查範圍和引數順序，或看提示';
+          : '❌ 跟參考答案不同，先檢查範圍和引數順序，或看提示。如果你在 Excel 算出一樣的結果，按「顯示答案」對照寫法';
         feedback.className = 'xc-feedback is-wrong';
       }
     }

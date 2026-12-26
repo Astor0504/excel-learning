@@ -5248,3 +5248,9 @@ body:not([data-lesson-slug]) main.en-home{max-width:860px}
 @media (max-width:820px){
   input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px !important}
 }
+
+/* 目錄捲到底時，不要接著捲整頁 */
+.toc{overscroll-behavior:contain}
+/* 練習表說明列：右邊放「複製表格」 */
+.xc-data-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.xc-data-cap > span{flex:1 1 220px}

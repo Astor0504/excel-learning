@@ -270,12 +270,13 @@ export const CONTENT = {
     "difficulty": "🟢",
     "desc": "用 LET 計算全年業績，達標 500000 加 5% 獎金",
     "hint": "total + bonus",
-    "answer": "=LET(total,SUM(D6:G6),bonus,IF(total>=500000,total*5%,0),total+bonus)"
+    "answer": "=LET(total,SUM(D6:G6),bonus,IF(total>=500000,total*5%,0),total+bonus)",
+    "alt": ["=LET(total,SUM(D6:G6),bonus,IF(total>=500000,total*0.05,0),total+bonus)"]
    },
    {
     "num": 3,
     "difficulty": "🔵",
-    "desc": "用 SWITCH 把王小明的部門轉成英文標籤",
+    "desc": "用 SWITCH 把王小明的部門轉成英文標籤：業務 Sales、財務 Finance、資訊 IT，都不是就顯示「其他」",
     "hint": "SWITCH(B6,\"業務\",\"Sales\",...)",
     "answer": "=SWITCH(B6,\"業務\",\"Sales\",\"財務\",\"Finance\",\"資訊\",\"IT\",\"其他\")"
    },
