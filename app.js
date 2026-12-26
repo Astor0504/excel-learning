@@ -1814,19 +1814,25 @@ renderTime();
   const links = tocNav.querySelectorAll("a");
   // 標示正在讀的段落；目錄比畫面長時，目錄自己跟著捲，標示不會跑到看不見的地方
   const toc = tocNav.closest(".toc");
-  let queued = false;
+  let queued = false, picked = -1;
   const mark = () => {
     queued = false;
     if (!toc.offsetParent) return;
-    let now = 0;
-    heads.forEach((h, i) => { if (h.offsetParent && h.getBoundingClientRect().top <= innerHeight * .35) now = i; });
+    const seen = heads.map((h, i) => h.offsetParent ? i : -1).filter(i => i >= 0);
+    // 160：點目錄後標題停在離頂 140 左右，下一個小標題不可以搶走標示
+    const now = seen.includes(picked) ? picked : seen.filter(i => heads[i].getBoundingClientRect().top <= 160).pop() ?? seen[0] ?? -1;
     links.forEach((l, i) => l.classList.toggle("active", i === now));
+    if (now < 0) return;
     const a = links[now].getBoundingClientRect(), box = toc.getBoundingClientRect();
     if (a.top < box.top + 40 || a.bottom > box.bottom - 40) toc.scrollTop += a.top - box.top - box.height / 2;
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  // 剛點的那一項一直亮著，直到讀者自己捲動
+  links.forEach((l, i) => l.addEventListener("click", () => { picked = i; queue(); }));
+  ["wheel", "touchmove", "pointerdown", "keydown"].forEach(t => addEventListener(t, () => { picked = -1; }, { passive: true }));
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.querySelector(".lesson"));
   mark();
 })();
 
