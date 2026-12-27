@@ -1689,7 +1689,7 @@ html[data-theme="dark"] .kbChips .chip{background:#2a2a32;border-color:#444;colo
 .lci-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;cursor:pointer;list-style:none}
 .lci-header::-webkit-details-marker{display:none}
 .lci-collapsible[open] .lci-header{margin-bottom:14px}
-.lci-headline{flex:1;min-width:240px}
+.lci-headline{flex:1;min-width:min(240px,100%)}
 .lesson .lci-title{margin:0 0 2px;font-size:20px;color:var(--text)}
 .lci-subtitle{font-size:14px;color:var(--muted)}
 .lci-progress{min-width:180px}
@@ -1699,7 +1699,7 @@ html[data-theme="dark"] .kbChips .chip{background:#2a2a32;border-color:#444;colo
 .lci-summary-cta{display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px;font-weight:700;white-space:nowrap}
 .lci-collapsible[open] .lci-summary-cta{font-size:0}
 .lci-collapsible[open] .lci-summary-cta::after{content:"收合速查";font-size:14px}
-.lci-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lci-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .lci-card{display:flex;border:1px solid var(--line);background:var(--surface)}
 .lci-bar{width:6px;flex-shrink:0;background:#5B8DEF}
 .lci-card.lv1 .lci-bar{background:#22C55E}
@@ -1713,7 +1713,7 @@ html[data-theme="dark"] .kbChips .chip{background:#2a2a32;border-color:#444;colo
 .lci-syntax{display:block;margin-bottom:6px;font-family:"JetBrains Mono","SF Mono",Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
 .lci-desc{margin:0 0 6px;font-size:14px;line-height:1.6}
 .lci-ex{margin-bottom:6px;padding:6px 10px;background:var(--surface-strong);font-family:"JetBrains Mono","SF Mono",Menlo,monospace;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.lci-tip{margin-bottom:10px;font-size:14px;line-height:1.6}
+.lci-tip{margin-bottom:10px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .lci-code{max-height:200px;overflow:auto;margin:0 0 10px;padding:10px;background:#0A0D0B;color:#E6EDF3;font-family:"JetBrains Mono","SF Mono",Menlo,monospace;font-size:13px;line-height:1.5}
 .lci-toggle{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .lci-card.lci-done{border-color:var(--line-strong)}
