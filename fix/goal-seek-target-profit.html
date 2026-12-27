@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel 目標搜尋：反推要賣幾件才達標</title>
+<meta name="description" content="利潤目標已知，教你填目標格、目標值和變更格，反推出要賣幾件，並辨認小數件數何時須取整。">
+<script src="../fix.js"></script>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../fix.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- seo:start -->
+<link rel="canonical" href="https://excel.coachxue.com/fix/goal-seek-target-profit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel 目標搜尋：反推要賣幾件才達標">
+<meta property="og:description" content="利潤目標已知，教你填目標格、目標值和變更格，反推出要賣幾件，並辨認小數件數何時須取整。">
+<meta property="og:url" content="https://excel.coachxue.com/fix/goal-seek-target-profit.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://excel.coachxue.com/#website", "name": "Excel 學習地圖", "url": "https://excel.coachxue.com/", "inLanguage": "zh-Hant", "alternateName": "GRID / OPS"}, {"@type": "WebPage", "@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#webpage", "url": "https://excel.coachxue.com/fix/goal-seek-target-profit.html", "name": "Excel 目標搜尋：反推要賣幾件才達標", "description": "利潤目標已知，教你填目標格、目標值和變更格，反推出要賣幾件，並辨認小數件數何時須取整。", "inLanguage": "zh-Hant", "isPartOf": {"@id": "https://excel.coachxue.com/#website"}, "breadcrumb": {"@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#breadcrumb"}, "mainEntity": {"@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#article"}}, {"@type": "Article", "@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#article", "headline": "Excel 目標搜尋：反推要賣幾件才達標", "name": "Excel 目標搜尋：反推要賣幾件才達標", "description": "利潤目標已知，教你填目標格、目標值和變更格，反推出要賣幾件，並辨認小數件數何時須取整。", "url": "https://excel.coachxue.com/fix/goal-seek-target-profit.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "isPartOf": {"@id": "https://excel.coachxue.com/#website"}, "mainEntityOfPage": {"@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#webpage"}}, {"@type": "BreadcrumbList", "@id": "https://excel.coachxue.com/fix/goal-seek-target-profit.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Excel 學習地圖", "item": "https://excel.coachxue.com/"}, {"@type": "ListItem", "position": 2, "name": "Excel 出錯怎麼辦", "item": "https://excel.coachxue.com/fix/"}, {"@type": "ListItem", "position": 3, "name": "Excel 目標搜尋：反推要賣幾件才達標"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> Excel 學習地圖</a></div>
+<div class="tools"><a class="btn" href="index.html">出錯怎麼辦</a></div></nav>
+<main class="fix-page" id="main">
+<p><a href="index.html">← Excel 出錯怎麼辦</a></p><h1>Excel 目標搜尋：反推要賣幾件才達標</h1>
+<p>已經知道想要的利潤，但不知道要賣幾件？用 Excel「<a href="https://support.microsoft.com/zh-tw/excel/use-goal-seek-to-find-the-result-you-want-by-adjusting-an-input-value" rel="noopener">資料 → 假設分析 → 目標搜尋</a>」，指定利潤公式和目標金額，再讓 Excel 只調整銷量那一格。</p>
+<p>例如售價 180 元、每件成本 72 元、固定費用 3,600 元，想賺 4,500 元，就把利潤設為目標，讓工具反推銷量：答案是 75 件。件數只能填整數時，再核對取整數後是否仍達標。</p>
+<h2>1｜準備虛構市集試算表</h2>
+<p>將下面的練習表依兩欄填入空白工作表 A1:B6，讓右欄落在 B 欄。準備的 35 件只是起始值，不是要填進對話框的目標。B6 必須保留公式，別直接把它改成 4500。</p>
+<div class="sheet"><div class="scroll" tabindex="0"><table><tr><th scope="col">項目</th><th scope="col">金額或數量</th></tr><tr><td>每件售價</td><td>180</td></tr><tr><td>每件變動成本</td><td>72</td></tr><tr><td>固定費用</td><td>3600</td></tr><tr><td>預估銷量（件）</td><td>35</td></tr><tr><td>預估利潤</td><td>=(B2-B3)*B5-B4</td></tr></table></div></div>
+<p>先核對起始結果：每件賣出可多留下 108 元扣抵固定費用。賣 35 件時，35 × 108 − 3,600 = 180，B6 應顯示 180；若一開始就不對，先檢查數字是否貼錯列。這是簡化假設，不含額外稅費、折扣或階梯成本。</p>
+<h2>2｜三個欄位各填什麼？</h2>
+<p>1. 點 B6，再開「資料 → 假設分析 → 目標搜尋」。微軟繁中說明將「假設分析」列在 Windows 的「預測」群組；實測的繁中 Mac 16.115 則是「資料 → 模擬分析 → 目標搜尋」。</p>
+<p>2. 「設定儲存格」填 B6，因為那格有利潤公式；「結束值」填 4500，「藉由變更儲存格」填 B5。實測的繁中 Mac 16.115，三欄依序叫「目標儲存格／目標值／變數儲存格」，填法一樣：B6／4500／B5。不要把銷量當成目標格，也不要在目標值欄填 B6。</p>
+<p>3. 執行後，預期 B5 約為 75、B6 約為 4,500。結果畫面確認可接受再按「確定」，若只想試算則按「取消」保留原輸入。手動把 B5 設為 74、75 各驗一次：74 件是 4,392 元，75 件是 4,500 元。用這兩筆檢查門檻，而不是只相信畫面四捨五入後的整數。</p>
+<h2>3｜出現小數或找不到解怎麼辦？</h2>
+<p>若目標改為 4,555 元，公式反推約 75.5093 件，沒法賣半件。要「至少」達標，代回 75 件只有 4,500 元，76 件是 4,608 元，所以這個每多一件就增加 108 元的例子要選 76。若需要「剛好」4,555 元，現有價格和成本之下沒有整數件解。公式不只是這樣直線增加的情況，不要一律向上取整，先代值驗算。</p>
+<p>找不到解時，確認 B6 真的引用 B5，且 B5 是可改的輸入數字、不是另一個公式；必要時先檢查輸入範圍及目標是否合理。若售價和每件成本相同，多賣一件也不會改利潤，調銷量自然達不到 4,500。</p>
+<h2>常見問答</h2>
+<h3>Q：可以同時改售價、成本和件數嗎？</h3>
+<p>A：目標搜尋只調整一個輸入。若要同時改兩項以上，或要求件數必須為整數、價格不能低於某數值，改用桌面版「<a href="https://support.microsoft.com/zh-tw/excel/define-and-solve-a-problem-by-using-solver" rel="noopener">規劃求解</a>」，或先列幾組可行的數字比較。</p>
+<h3>Q：一定要 Microsoft 365 嗎？網頁版找不到怎麼辦？</h3>
+<p>A：微軟的目標搜尋說明同時列桌面 Microsoft 365 和部分買斷版本（含 Excel 2021、2024 與對應 Mac 版），未列 Excel 網頁版。找不到時用支援的桌面版，或在原公式手動代值檢查。延伸可看「<a href="../lessons/P4-03.html">假設分析</a>」，比較一次調整一個數字與同時比較多組情境。</p>
+</main>
+<footer>Excel 學習地圖<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer></body></html>
